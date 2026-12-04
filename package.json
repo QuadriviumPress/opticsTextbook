@@ -73,13 +73,13 @@
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
-    "@types/node": "^26.1.1",
-    "cspell": "^10.5.2",
+    "@types/node": "^26.6.11",
+    "cspell": "^10.6.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "markdownlint-cli2": "^0.24.2",
     "mystmd": "1.15.0",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "write-good": "^1.0.8"
   },
   "dependencies": {
