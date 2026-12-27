@@ -1,5 +1,7 @@
 {
   "search": {
     "basics": true
-  }
+  },
+  "maxWebBytes": 70000000,
+  "maxExportBytes": 330000000
 }

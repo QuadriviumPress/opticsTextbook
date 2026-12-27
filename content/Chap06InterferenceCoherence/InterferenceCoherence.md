@@ -513,12 +513,12 @@ Then:
 :label: eq:coh:fringeTwoFrequencies
 \begin{aligned}
 \Gamma(\tau)
-&=\frac14\left\langle
+&=\frac{1}{4}\left\langle
 \left(e^{-i\omega_+t}+e^{-i\omega_-t}\right)
 \left(e^{i\omega_+(t-\tau)}+e^{i\omega_-(t-\tau)}\right)
 \right\rangle\\
-&\simeq\frac14\left(e^{-i\omega_+\tau}+e^{-i\omega_-\tau}\right)\\
-&=\frac12e^{-i\bar\omega\tau}\cos(\Delta\omega\tau/2),
+&\simeq\frac{1}{4}\left(e^{-i\omega_+\tau}+e^{-i\omega_-\tau}\right)\\
+&=\frac{1}{2}e^{-i\bar\omega\tau}\cos(\Delta\omega\tau/2),
 \qquad \omega_\pm=\bar\omega\pm\Delta\omega/2.
 \end{aligned}
 ```

@@ -59,26 +59,26 @@ where the choice of sign determines the direction of propagation. The minus sign
 To derive the fundamental wave equation, we need to examine how the wave function behaves under partial differentiation with respect to both position and time. Using the chain rule for partial derivatives, we can express the spatial derivatives of the wave function.
 
 For the first spatial derivative:
-$$\frac{\partial y}{\partial x} = \frac{\partial f}{\partial x'} \frac{\partial x'}{\partial x} = \frac{\partial f}{\partial x'}$$
+$$\frac{∂ y}{∂ x} = \frac{∂ f}{∂ x'} \frac{∂ x'}{∂ x} = \frac{∂ f}{∂ x'}$$
 
-since $\frac{\partial x'}{\partial x} = 1$ for both directions of propagation.
+since $\frac{∂ x'}{∂ x} = 1$ for both directions of propagation.
 
 The second spatial derivative becomes:
-$$\frac{\partial^2 y}{\partial x^2} = \frac{\partial}{\partial x}\left(\frac{\partial f}{\partial x'}\right) = \frac{\partial^2 f}{\partial x'^2} \frac{\partial x'}{\partial x} = \frac{\partial^2 f}{\partial x'^2}$$
+$$\frac{∂^2 y}{∂ x^2} = \frac{∂}{∂ x}\left(\frac{∂ f}{∂ x'}\right) = \frac{∂^2 f}{∂ x'^2} \frac{∂ x'}{∂ x} = \frac{∂^2 f}{∂ x'^2}$$
 
 For the temporal derivatives, we must account for the sign in the coordinate transformation:
-$$\frac{\partial y}{\partial t} = \frac{\partial f}{\partial x'} \frac{\partial x'}{\partial t} = \mp v \frac{\partial f}{\partial x'}$$
+$$\frac{∂ y}{∂ t} = \frac{∂ f}{∂ x'} \frac{∂ x'}{∂ t} = \mp v \frac{∂ f}{∂ x'}$$
 
-where $\frac{\partial x'}{\partial t} = ∓ v$ (minus for rightward motion, plus for leftward motion).
+where $\frac{∂ x'}{∂ t} = ∓ v$ (minus for rightward motion, plus for leftward motion).
 
 The second temporal derivative is:
-$$\frac{\partial^2 y}{\partial t^2} = (\mp v)\frac{\partial}{\partial t}\left(\frac{\partial f}{\partial x'}\right) = (\mp v)^2 \frac{\partial^2 f}{\partial x'^2} = v^2 \frac{\partial^2 f}{\partial x'^2}$$
+$$\frac{∂^2 y}{∂ t^2} = (\mp v)\frac{∂}{∂ t}\left(\frac{∂ f}{∂ x'}\right) = (\mp v)^2 \frac{∂^2 f}{∂ x'^2} = v^2 \frac{∂^2 f}{∂ x'^2}$$
 
 ### The One-Dimensional Wave Equation
 
 Combining our results for the second spatial and temporal derivatives, we obtain the fundamental relationship:
 
-$$\frac{\partial^2 y}{\partial x^2} = \frac{1}{v^2} \frac{\partial^2 y}{\partial t^2}$$
+$$\frac{∂^2 y}{∂ x^2} = \frac{1}{v^2} \frac{∂^2 y}{∂ t^2}$$
 
 This is the one-dimensional wave equation for a uniform, nondispersive medium. Its general twice-differentiable solution is a sum of right- and left-traveling disturbances, $f(x-vt)+g(x+vt)$.
 
@@ -262,8 +262,8 @@ The complex exponential representation offers several significant advantages ove
 **Linearity preservation**: If the complex function $\tilde{y}$ satisfies a linear differential equation, then both $\text{Re}(\tilde{y})$ and $\text{Im}(\tilde{y})$ satisfy the same equation. This means we can work with the mathematically simpler complex form throughout our calculations.
 
 **Simplified differentiation**: Derivatives of complex exponentials are particularly simple:
-$$\frac{\partial \tilde{y}}{\partial x} = ikAe^{i(kx-\omega t)} = ik\tilde{y}$$
-$$\frac{\partial \tilde{y}}{\partial t} = -i\omega Ae^{i(kx-\omega t)} = -i\omega\tilde{y}$$
+$$\frac{∂ \tilde{y}}{∂ x} = ikAe^{i(kx-\omega t)} = ik\tilde{y}$$
+$$\frac{∂ \tilde{y}}{∂ t} = -i\omega Ae^{i(kx-\omega t)} = -i\omega\tilde{y}$$
 
 **Easy multiplication**: Products of exponential functions are much simpler to handle than products of trigonometric functions.
 
@@ -271,9 +271,9 @@ $$\frac{\partial \tilde{y}}{\partial t} = -i\omega Ae^{i(kx-\omega t)} = -i\omeg
 
 Consider the wave equation verification using complex notation. For our complex wave function $\tilde{y} = Ae^{i(kx-\omega t)}$:
 
-$$\frac{\partial^2 \tilde{y}}{\partial x^2} = (ik)^2 \tilde{y} = -k^2\tilde{y}$$
+$$\frac{∂^2 \tilde{y}}{∂ x^2} = (ik)^2 \tilde{y} = -k^2\tilde{y}$$
 
-$$\frac{\partial^2 \tilde{y}}{\partial t^2} = (-i\omega)^2 \tilde{y} = -\omega^2\tilde{y}$$
+$$\frac{∂^2 \tilde{y}}{∂ t^2} = (-i\omega)^2 \tilde{y} = -\omega^2\tilde{y}$$
 
 Substituting into the wave equation:
 $$-k^2\tilde{y} = \frac{1}{v^2}(-\omega^2\tilde{y})$$
@@ -383,10 +383,10 @@ The plane wave concept provides the foundation for understanding more complex wa
 To understand spherical waves, we must first generalize the wave equation to three dimensions. The one-dimensional wave equation involved second derivatives with respect to position and time. In three dimensions, we must account for spatial variations in all three coordinate directions.
 
 The three-dimensional wave equation is written using the Laplacian operator:
-$\nabla^2\psi = \frac{1}{v^2}\frac{\partial^2\psi}{\partial t^2}$
+$\nabla^2\psi = \frac{1}{v^2}\frac{∂^2\psi}{∂ t^2}$
 
 where the Laplacian operator in Cartesian coordinates is:
-$\nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}$
+$\nabla^2 = \frac{∂^2}{∂ x^2} + \frac{∂^2}{∂ y^2} + \frac{∂^2}{∂ z^2}$
 
 This differential equation describes how wave disturbances propagate through three-dimensional space. Just as the one-dimensional wave equation was satisfied by functions of the form $f(x \pm vt)$, the three-dimensional equation has solutions that depend on the specific geometry of the wave source.
 
@@ -776,7 +776,7 @@ The Doppler effect thus provides a powerful tool for measuring velocities across
 
 ## Chapter Summary
 
-- **The wave equation** $\frac{\partial^2 u}{\partial x^2} = \frac{1}{v^2}\frac{\partial^2 u}{\partial t^2}$ describes wave propagation in one dimension.
+- **The wave equation** $\frac{∂^2 u}{∂ x^2} = \frac{1}{v^2}\frac{∂^2 u}{∂ t^2}$ describes wave propagation in one dimension.
 - **Harmonic waves** have the form $u = A\cos(kx - \omega t + \phi)$, characterized by amplitude $A$, wave number $k$, and angular frequency $\omega$.
 - **Wavelength** ($\lambda = 2\pi/k$), **frequency** ($f = \omega/2\pi$), and **phase velocity** ($v = \omega/k = f\lambda$) are related by $v = f\lambda$.
 - **Complex notation** simplifies wave mathematics: $U = Ae^{i(kx-\omega t)}$ represents a traveling wave.

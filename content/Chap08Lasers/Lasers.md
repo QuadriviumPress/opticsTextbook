@@ -156,7 +156,7 @@ Damped field amplitude versus time (left) and its broadened resonance spectrum v
 ```
 
 
-The optical resonator  is a Fabry-Perot resonator filled with some material with refractive index $n$ bounded by two aligned, highly reflective mirrors at a distance $L$. The Fabry-Perot resonator is discussed extensively in the {ref}`Fabry-Perot Interferometer section <sec:coh:fabryperot>` of the {ref}`Interference chapter <chapter:coh>` but to understand this chapter a detailed analysis of the Fabry-Perot is not needed.
+The optical resonator  is a Fabry-Perot resonator filled with some material with refractive index $n$ bounded by two aligned, highly reflective mirrors at a distance $L$. The Fabry-Perot resonator is discussed extensively in the [Fabry-Perot Interferometer section](https://quadriviumpress.github.io/opticsTextbook/interferencecoherence/#sec-coh-fabryperot) of the {ref}`Interference chapter <chapter:coh>` but to understand this chapter a detailed analysis of the Fabry-Perot is not needed.
 
 Let the $z$-axis be chosen along the axis of the cavity as shown in {numref}`fig:laser:fabryPerrotResonanceMode`, and assume that the transverse directions are so large that the light can be considered a plane wave bouncing back and forth along the $z$-axis between the two mirrors. Let $\omega$ be the frequency and $k_0=\omega/c$ the wave number in vacuum. The plane wave that propagates in the positive $z$-direction is given by:
 
@@ -228,12 +228,12 @@ We consider two atomic energy levels $E_2>E_1$. By absorbing a photon of energy
 ℏ\omega = E_2-E_1,
 \end{align*}
 ```
-an atom that is initially in the lower energy state $1$ can be excited to state 2. Here $\hbar=h/(2\pi)$ is the reduced Planck constant:
+an atom that is initially in the lower energy state $1$ can be excited to state 2. Here $ℏ=h/(2\pi)$ is the reduced Planck constant:
 
 ```{math}
 :label: eq:laser:planckConstant
 \begin{align*}
-\hbar=\frac{6.62607015\times10^{-34}\ \mathrm{J\,s}}{2\pi}.
+ℏ=\frac{6.62607015\times10^{-34}\ \mathrm{J\,s}}{2\pi}.
 \end{align*}
 ```
 Suppose $W(\omega)$ is the time-averaged electromagnetic energy density *per unit of frequency interval* around frequency $\omega$. Hence $W$ has units $\mathrm{J\,s\,m^{-3}}$. Let $N_1$ and $N_2$ be the number of atoms in states 1 and 2, respectively, where
@@ -436,12 +436,12 @@ $\Delta N/N$ as a function of $(A_{21}+2B_{12}W)t$ when all atoms are in the gro
 ```
 
 
-A way to achieve population inversion between levels 1 and 2, and thus amplification at $\hbar\omega=E_2-E_1$, is to use a third atomic level. In {numref}`fig:laser:laser3level` the ground state is state 1 with two upper levels 2 and 3 such that $E_1<E_2<E_3$. The transition of interest is still that from level 2 to level 1. Initially almost all atoms are in the ground state 1. Then atoms are pumped with rate $R$ from level 1 directly to level 3. The transition $3 \rightarrow 2$ is non-radiative and has a high rate $A_{32}$ so that level 3 is quickly emptied and therefore $N_3$ remains small. State 2 is called a metastable state, because the residence time of each atom in this state is relatively long. Therefore its population tends to increase, leading to population inversion between the metastable state 2 and the lower ground state 1 (which is continuously being depopulated by pumping to the highest level).
+A way to achieve population inversion between levels 1 and 2, and thus amplification at $ℏ\omega=E_2-E_1$, is to use a third atomic level. In {numref}`fig:laser:laser3level` the ground state is state 1 with two upper levels 2 and 3 such that $E_1<E_2<E_3$. The transition of interest is still that from level 2 to level 1. Initially almost all atoms are in the ground state 1. Then atoms are pumped with rate $R$ from level 1 directly to level 3. The transition $3 \rightarrow 2$ is non-radiative and has a high rate $A_{32}$ so that level 3 is quickly emptied and therefore $N_3$ remains small. State 2 is called a metastable state, because the residence time of each atom in this state is relatively long. Therefore its population tends to increase, leading to population inversion between the metastable state 2 and the lower ground state 1 (which is continuously being depopulated by pumping to the highest level).
 
 The direct relaxation rate $A_{31}$ should be small compared with $A_{32}$ so that pumping efficiently populates level 2. Because level 1 is the ground state, a three-level laser requires substantial pumping to deplete it before inversion occurs.
 
 Pumping may be done optically as described, but the energy to transfer atoms from level 1 to level 3 can also be supplied by an electrical discharge in a gas or by an electric current.
-Spontaneous emission provides seed photons in the cavity modes. Once the gain exceeds losses, stimulated emission amplifies these photons and laser oscillation grows. Photons emitted into a resonant cavity mode can stimulate atoms in level 2 to decay to level 1, each adding a photon of energy $\hbar\omega$ to that mode. The **stimulated emission enters the same mode with a fixed phase relation to the exciting light** and hence the light amplitude continuously builds up coherently, while it is bouncing back and forth between the mirrors of the resonator. An output coupler transmits a fraction of the circulating light as useful laser output.
+Spontaneous emission provides seed photons in the cavity modes. Once the gain exceeds losses, stimulated emission amplifies these photons and laser oscillation grows. Photons emitted into a resonant cavity mode can stimulate atoms in level 2 to decay to level 1, each adding a photon of energy $ℏ\omega$ to that mode. The **stimulated emission enters the same mode with a fixed phase relation to the exciting light** and hence the light amplitude continuously builds up coherently, while it is bouncing back and forth between the mirrors of the resonator. An output coupler transmits a fraction of the circulating light as useful laser output.
 
 
 ```{figure} Images/08_09_laser_3level.png

@@ -293,12 +293,12 @@ Another aspect of the Fourier transform is the **uncertainty principle**. It sta
 \end{align*}
 ```
 which simply states that the more $h(x)$ is squeezed by increasing $a$, the more its Fourier transform
-$\mathcal{F}(h)$ spreads out. This principle is illustrated in {numref}`fig:diff:uncertainty`. The uncertainty principle is familiar from quantum physics where it is stated that a particle cannot have both a definite momentum and a definite position. In fact, this is just one particular manifestation of the uncertainty principle just described. A quantum state $|\psi\rangle$ can be described in the position basis $\psi_{x}(x)$ as well as in the momentum basis $\psi_p(p)$. Up to normalization and the change of variable $k=p/\hbar$, the basis transformation between these representations is a Fourier transform
+$\mathcal{F}(h)$ spreads out. This principle is illustrated in {numref}`fig:diff:uncertainty`. The uncertainty principle is familiar from quantum physics where it is stated that a particle cannot have both a definite momentum and a definite position. In fact, this is just one particular manifestation of the uncertainty principle just described. A quantum state $|\psi\rangle$ can be described in the position basis $\psi_{x}(x)$ as well as in the momentum basis $\psi_p(p)$. Up to normalization and the change of variable $k=p/ℏ$, the basis transformation between these representations is a Fourier transform
 
 ```{math}
 \begin{align*}
-\psi_p(p)=\frac{1}{\sqrt{2\pi\hbar}}
-\int_{-\infty}^{\infty}\psi_x(x)e^{-ipx/\hbar}\,\mathrm dx.
+\psi_p(p)=\frac{1}{\sqrt{2\piℏ}}
+\int_{-\infty}^{\infty}\psi_x(x)e^{-ipx/ℏ}\,\mathrm dx.
 \end{align*}
 ```
 Hence, the two are obviously subject to the uncertainty principle! In fact, any two quantum observables which are related by a Fourier transform (also called conjugate variables), such as position and momentum, obey this uncertainty relation.
@@ -583,8 +583,8 @@ where
 ```{math}
 :label: eq:diff:indicatorFunction
 \begin{align*}
-1_{[-a/2, a/2]}(x) = \left\{ \begin{array}{l}1, \text{ if } -\frac{a}{2} \leq x \leq\frac{a}{2}, \\0, \text{ otherwise},
-\end{array}\right.
+1_{[-a/2, a/2]}(x) = \biggl\{\begin{array}{l}1, \text{ if } -\frac{a}{2} \leq x \leq\frac{a}{2}, \\0, \text{ otherwise},
+\end{array}
 \end{align*}
 ```
 and similarly for $1_{[-b/2, b/2]}(y)$.
@@ -894,13 +894,12 @@ We assume that the lens is thin and choose as origin of the coordinate system th
 
 ```{math}
 :label: eq:diff:sphericalWave
-\left\{
-\begin{array}{lr}
+\biggl\{\begin{array}{lr}
 \frac{e^{- i k \sqrt{x^2 + y^2 + (z-f_i)^2}-i\omega t}}{\sqrt{x^2 + y^2 + (z-f_i)^2}},
 &\text{if } (x,y,z) \text{ is inside the cone}, \\
 0,
 &\text{ if } (x,y,z) \text{ is outside the cone},
-\end{array}\right.
+\end{array}
 ```
 
 where we have included the time-dependence. Indeed the surfaces of constant phase:
@@ -929,9 +928,8 @@ where the time dependence has been omitted and
 
 ```{math}
 \begin{align*}
-1_{⊙_a}(x,y)= \left\{ \begin{array}{l}1 \;\;\; \text{ if } x^2+y^2< a^2, \\0 \;\;\; \text{ otherwise}
+1_{⊙_a}(x,y)= \biggl\{\begin{array}{l}1 \;\;\; \text{ if } x^2+y^2< a^2, \\0 \;\;\; \text{ otherwise}
 \end{array}
-\right.
 \end{align*}
 ```
 i.e. $1_{⊙_a}(x,y)=1$ for $(x,y)$ in the exit pupil of the lens and $=0$ otherwise.
@@ -1059,7 +1057,7 @@ Left: cross section of the field of the Airy pattern. Right: intensity of the Ai
 ```
 
 **Remark**.
-In the simple case of a single thin lens, the entrance and exit pupils coincide with the lens itself. As has been explained in the {ref}`Stops section <sec:geo:stops>` of the {ref}`Geometrical Optics chapter <chapter:geo>`, the exit pupil in systems consisting of several lenses is the real or virtual image of the aperture stop under all optical lenses to the right of the stop. To model the effect of diffraction in such more complicated systems, diffraction is assumed to take place entirely in the exit pupil. The field in the exit pupil is first determined by non-paraxial ray tracing and is then integrated over the exit pupil using the Fresnel diffraction integral.
+In the simple case of a single thin lens, the entrance and exit pupils coincide with the lens itself. As has been explained in the [Stops section](https://quadriviumpress.github.io/opticsTextbook/geometricaloptics/#sec-geo-stops) of the {ref}`Geometrical Optics chapter <chapter:geo>`, the exit pupil in systems consisting of several lenses is the real or virtual image of the aperture stop under all optical lenses to the right of the stop. To model the effect of diffraction in such more complicated systems, diffraction is assumed to take place entirely in the exit pupil. The field in the exit pupil is first determined by non-paraxial ray tracing and is then integrated over the exit pupil using the Fresnel diffraction integral.
 
 ### Imaging by a lens
 It follows from the derivations in the previous section that the Airy pattern is the image of a point source infinitely far in front of a lens. In this section we study the imaging of a general object at a finite distance from the lens.
@@ -1124,7 +1122,7 @@ I_o(x_o,y_o,s_o)\,\mathrm dx_o\,\mathrm dy_o.
 where $I_o=\langle|U_o|^2\rangle$ is the mean intensity distribution of the extended source.
 Hence the image intensity is expressed in terms of the intensity of the source by a convolution with the intensity of the PSF. This system is called an **incoherent imaging system**.
 
-3. An object is often illuminated by a spatially incoherent extended light source and then imaged. According to the discussion in the {ref}`Propagation of Mutual Coherence section <sec:coh:scprop>` of the {ref}`Interference chapter <chapter:coh>`, the field that illuminates the object is then partially coherent. It is more coherent when the angle that the source extends at the object is smaller. The intensity in the image plane can be computed by splitting the spatially incoherent source into sufficiently many mutually incoherent point sources and computing the intensities in the image plane due to the illumination of the object by each individual point source. The total intensity in the image plane is then the sum of these intensities.
+3. An object is often illuminated by a spatially incoherent extended light source and then imaged. According to the discussion in the [Propagation of Mutual Coherence section](https://quadriviumpress.github.io/opticsTextbook/interferencecoherence/#sec-coh-scprop) of the {ref}`Interference chapter <chapter:coh>`, the field that illuminates the object is then partially coherent. It is more coherent when the angle that the source extends at the object is smaller. The intensity in the image plane can be computed by splitting the spatially incoherent source into sufficiently many mutually incoherent point sources and computing the intensities in the image plane due to the illumination of the object by each individual point source. The total intensity in the image plane is then the sum of these intensities.
 
 4. We have considered only scalar diffraction theory. However, for a lens with numerical aperture larger than 0.6, the change of polarization can be important. Then a more general diffraction theory is needed [^8].
 

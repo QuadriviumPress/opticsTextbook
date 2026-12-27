@@ -330,6 +330,8 @@ site:
       max_results: 20
       index_all: true
   nav:
+    - title: Book catalogue
+      url: https://quadriviumpress.github.io/
     - title: "Contribute"
       children:
         - title: "Report Issue"
