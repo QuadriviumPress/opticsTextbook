@@ -23,10 +23,9 @@ fi
 npx myst build --md 2>/dev/null || echo "No MD exports configured"
 npx myst build --jats 2>/dev/null || echo "No JATS exports configured"
 
-npm run generate-icons
 npx myst build --html
 npm run inject-scripts
-npm run setup-pwa
+node scripts/setup-pwa.mjs
 
 mkdir -p _build/html/exports/chapters
 [ -f exports/textbook.pdf ] && cp exports/textbook.pdf _build/html/exports/ || true

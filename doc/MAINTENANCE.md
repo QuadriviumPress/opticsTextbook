@@ -423,10 +423,7 @@ opticsTextbook/
 ├── scripts/                   # Utility scripts (organized by function)
 │   ├── build/                # Build-time scripts
 │   │   ├── copy-export-files.js
-│   │   ├── generate-pwa-icons.js
-│   │   ├── generate-pwa-manifest.js
 │   │   ├── inject-custom-scripts.js
-│   │   ├── install-pwa-assets.js
 │   │   └── optimize-images.js
 │   ├── images/               # Image management
 │   │   ├── delete-unreferenced.js

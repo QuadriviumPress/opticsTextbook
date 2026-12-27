@@ -80,21 +80,6 @@ describe('Scripts Directory Structure', () => {
       expect(fs.existsSync(script)).toBe(true);
     });
 
-    test('should have install-pwa-assets.js', () => {
-      const script = path.join(buildDir, 'install-pwa-assets.js');
-      expect(fs.existsSync(script)).toBe(true);
-    });
-
-    test('should have generate-pwa-icons.js', () => {
-      const script = path.join(buildDir, 'generate-pwa-icons.js');
-      expect(fs.existsSync(script)).toBe(true);
-    });
-
-    test('should have generate-pwa-manifest.js', () => {
-      const script = path.join(buildDir, 'generate-pwa-manifest.js');
-      expect(fs.existsSync(script)).toBe(true);
-    });
-
     test('should have optimize-images.js', () => {
       const script = path.join(buildDir, 'optimize-images.js');
       expect(fs.existsSync(script)).toBe(true);
@@ -203,7 +188,6 @@ describe('Scripts Directory Structure', () => {
       const allScripts = [
         'build/copy-export-files.js',
         'build/inject-custom-scripts.js',
-        'build/install-pwa-assets.js',
         'validation/validate-all.js',
         'validation/validate-references.js',
         'transform/standardize-labels.js',

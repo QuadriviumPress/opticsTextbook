@@ -156,7 +156,7 @@ Before submitting, run `npm run validate` to catch missing labels, malformed dir
   - Update `doc/scripts/README.md` when adding or changing behavior.
 - **Configuration:** Some scripts rely on `scripts/config.json` (chapter mappings) and `myst.yml` (TOC, exports). Update both when adding chapters or exports.
 - **Testing:** Add or update Jest tests in `scripts/tests/` when you change scripts. Run `npm test` to verify.
-- **Service worker & PWA:** When modifying `pwa/service-worker.js` or `pwa/manifest.json`, bump cache versions and document changes in the PR description.
+- **Service worker & PWA:** Maintain the shared worker and installer in Bindery. See [PWA setup](PWA_SETUP.md).
 
 ---
 

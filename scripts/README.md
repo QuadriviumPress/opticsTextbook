@@ -11,9 +11,6 @@ scripts/
 ├── build/                  # Build & deployment scripts
 │   ├── copy-export-files.js
 │   ├── inject-custom-scripts.js
-│   ├── install-pwa-assets.js
-│   ├── generate-pwa-icons.js
-│   ├── generate-pwa-manifest.js
 │   └── optimize-images.js
 │
 ├── validation/            # Content validation scripts
@@ -74,8 +71,6 @@ npm run inject-scripts             # Inject custom scripts into HTML
 npm run optimize-images            # Optimize images for web
 
 # PWA setup
-npm run generate-icons             # Generate PWA icons from logo
-npm run generate-manifest          # Generate PWA manifest
 npm run setup-pwa                  # Complete PWA installation
 ```
 

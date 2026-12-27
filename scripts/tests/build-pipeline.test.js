@@ -4,8 +4,6 @@
  * Tests that the build scripts work correctly together:
  * - copy-export-files.js
  * - inject-custom-scripts.js
- * - generate-pwa-manifest.js
- * - install-pwa-assets.js
  */
 
 const fs = require('fs');
@@ -20,9 +18,6 @@ describe('Build Pipeline', () => {
     const requiredScripts = [
       'copy-export-files.js',
       'inject-custom-scripts.js',
-      'generate-pwa-manifest.js',
-      'generate-pwa-icons.js',
-      'install-pwa-assets.js',
       'optimize-images.js'
     ];
 
@@ -52,16 +47,6 @@ describe('Build Pipeline', () => {
       expect(content).toContain('findHtmlFiles');
       expect(content).toContain('script');
     });
-
-    test('generate-pwa-manifest.js should be valid JavaScript', () => {
-      const scriptPath = path.join(SCRIPTS_DIR, 'generate-pwa-manifest.js');
-      const content = fs.readFileSync(scriptPath, 'utf8');
-
-      // Should contain manifest generation logic
-      expect(content).toContain('manifest');
-      expect(content).toContain('myst.yml');
-      expect(content).toContain('json');
-    });
   });
 
   describe('Required Configuration Files', () => {
@@ -82,16 +67,6 @@ describe('Build Pipeline', () => {
       expect(packageJson.scripts['copy-exports']).toBeDefined();
       expect(packageJson.scripts['inject-scripts']).toBeDefined();
       expect(packageJson.scripts['setup-pwa']).toBeDefined();
-    });
-
-    test('should have PWA manifest template', () => {
-      const templatePath = path.join(ROOT_DIR, 'pwa', 'manifest.json.template');
-      expect(fs.existsSync(templatePath)).toBe(true);
-
-      const content = fs.readFileSync(templatePath, 'utf8');
-      // Should contain placeholders
-      expect(content).toContain('{{');
-      expect(content).toContain('}}');
     });
   });
 
@@ -191,38 +166,5 @@ describe('HTML Injection Logic', () => {
 
     // Should detect existing custom-scripts.js
     expect(htmlWithScript.includes('custom-scripts.js')).toBe(true);
-  });
-});
-
-describe('Path Normalization', () => {
-  test('should normalize base paths correctly', () => {
-    const normalizeBasePath = (rawPath) => {
-      if (!rawPath || rawPath === '/') {
-        return '';
-      }
-      return rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
-    };
-
-    expect(normalizeBasePath('')).toBe('');
-    expect(normalizeBasePath('/')).toBe('');
-    expect(normalizeBasePath('/opticsTextbook')).toBe('/opticsTextbook');
-    expect(normalizeBasePath('/opticsTextbook/')).toBe('/opticsTextbook');
-  });
-
-  test('should construct paths with base correctly', () => {
-    const pathWithBase = (basePath, resource = '') => {
-      const trimmed = resource.replace(/^\//, '');
-      if (!trimmed) {
-        return basePath ? `${basePath}/` : '/';
-      }
-      if (!basePath) {
-        return `/${trimmed}`;
-      }
-      return `${basePath}/${trimmed}`;
-    };
-
-    expect(pathWithBase('', 'manifest.json')).toBe('/manifest.json');
-    expect(pathWithBase('/opticsTextbook', 'manifest.json')).toBe('/opticsTextbook/manifest.json');
-    expect(pathWithBase('/opticsTextbook', '/manifest.json')).toBe('/opticsTextbook/manifest.json');
   });
 });

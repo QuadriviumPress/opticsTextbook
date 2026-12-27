@@ -176,16 +176,6 @@ npm run test:coverage
 
 ## PWA Scripts
 
-### Generate PWA Icons
-```bash
-npm run generate-icons
-```
-
-### Generate PWA Manifest
-```bash
-npm run generate-manifest
-```
-
 ### Setup PWA
 ```bash
 npm run setup-pwa
