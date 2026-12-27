@@ -304,6 +304,8 @@ project:
       file: content/Downloads.md
     - title: Author
       file: content/Author/author.md
+    - file: SOURCES.md
+      searchable: false
 site:
   template: book-theme
   title: "Exploring Optics: From Fundamentals to Advanced Applications"
@@ -332,11 +334,11 @@ site:
   nav:
     - title: Book catalogue
       url: https://quadriviumpress.github.io/
+    - title: "Sources & Attribution"
+      url: /sources
     - title: "Contribute"
       children:
         - title: "Report Issue"
           url: https://github.com/QuadriviumPress/opticsTextbook/issues/new?labels=correction
         - title: "Join Project"
           url: https://github.com/QuadriviumPress/opticsTextbook/blob/main/README.md
-    - title: "Sources & Attribution"
-      url: https://github.com/QuadriviumPress/opticsTextbook/blob/main/SOURCES.md
