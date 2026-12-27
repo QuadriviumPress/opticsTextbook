@@ -28,3 +28,10 @@ npm run check
 ## Presentation gap
 
 Problems are bold `**Problem X.Y**` on child pages, as described in [`doc/STYLE_GUIDE.md`](doc/STYLE_GUIDE.md). Callouts already use `{note}`, `{important}`, `{tip}`, and `{warning}`. There is no `{exercise}` or `{solution}` directive. Rewriting problem sets is deferred.
+
+## Published site checks
+
+Both `build` and `check` run `scripts/check-site.mjs`. Keep the published
+page slugs in `scripts/site-check.json` aligned with the TOC when renaming pages.
+For reviewed JPEG photographs, `node scripts/web-photos.mjs images/photo.jpg`
+writes a sibling AVIF. Preserve the original and its attribution.

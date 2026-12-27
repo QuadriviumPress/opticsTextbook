@@ -16,7 +16,7 @@ jobs:
     uses: QuadriviumPress/bindery/.github/workflows/deploy.yml@main
     with:
       pre-build-command: npm run verify
-      build-command: bash scripts/deploy-site.sh
+      build-command: bash scripts/deploy-site.sh && node scripts/check-site.mjs
       output-dir: _build/html
       setup-typst: true
       timeout-minutes: 45
