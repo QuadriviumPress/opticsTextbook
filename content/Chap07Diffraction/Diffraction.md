@@ -25,6 +25,11 @@ downloads:
 (chapter:diff)=
 # Scalar Diffraction Optics
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-07-summary) · [Problems](Problems/DiffractionExercise.md)
+
++++
 
 ```{note} What you should know and be able to do after studying this chapter
 - Be able to derive the angular spectrum decomposition, also known as the plane wave expansion, and understand its physical interpretation.
@@ -1187,6 +1192,7 @@ A few natural hyperbolic media exist for visible frequencies, but there are more
 Spot used for excitation (top left) and for depletion (top middle). Fluorescence signal top right.	In the lower figure the confocal image is compared to the STED image. (P.F. Rodriguez and al., *Building a fast scanning stimulated emission depletion microscope*, Materials Science [(2012)](https://www.semanticscholar.org/paper/Building-a-fast-scanning-stimulated-emission-a-step-Rodriguez-Wu/46d8c4148e93f30cf11e1ae4356620bd5fcd0475))
 ```
 
+(review-07-summary)=
 ## Chapter Summary
 
 - **Angular spectrum method** decomposes fields into plane waves; propagation multiplies each by $e^{ik_z z}$.

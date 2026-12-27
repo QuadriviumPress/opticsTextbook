@@ -11,6 +11,16 @@ Optics stands as one of the most elegant and practically significant branches of
 
 This textbook is designed for undergraduate students encountering optics for the first time, typically in their third or fourth year of physics study. We assume familiarity with calculus and the fundamentals of electricity and magnetism. The mathematical treatment is rigorous yet accessible, emphasizing physical insight alongside mathematical formalism.
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+## Start reading
+
+Begin with [Nature of Light](#chapter:basics). Work through the photon
+examples, then try the [Chapter 1 problems](../Chap01Basics/Problems/BasicsExercise.md)
+without referring to the worked steps.
+
++++
+
 ## Organization and Approach
 
 The text builds understanding from the nature of light and geometric optics

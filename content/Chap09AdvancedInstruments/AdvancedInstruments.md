@@ -13,6 +13,12 @@ downloads:
 (chapter:adv)=
 # Advanced Optical Microscopes
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-09-summary) · [Problems](Problems/AdvancedInstrumentsExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the fundamental resolution limits of optical microscopy and why shorter wavelengths alone cannot always improve resolution.
 - Explain the principle of phase contrast microscopy and how it converts phase information into intensity contrast for imaging transparent objects.
@@ -96,6 +102,7 @@ Collection-mode SNOM schematic: a subwavelength fiber tip gathers light from the
 Atomic-force-microscopy topography of a patterned photonic structure, with a 2.4 μm horizontal scale bar and a 0–60.5 nm height scale. This image does not display a companion optical SNOM panel.
 ```
 
+(review-09-summary)=
 ## Chapter Summary
 
 - **Diffraction limit** constrains conventional optical microscopy to a resolution of approximately $0.61\lambda/\text{NA}$.

@@ -15,6 +15,12 @@ downloads:
 (chapter:coh)=
 # Interference and Coherence
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-06-summary) · [Problems](Problems/InterferenceCoherenceExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand time coherence and spatial coherence.
 - Know how the degree of time coherence can be measured with a Michelson interferometer.
@@ -1185,6 +1191,7 @@ The averaging includes the detector response. The dot product describes polariza
 
 These principles explain why a shared polarization was useful in the scalar calculations above, while also showing that shared polarization alone cannot guarantee fringe visibility.
 
+(review-06-summary)=
 ## Chapter Summary
 
 - **Interference** occurs when two or more coherent waves overlap; the resulting intensity depends on their relative phase.

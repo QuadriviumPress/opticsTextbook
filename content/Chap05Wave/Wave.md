@@ -14,6 +14,12 @@ downloads:
 (chapter:wave)=
 # Wave Equations
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-05-summary) · [Problems](Problems/WaveExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Derive and understand the one-dimensional wave equation and verify that functions of the form $f(x \pm vt)$ are solutions.
 - Describe harmonic waves using wavelength $\lambda$, frequency $\nu$, angular frequency $\omega$, wave number $k$, and phase velocity $v$.
@@ -774,6 +780,7 @@ The Doppler-equivalent speed is about 6930 km/s, or 2.3% of $c$. A galaxy's obse
 
 The Doppler effect thus provides a powerful tool for measuring velocities across an enormous range of scales, from atomic motions to cosmic expansion, making it one of the most practically important wave phenomena in modern science and technology.
 
+(review-05-summary)=
 ## Chapter Summary
 
 - **The wave equation** $\frac{∂^2 u}{∂ x^2} = \frac{1}{v^2}\frac{∂^2 u}{∂ t^2}$ describes wave propagation in one dimension.

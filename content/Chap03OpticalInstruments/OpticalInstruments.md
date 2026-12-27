@@ -13,6 +13,12 @@ downloads:
 (chapter:inst)=
 # Optical Instruments
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-03-summary) · [Problems](Problems/OpticalInstrumentsExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the working principle of a camera.
 - Understand the optics of the eye and its accommodation with the near and far point.
@@ -372,6 +378,7 @@ As seen earlier, angular magnification is $\text{MP}=\alpha_a/\alpha_u$, where $
 Ray angles for a telescope.
 ```
 
+(review-03-summary)=
 ## Chapter Summary
 
 - **The camera** uses a lens to form a real, inverted image on film or a sensor; exposure is controlled by the f-number and shutter speed.

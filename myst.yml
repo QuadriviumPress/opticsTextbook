@@ -69,6 +69,7 @@ project:
     '\Complex': '\mathbb{C}'
   plugins:
     - plugins/simulation.mjs
+    - plugins/reader-navigation.mjs
   options:
     cache: true
 

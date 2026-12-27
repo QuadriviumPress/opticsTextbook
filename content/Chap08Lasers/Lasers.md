@@ -14,6 +14,12 @@ downloads:
 (chapter:laser)=
 # Lasers
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-08-summary) · [Problems](Problems/LasersExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Know the special properties of laser sources.
 - Understand the optical resonator and why it is needed.
@@ -615,6 +621,7 @@ Surface-emitting semiconductor laser: current enters through the top contact and
 
 In the surface-emitting semiconductor laser shown in {numref}`fig:laser:vcsel`, electrical current injects electrons and holes into an active region, where recombination provides optical gain. The beam leaves approximately perpendicular to the chip surface. A vertical-cavity surface-emitting laser (VCSEL) uses mirrors above and below this region, typically distributed Bragg reflectors. This geometry differs from an edge-emitting diode laser, whose cavity runs along the chip and whose output leaves an edge.
 
+(review-08-summary)=
 ## Chapter Summary
 
 - **Laser** stands for Light Amplification by Stimulated Emission of Radiation.

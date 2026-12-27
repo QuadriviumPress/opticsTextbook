@@ -23,6 +23,12 @@ downloads:
 (chapter:basics)=
 # Nature of Light
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Problems](Problems/BasicsExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the historical development of our understanding of light, from Newton's corpuscular theory through Huygens' wave theory to Maxwell's electromagnetic theory and quantum mechanics.
 - Explain wave-particle duality and how different experiments reveal different aspects of light's nature.

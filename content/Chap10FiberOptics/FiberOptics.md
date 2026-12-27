@@ -14,6 +14,12 @@ downloads:
 (chapter:fiber)=
 # Fiber Optics
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-10-summary) · [Problems](Problems/FiberOpticsExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Have a basic understanding of the principles of fiber optics. You understand how light can be confined by total internal reflection and you know how optical fibers give rise to propagation modes. You can list the various dispersion and loss mechanisms that play a role in light propagation through fibers.
 - Describe optical fibers using typical fiber parameters. You know the most important fiber types and connectors, along with their (dis)advantages.
@@ -577,6 +583,7 @@ Other areas of current and future development of fiber optic applications are ph
 
 With new applications of fiber optics arising in sectors such as agriculture, food, space, defense and energy, the field is steadily expanding. It holds promise for developments making processes in those sectors easier to measure, more cost effective and more energy efficient. This makes the field very interesting to follow in the upcoming years.
 
+(review-10-summary)=
 ## Chapter Summary
 
 - **Total internal reflection** confines light in optical fibers when $n_{core} > n_{cladding}$.

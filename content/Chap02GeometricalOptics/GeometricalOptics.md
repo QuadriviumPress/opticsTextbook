@@ -19,6 +19,11 @@ downloads:
 (chapter:geo)=
 # Geometrical Optics
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-02-summary) · [Problems](Problems/GeometricalOpticsExercise.md)
+
++++
 
 ```{note} What you should know and be able to do after studying this chapter
 - Principle of Fermat.
@@ -704,6 +709,7 @@ from that pupil to the image. Diffraction depends on wavelength and
 therefore lies beyond pure geometrical optics. We treat aperture
 diffraction in {ref}`chapter:diff`.
 
+(review-02-summary)=
 ## Chapter Summary
 
 - **Fermat's principle** makes optical path length stationary under small changes to a ray path.

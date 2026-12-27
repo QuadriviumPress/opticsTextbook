@@ -13,6 +13,12 @@ downloads:
 (chapter:pol)=
 # Polarization
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-04-summary) · [Problems](Problems/PolarizationExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand how different states of polarization are related to the ratio of the amplitudes and the difference in phase between two orthogonal components of the electric field.
 - Know that elliptical polarization is the most general state of polarization.
@@ -653,6 +659,7 @@ We conclude that to study what happens to elliptic polarization, it suffices to 
 
 To see what happens to an arbitrary elliptical polarization state in a circular birefringent material, the incident light is best written as a linear combination of left and right circular polarizations.
 
+(review-04-summary)=
 ## Chapter Summary
 
 - **Polarization** describes the orientation of the electric field vector oscillation in an electromagnetic wave.

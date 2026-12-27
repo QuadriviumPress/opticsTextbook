@@ -14,6 +14,12 @@ downloads:
 (chapter:ray)=
 # Ray Vectors and Ray Matrices
 
++++ { "tags": ["no-pdf", "no-docx"] }
+
+[Chapter summary](#review-11-summary) · [Problems](Problems/RayMatrixExercise.md)
+
++++
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the concept of ray vectors $(n\alpha, y)^T$ and how they describe rays in paraxial optics.
 - Know the ray matrices for fundamental optical elements: spherical surfaces, spherical mirrors, and propagation through homogeneous media.
@@ -857,6 +863,7 @@ We therefore conclude that if the coordinates in object space are chosen with re
 Thick-lens ray construction through the principal planes $H_1$ and $H_2$. When the external media have the same refractive index, the signed focal coordinates obey $f_i=-f_o$; object and image coordinates are measured from $H_1$ and $H_2$, respectively.
 ```
 
+(review-11-summary)=
 ## Chapter Summary
 
 - **Ray vectors** $(n\alpha, y)^T$ describe a ray by its angle with the axis (weighted by refractive index) and its height.
