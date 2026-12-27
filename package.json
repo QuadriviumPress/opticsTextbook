@@ -13,7 +13,7 @@
     "start": "myst start",
     "prebuild": "npm run optimize-images && npm run generate-exports",
     "build": "myst build --html && npm run copy-exports && npm run inject-scripts && npm run setup-pwa",
-    "verify": "npm run lint:quiet && npm run validate:references -- --quiet && npm run standardize:labels:check -- --quiet && npm run validate:images -- --quiet && npm run validate:style:quiet && npm run validate:alt-text -- --strict && npm test",
+    "verify": "node scripts/verify-myst.mjs && npm run lint:quiet && npm run validate:references -- --quiet && npm run standardize:labels:check -- --quiet && npm run validate:images -- --quiet && npm run validate:style:quiet && npm run validate:alt-text -- --strict && npm test",
     "check": "npm run verify && myst build --html --strict --check-links",
     "test": "jest",
     "test:coverage": "jest --coverage",
@@ -72,14 +72,14 @@
     "validate:style:strict": "node scripts/validation/validate-style-guide.js --strict"
   },
   "devDependencies": {
+    "mystmd": "1.15.0",
+    "sharp": "0.35.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "cspell": "^10.7.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "markdownlint-cli2": "^0.25.0",
-    "mystmd": "1.15.0",
-    "sharp": "0.35.6",
     "write-good": "^1.0.8"
   },
   "dependencies": {

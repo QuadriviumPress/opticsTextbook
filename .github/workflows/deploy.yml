@@ -1,5 +1,4 @@
-# Deploy the MyST HTML site (with Typst exports + PWA) via Bindery.
-name: Deploy
+name: Deploy MyST to GitHub Pages
 
 on:
   push:
@@ -16,9 +15,9 @@ jobs:
   deploy:
     uses: QuadriviumPress/bindery/.github/workflows/deploy.yml@main
     with:
-      setup-typst: true
-      timeout-minutes: 45
-      node-options: --max-old-space-size=8192
       pre-build-command: npm run verify
       build-command: bash scripts/deploy-site.sh
       output-dir: _build/html
+      setup-typst: true
+      timeout-minutes: 45
+      node-options: --max-old-space-size=8192
