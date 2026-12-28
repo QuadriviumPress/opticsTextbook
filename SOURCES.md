@@ -23,7 +23,7 @@ to the material they support and must not remove existing credit.
 Interactive figures embed simulations hosted by their authors, in an iframe,
 with a caption link back to the running simulation; no simulation code is
 copied into this repository. Directives come from
-[`plugins/simulation.mjs`](plugins/simulation.mjs) (the same plugin pattern as
+[`myst-media/simulation.mjs`](https://github.com/QuadriviumPress/bindery/blob/main/packages/myst-media/simulation.mjs) (the same plugin pattern as
 `modernPhysics`): `{phet}`, `{phet-legacy}`, `{openlyceum}`, and `{simulation}`.
 
 - **PhET Interactive Simulations** (University of Colorado Boulder), CC-BY 4.0.

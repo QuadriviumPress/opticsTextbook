@@ -1,6 +1,6 @@
 /*
  * Styles for the {simulation}, {openlyceum}, and {phet} directives in
- * plugins/simulation.mjs.
+ * myst-media/simulation.mjs.
  *
  * Each of those directives emits an iframe *and* a screenshot as siblings of
  * one figure, because no single node type survives every MyST output format.

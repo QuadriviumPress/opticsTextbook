@@ -1,6 +1,6 @@
 # MyST plugins
 
-[`simulation.mjs`](simulation.mjs) embeds interactive PhET and OpenLyceum
+[`myst-media/simulation.mjs`](https://github.com/QuadriviumPress/bindery/blob/main/packages/myst-media/simulation.mjs) embeds interactive PhET and OpenLyceum
 simulations on the website and falls back to a screenshot plus caption link in
 PDF, DOCX, Markdown, and print. Directives: `{simulation}`, `{openlyceum}`,
 `{phet}`, `{phet-legacy}`.
@@ -13,7 +13,7 @@ Registered in [`../myst.yml`](../myst.yml):
 ```yaml
 project:
   plugins:
-    - plugins/simulation.mjs
+    - node_modules/@quadriviumpress/myst-media/simulation.mjs
 site:
   options:
     # MyST ships only one style file; simulation rules are inlined at the top

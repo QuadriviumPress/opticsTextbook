@@ -70,7 +70,7 @@ project:
     '\Real': '\mathbb{R}'
     '\Complex': '\mathbb{C}'
   plugins:
-    - plugins/simulation.mjs
+    - node_modules/@quadriviumpress/myst-media/simulation.mjs
     - plugins/reader-navigation.mjs
   options:
     cache: true
