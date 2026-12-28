@@ -24,6 +24,6 @@ npx myst build --jats 2>/dev/null || echo "No JATS exports configured"
 
 npx myst build --html
 npm run inject-scripts
-node scripts/setup-pwa.mjs
+npx myst-tools pwa
 
 npm run copy-exports

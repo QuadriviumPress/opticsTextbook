@@ -1,4 +1,6 @@
 version: 1
+# Shared navigation, theme and link rules. Run npm ci first.
+extends: node_modules/@quadriviumpress/myst-tools/myst.base.yml
 project:
   title: "Exploring Optics: From Fundamentals to Advanced Applications"
   description: "A comprehensive textbook on optics, covering fundamental principles, advanced topics, and practical applications in modern optical technologies."
@@ -308,7 +310,6 @@ project:
     - file: SOURCES.md
       searchable: false
 site:
-  template: book-theme
   title: "Exploring Optics: From Fundamentals to Advanced Applications"
   options:
     logo_dark: img/advanced_optics_logo_dark.svg
