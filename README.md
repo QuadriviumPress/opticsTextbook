@@ -23,7 +23,7 @@ The chapter on Lasers ties together many previously discussed concepts, explorin
 The textbook combines comprehensive coverage with interactive elements in its digital version, all freely available under a Creative Commons Attribution-ShareAlike 4.0 International License.
 
 **Interactive simulations**: Chapters embed PhET and OpenLyceum simulations via
-`{phet}`, `{openlyceum}`, and `{phet-legacy}` (see `plugins/simulation.mjs` and
+`{phet}`, `{openlyceum}`, and `{phet-legacy}` (see `myst-media/simulation.mjs` and
 the ledger in [`SOURCES.md`](SOURCES.md)). On the website they run in an iframe;
 exports and print show a screenshot and a link to the live sim.
 
