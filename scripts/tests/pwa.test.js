@@ -11,13 +11,13 @@ test.each(['/', '/opticsTextbook', '/opticsTextbook/'])('install Optics offline 
   const scope = base.endsWith('/') ? base : base + '/';
   try {
     fs.mkdirSync(output, {recursive: true});
-    for (const file of ['myst.yml', 'images/logo.png', 'pwa/offline.html', 'pwa/service-worker.js']) {
+    for (const file of ['myst.yml', 'images/logo.png', 'pwa/offline.html', 'pwa/service-worker.js', 'scripts/site-check.json']) {
       fs.mkdirSync(path.dirname(path.join(cwd, file)), {recursive: true});
       fs.copyFileSync(path.join(root, file), path.join(cwd, file));
     }
     const page = path.join(output, 'index.html');
     fs.writeFileSync(page, '<html><head></head><body>Optics</body></html>');
-    const install = () => execFileSync(process.execPath, [path.join(root, 'scripts/setup-pwa.mjs')],
+    const install = () => execFileSync(process.execPath, [path.join(root, 'node_modules/@quadriviumpress/myst-tools/cli.mjs'), 'pwa'],
       {cwd, env: {...process.env, BASE_URL: base}});
     install();
     const html = fs.readFileSync(page, 'utf8');

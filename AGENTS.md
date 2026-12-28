@@ -19,7 +19,7 @@ npm run check
 
 - `dependencies` keeps `js-yaml`. `mystmd`, `sharp`, `yaml`, the shared MyST tools, and `@types/node` (`^26.6.12`) are in `devDependencies`. `@types/node` is direct so the lockfile resolves Node 26 types; Jest depends on `@types/node` with `*`.
 - Optional `package.json` keys: `keywords`, `repository`, `bugs`, `homepage`, `overrides` (pins `smol-toml` for `markdownlint-cli2`).
-- `build` optimizes images, generates exports, copies them into the site, injects scripts, and installs PWA assets through the shared `scripts/setup-pwa.mjs`.
+- `build` optimizes images, generates exports, copies them into the site, injects scripts, and installs PWA assets through the shared `myst-tools pwa`.
 - `verify` runs the optics lint, reference, label, image, style, and alt-text checks, then Jest.
 - Extra script groups: `export`, `pdf`, `docx`, `lint:*`, `validate:*`, `fix:*`, `images:*`, `standardize:*`, `test`, `test:watch`, `test:coverage`, `clean`, `serve`, `build:no-pwa`.
 - Source lives under `content/ChapNN…/`, not `chapters/ch-NN-slug.md`.
@@ -31,7 +31,7 @@ Problems are bold `**Problem X.Y**` on child pages, as described in [`doc/STYLE_
 
 ## Published site checks
 
-Both `build` and `check` run `scripts/check-site.mjs`. Keep the published
+Both `build` and `check` run `myst-tools check-site`. Keep the published
 page slugs in `scripts/site-check.json` aligned with the TOC when renaming pages.
-For reviewed JPEG photographs, `node scripts/web-photos.mjs images/photo.jpg`
+For reviewed JPEG photographs, `npx myst-tools photos images/photo.jpg`
 writes a sibling AVIF. Preserve the original and its attribution.
