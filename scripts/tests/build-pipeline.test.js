@@ -32,10 +32,8 @@ describe('Build Pipeline', () => {
       const scriptPath = path.join(SCRIPTS_DIR, 'copy-export-files.js');
       const content = fs.readFileSync(scriptPath, 'utf8');
 
-      // Should contain required functions/patterns
-      expect(content).toContain('function');
-      expect(content).toContain('fs.existsSync');
-      expect(content).toContain('exports');
+      expect(content).toContain("@quadriviumpress/myst-tools/copy-exports");
+      expect(content).toContain("copyExports()");
     });
 
     test('inject-custom-scripts.js should be valid JavaScript', () => {
