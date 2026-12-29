@@ -8,10 +8,6 @@ tags:
 (appendix:vectorCalculus)=
 # Appendix D: Vector Calculus for Electromagnetic Fields
 
-> "The theory of the electromagnetic field is the most successful physical theory we have. It describes precisely how electromagnetic fields propagate and interact with matter."
->
-> — Richard Feynman
-
 ```{note}
 Vector calculus provides the mathematical language of electromagnetism. While Maxwell's equations can be written in component form, their true elegance and physical meaning emerge when expressed using vector notation. This mathematical framework doesn't just simplify calculations—it reveals the fundamental geometric and topological properties of electromagnetic fields that govern all optical phenomena.
 ```
@@ -109,9 +105,11 @@ A **vector field** assigns a vector to each point in space. In optics, we common
 ```{note} Example: Plane Wave in Different Coordinates
 A plane wave traveling in the z-direction:
 
-**Cartesian**: $\vec{E} = E_0 \cos(kz - \omega t)\hat{x}$
-**Cylindrical**: $\vec{E} = E_0 \cos(kz - \omega t)\hat{x}$ (same, since the wave is independent of ρ and φ)
-**Spherical**: More complex due to coordinate transformation, but reduces to Cartesian form for $r \gg \lambda$
+- **Cartesian**: $\vec{E} = E_0 \cos(kz - \omega t)\hat{x}$
+- **Cylindrical**: $\vec{E} = E_0 \cos(kz - \omega t)(\cos\phi\,\hat{\rho} - \sin\phi\,\hat{\phi})$
+- **Spherical**: $\vec{E} = E_0 \cos(kr\cos\theta - \omega t)(\sin\theta\cos\phi\,\hat{r} + \cos\theta\cos\phi\,\hat{\theta} - \sin\phi\,\hat{\phi})$
+
+All three describe the same field. The Cartesian form is simplest because the direction of $\hat{x}$ never changes.
 ```
 
 ### D.2.3 Coordinate Transformations
@@ -152,16 +150,16 @@ $$\nabla f = \frac{\partial f}{\partial r}\hat{r} + \frac{1}{r}\frac{\partial f}
 
 ### D.3.3 Applications in Optics
 
-**Electric potential**: If the electric field derives from a potential, $\vec{E} = -\nabla V$
+**Electric potential**: In electrostatics, $\vec{E} = -\nabla V$. When fields vary in time, the vector potential also contributes: $\vec{E} = -\nabla V - \partial\vec{A}/\partial t$
 
-```{note} Example: Spherical Wave Potential
-For a point source at the origin:
+```{note} Example: Gradient of a Spherical Wave
+For a scalar spherical wave from the origin:
 $$V(r) = \frac{A}{r}e^{i(kr - \omega t)}$$
 
-The electric field is:
-$$\vec{E} = -\nabla V = -\frac{\partial V}{\partial r}\hat{r} = \frac{A}{r^2}(1 + ikr)e^{i(kr - \omega t)}\hat{r}$$
+The gradient is radial:
+$$\nabla V = \frac{\partial V}{\partial r}\hat{r} = -\frac{A}{r^2}(1 - ikr)e^{i(kr - \omega t)}\hat{r}$$
 
-This shows both near-field ($1/r^2$) and far-field ($ik/r$) components.
+One term falls as $1/r^2$ and dominates near the source. The other falls as $1/r$ and dominates far away. This gradient is not the electric field of a light wave: a radiated field is perpendicular to $\hat{r}$, and the $\partial\vec{A}/\partial t$ term cancels the radial $1/r$ part.
 ```
 
 **Refractive index gradients**: In graded-index media, $\nabla n$ determines ray bending:
@@ -215,16 +213,16 @@ This tells us that electric field lines originate from positive charges and term
 **No magnetic monopoles**:
 $$\nabla \cdot \vec{B} = 0$$
 
-Magnetic field lines always form closed loops—they have no beginning or end.
+Magnetic field lines have no beginning or end.
 
-```{note} Example: Spherical Wave Divergence
-For a spherical wave $\vec{E} = \frac{A}{r}e^{i(kr - \omega t)}\hat{r}$:
+```{note} Example: Why a Light Wave Cannot Be Radial
+Suppose a spherical wave had a radial field, $\vec{E} = \frac{A}{r}e^{i(kr - \omega t)}\hat{r}$:
 
 $$\nabla \cdot \vec{E} = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2 \frac{A}{r}e^{i(kr - \omega t)}\right) = \frac{A}{r^2}\frac{\partial}{\partial r}(re^{i(kr - \omega t)})$$
 
 $$= \frac{A}{r^2}(1 + ikr)e^{i(kr - \omega t)}$$
 
-This is non-zero due to the point source at the origin. For a plane wave (no sources), the divergence would be exactly zero.
+This is non-zero everywhere, so Gauss's law would require charge throughout space. A spherical light wave in vacuum must therefore have its $1/r$ field perpendicular to $\hat{r}$. For the same reason, a plane wave has zero divergence only when its field is perpendicular to $\vec{k}$.
 ```
 
 ## D.5 The Curl: Measuring Rotation and Circulation
@@ -276,12 +274,12 @@ Current and time-varying electric fields create circulating magnetic fields.
 ```{note} Example: Circularly Polarized Wave
 For a circularly polarized wave $\vec{E} = E_0(\hat{x} + i\hat{y})e^{i(kz - \omega t)}$:
 
-$$\nabla \times \vec{E} = \frac{\partial E_y}{\partial z}\hat{x} - \frac{\partial E_x}{\partial z}\hat{y} = ik E_0(-i\hat{x} + \hat{y})e^{i(kz - \omega t)} = ikE_0(-\hat{y} - i\hat{x})e^{i(kz - \omega t)}$$
+$$\nabla \times \vec{E} = -\frac{\partial E_y}{\partial z}\hat{x} + \frac{\partial E_x}{\partial z}\hat{y} = kE_0(\hat{x} + i\hat{y})e^{i(kz - \omega t)} = k\vec{E}$$
 
-From Faraday's law:
-$$\vec{B} = -\frac{1}{i\omega}\nabla \times \vec{E} = \frac{k}{\omega}E_0(-\hat{y} - i\hat{x})e^{i(kz - \omega t)} = \frac{E_0}{c}(-\hat{y} - i\hat{x})e^{i(kz - \omega t)}$$
+From Faraday's law, $\nabla \times \vec{E} = i\omega\vec{B}$, so:
+$$\vec{B} = \frac{1}{i\omega}\nabla \times \vec{E} = \frac{E_0}{c}(-i\hat{x} + \hat{y})e^{i(kz - \omega t)}$$
 
-The magnetic field is perpendicular to the electric field and rotates with it, maintaining circular polarization.
+This equals $\hat{z} \times \vec{E}/c$. The magnetic field is perpendicular to the electric field and rotates with it, maintaining circular polarization.
 ```
 
 ## D.6 The Laplacian: Wave Equations and Diffusion
@@ -292,7 +290,7 @@ The **Laplacian** is the divergence of the gradient:
 
 $$\nabla^2 f = \nabla \cdot (\nabla f) = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2}$$
 
-For vector fields, the Laplacian operates on each component:
+For vector fields, the Laplacian operates on each Cartesian component:
 $$\nabla^2 \vec{F} = (\nabla^2 F_x)\hat{x} + (\nabla^2 F_y)\hat{y} + (\nabla^2 F_z)\hat{z}$$
 
 ### D.6.2 Laplacian in Different Coordinate Systems
@@ -319,15 +317,15 @@ where $k = \omega\sqrt{\mu_0\epsilon_0} = \omega/c$.
 ```{note} Example: Gaussian Beam Solution
 The Gaussian beam is a solution to the paraxial wave equation (an approximation to the Helmholtz equation):
 
-$$\vec{E}(x,y,z) = E_0 \frac{w_0}{w(z)} \exp\left(-\frac{x^2 + y^2}{w^2(z)}\right) \exp\left(ikz - ik\frac{x^2 + y^2}{2R(z)} + i\zeta(z)\right)$$
+$$E(x,y,z) = E_0 \frac{w_0}{w(z)} \exp\left(-\frac{x^2 + y^2}{w^2(z)}\right) \exp\left(ikz + ik\frac{x^2 + y^2}{2R(z)} - i\zeta(z)\right)$$
 
 where:
-- $w(z) = w_0\sqrt{1 + (z/z_R)^2}$ is the beam waist
+- $w(z) = w_0\sqrt{1 + (z/z_R)^2}$ is the beam radius, with its minimum (the waist) $w_0$ at $z=0$
 - $R(z) = z[1 + (z_R/z)^2]$ is the radius of curvature
 - $z_R = \pi w_0^2/\lambda$ is the Rayleigh range
 - $\zeta(z) = \arctan(z/z_R)$ is the Gouy phase
 
-This solution satisfies the paraxial Helmholtz equation and represents the fundamental mode of laser cavities.
+This solution satisfies the paraxial Helmholtz equation and represents the fundamental mode of a stable cavity with spherical mirrors.
 ```
 
 ## D.7 Vector Identities and Relationships
@@ -345,7 +343,7 @@ These identities are essential for manipulating Maxwell's equations:
   - Physical Significance
 * - **Divergence of curl**
   - $\nabla \cdot (\nabla \times \vec{F}) = 0$
-  - Magnetic field has no divergence
+  - $\vec{B} = \nabla \times \vec{A}$ has no divergence
 * - **Curl of gradient**
   - $\nabla \times (\nabla f) = 0$
   - Conservative fields
@@ -375,12 +373,12 @@ $$\nabla^2 \vec{E} = \mu_0 \epsilon_0 \frac{\partial^2 \vec{E}}{\partial t^2}$$
 
 At interfaces between different media, Maxwell's equations impose boundary conditions:
 
-**Tangential electric field**: $\hat{n} \times (\vec{E}_2 - \vec{E}_1) = 0$
-**Normal electric displacement**: $\hat{n} \cdot (\vec{D}_2 - \vec{D}_1) = \sigma_f$
-**Tangential magnetic field**: $\hat{n} \times (\vec{B}_2 - \vec{B}_1) = \mu_0 \vec{K}_f$
-**Normal magnetic field**: $\hat{n} \cdot (\vec{B}_2 - \vec{B}_1) = 0$
+- **Tangential electric field**: $\hat{n} \times (\vec{E}_2 - \vec{E}_1) = 0$
+- **Normal electric displacement**: $\hat{n} \cdot (\vec{D}_2 - \vec{D}_1) = \sigma_f$
+- **Tangential magnetic field intensity**: $\hat{n} \times (\vec{H}_2 - \vec{H}_1) = \vec{K}_f$
+- **Normal magnetic field**: $\hat{n} \cdot (\vec{B}_2 - \vec{B}_1) = 0$
 
-where $\sigma_f$ is free surface charge density and $\vec{K}_f$ is free surface current density.
+where $\hat{n}$ points from medium 1 into medium 2, $\sigma_f$ is free surface charge density and $\vec{K}_f$ is free surface current density.
 
 ## D.8 Applications to Wave Propagation
 
@@ -408,7 +406,7 @@ $$\vec{S} = \frac{1}{\mu_0}\vec{E} \times \vec{B}$$
 
 For a plane wave: $|\vec{S}| = \frac{|\vec{E}|^2}{\mu_0 c} = \frac{|\vec{E}|^2}{Z_0}$
 
-where $Z_0 = \sqrt{\mu_0/\epsilon_0} = 377\,\Omega$ is the impedance of free space.
+where $Z_0 = \sqrt{\mu_0/\epsilon_0} = 377\,\Omega$ is the impedance of free space. This is the instantaneous value for real fields. For a linearly polarized wave of amplitude $E_0$, the time average is $E_0^2/(2Z_0)$.
 
 **Electromagnetic momentum density**:
 $$\vec{g} = \epsilon_0 \vec{E} \times \vec{B} = \frac{\vec{S}}{c^2}$$
@@ -418,18 +416,18 @@ $$\vec{g} = \epsilon_0 \vec{E} \times \vec{B} = \frac{\vec{S}}{c^2}$$
 For spherical waves emanating from a point source:
 $$\vec{E}(r,\theta,\phi) = \frac{f(\theta,\phi)}{r} e^{i(kr - \omega t)} \hat{\theta} + \frac{g(\theta,\phi)}{r} e^{i(kr - \omega t)} \hat{\phi}$$
 
-The radial component vanishes in the far field due to the transversality condition $\nabla \cdot \vec{E} = 0$.
+This is the far-field form. The condition $\nabla \cdot \vec{E} = 0$ forces any radial component to fall off faster than $1/r$.
 
 ```{note} Example: Electric Dipole Radiation
-An oscillating electric dipole $\vec{p}(t) = p_0 \cos(\omega t)\hat{z}$ produces:
+Far from an oscillating electric dipole $\vec{p}(t) = p_0 \cos(\omega t)\hat{z}$:
 
-$$\vec{E}(r,\theta,t) = \frac{\mu_0 \omega^2 p_0 \sin\theta}{4\pi r} \cos(\omega t - kr + \phi) \hat{\theta}$$
+$$\vec{E}(r,\theta,t) = -\frac{\mu_0 \omega^2 p_0 \sin\theta}{4\pi r} \cos(\omega t - kr) \hat{\theta}$$
 
-$$\vec{B}(r,\theta,t) = \frac{\mu_0 \omega^2 p_0 \sin\theta}{4\pi c r} \cos(\omega t - kr + \phi) \hat{\phi}$$
+$$\vec{B}(r,\theta,t) = -\frac{\mu_0 \omega^2 p_0 \sin\theta}{4\pi c r} \cos(\omega t - kr) \hat{\phi}$$
 
 The radiated power pattern is: $P(\theta) \propto \sin^2\theta$
 
-This shows why dipole antennas have directional radiation patterns and why Rayleigh scattering depends on $\sin^2\theta$.
+This shows why dipole antennas have directional radiation patterns and why light scattered by small particles is polarized. Here $\theta$ is measured from the dipole axis, which follows the polarization of the incident light.
 ```
 
 ## D.9 Applications to Guided Waves
@@ -444,7 +442,9 @@ $$\frac{1}{\rho}\frac{\partial}{\partial \rho}\left(\rho\frac{\partial E_z}{\par
 
 where $\gamma^2 = k^2 - \beta^2$ and $\beta$ is the propagation constant.
 
-**Solutions**: Bessel functions for the radial dependence, sinusoidal functions for the azimuthal dependence.
+Here $k$ is the wave number in the material, so $\gamma^2$ is positive in the core and negative in the cladding of a guided mode.
+
+**Solutions**: Ordinary Bessel functions for the radial dependence in the core, decaying modified Bessel functions in the cladding, and sinusoidal functions for the azimuthal dependence.
 
 ### D.9.2 Optical Fibers
 
@@ -457,7 +457,7 @@ In step-index optical fibers, we have:
 The fundamental mode (LP₀₁) has an approximately Gaussian transverse profile:
 $$E(\rho) \propto e^{-\rho^2/w^2}$$
 
-where $w$ is the mode field radius, related to the V-parameter:
+where $w$ is the mode field radius. For a core of radius $a$, the ratio $w/a$ depends on the V-parameter:
 $$V = \frac{2\pi a}{\lambda}\sqrt{n_1^2 - n_2^2}$$
 
 **Single-mode condition**: $V < 2.405$ (cutoff for first higher-order mode)
@@ -492,15 +492,17 @@ In nonlinear media, the polarization depends nonlinearly on the field:
 $$\vec{P} = \epsilon_0 \chi^{(1)} \vec{E} + \epsilon_0 \chi^{(2)} \vec{E}\vec{E} + \epsilon_0 \chi^{(3)} \vec{E}\vec{E}\vec{E} + \cdots$$
 
 This leads to coupled wave equations:
-$$\nabla^2 \vec{E} - \mu_0 \epsilon_0 \frac{\partial^2 \vec{E}}{\partial t^2} = \mu_0 \frac{\partial^2 \vec{P}_{NL}}{\partial t^2}$$
+$$\nabla^2 \vec{E} - \frac{n^2}{c^2} \frac{\partial^2 \vec{E}}{\partial t^2} = \mu_0 \frac{\partial^2 \vec{P}_{NL}}{\partial t^2}$$
+
+The refractive index $n$ accounts for the linear term $\chi^{(1)}$, and $\vec{P}_{NL}$ contains the rest. The equation assumes $\nabla \cdot \vec{E} \approx 0$.
 
 ### D.10.3 Quantum Optics
 
 The electromagnetic field operators satisfy commutation relations:
 $$[\hat{E}_i(\vec{r}), \hat{E}_j(\vec{r}')] = 0$$
-$$[\hat{E}_i(\vec{r}), \hat{B}_j(\vec{r}')] = i\hbar c \epsilon_{ijk} \nabla_k \delta^3(\vec{r} - \vec{r}')$$
+$$[\hat{E}_i(\vec{r}), \hat{B}_j(\vec{r}')] = -\frac{i\hbar}{\epsilon_0} \epsilon_{ijk} \nabla_k \delta^3(\vec{r} - \vec{r}')$$
 
-These lead to uncertainty principles and quantum effects like photon antibunching and squeezed light.
+Here $\nabla$ acts on $\vec{r}$, and repeated indices are summed. Because $\hat{E}$ and $\hat{B}$ do not commute, they obey an uncertainty relation. The quantized field also allows effects with no classical counterpart, such as photon antibunching and squeezed light.
 
 ## D.11 Computational Methods
 
@@ -509,7 +511,7 @@ These lead to uncertainty principles and quantum effects like photon antibunchin
 Discretize Maxwell's equations on a grid:
 $$\frac{\partial E_x}{\partial t} = \frac{1}{\epsilon}\left(\frac{H_z(y+\Delta y) - H_z(y)}{\Delta y} - \frac{H_y(z+\Delta z) - H_y(z)}{\Delta z}\right)$$
 
-**Yee algorithm**: Stagger electric and magnetic field components in space and time for stability.
+**Yee algorithm**: Stagger electric and magnetic field components in space and time, which makes the differences accurate to second order. Stability also requires a small enough time step (the Courant condition).
 
 ### D.11.2 Finite Element Methods
 
@@ -521,10 +523,10 @@ $$[K]\{E\} = \omega^2[M]\{E\}$$
 
 ### D.11.3 Method of Moments
 
-For scattering problems, solve the integral equation:
+For scattering by a perfect conductor, the total tangential field vanishes on the surface. This gives an integral equation for the induced current $\vec{J}$ (tangential components only):
 $$\vec{E}^{inc}(\vec{r}) = -\int \overleftrightarrow{G}(\vec{r},\vec{r}') \cdot \vec{J}(\vec{r}') d^3r'$$
 
-where $\overleftrightarrow{G}$ is the dyadic Green's function.
+where $\overleftrightarrow{G}$ is the dyadic Green's function, defined here to include the factor $i\omega\mu_0$.
 
 ## D.12 Summary and Physical Insights
 
@@ -582,13 +584,14 @@ Find the field components for the TE₁₀ mode in a rectangular waveguide with 
 
 For TE modes, $E_z = 0$ and we solve for $H_z$.
 
-**Boundary conditions**: $E_x = E_y = 0$ at conducting walls.
+**Boundary conditions**: The tangential electric field vanishes at the conducting walls, so $E_y = 0$ at $x = 0, a$ and $E_x = 0$ at $y = 0, b$.
 
 **Ansatz**: $H_z(x,y) = H_0 \cos\left(\frac{\pi x}{a}\right) e^{i(\beta z - \omega t)}$
 
 **From Maxwell's equations**:
-$$E_x = \frac{i\beta}{\gamma^2} \frac{\partial H_z}{\partial y} = 0$$
-$$E_y = -\frac{i\beta}{\gamma^2} \frac{\partial H_z}{\partial x} = \frac{i\beta \pi H_0}{\gamma^2 a} \sin\left(\frac{\pi x}{a}\right) e^{i(\beta z - \omega t)}$$
+$$E_x = \frac{i\omega\mu_0}{\gamma^2} \frac{\partial H_z}{\partial y} = 0$$
+$$H_x = \frac{i\beta}{\gamma^2} \frac{\partial H_z}{\partial x}, \qquad H_y = \frac{i\beta}{\gamma^2} \frac{\partial H_z}{\partial y} = 0$$
+$$E_y = -\frac{i\omega\mu_0}{\gamma^2} \frac{\partial H_z}{\partial x} = \frac{i\omega\mu_0 \pi H_0}{\gamma^2 a} \sin\left(\frac{\pi x}{a}\right) e^{i(\beta z - \omega t)}$$
 
 **Dispersion relation**: $\gamma^2 = (\pi/a)^2$, so
 $$\beta^2 = \frac{\omega^2}{c^2} - \frac{\pi^2}{a^2}$$
@@ -610,7 +613,7 @@ Analyze the scattering of a plane wave by a dielectric sphere using vector spher
 **Expand in spherical harmonics**: The incident, scattered, and internal fields are expanded as:
 $$\vec{E} = \sum_{l,m} [a_{lm} \vec{M}_{lm}^{(1)} + b_{lm} \vec{N}_{lm}^{(1)}]$$
 
-where $\vec{M}$ and $\vec{N}$ are vector spherical harmonics.
+where $\vec{M}$ and $\vec{N}$ are vector spherical harmonics. The superscript (1) marks functions that are finite at the origin, used for the incident and internal fields. The scattered field uses outgoing functions instead.
 
 **Boundary conditions**: At $r = R$ (sphere surface):
 - Tangential electric field continuous
@@ -621,7 +624,7 @@ where $\vec{M}$ and $\vec{N}$ are vector spherical harmonics.
 **Scattering cross-section**:
 $$\sigma_{scat} = \frac{2\pi}{k^2} \sum_{l=1}^{\infty} (2l+1)(|a_l|^2 + |b_l|^2)$$
 
-**Rayleigh limit** ($kR \ll 1$): $\sigma_{scat} \propto (kR)^4 \propto \lambda^{-4}$ (why the sky is blue)
+**Rayleigh limit** ($kR \ll 1$): $\sigma_{scat} \propto R^2 (kR)^4 \propto R^6/\lambda^4$. Shorter wavelengths scatter more strongly, which is the main reason the sky looks blue.
 ```
 
 ### D.13.3 Gaussian Beam Propagation
@@ -642,11 +645,13 @@ A Gaussian beam with waist $w_0$ is focused by a lens of focal length $f$. Find 
 **If the beam waist is at the lens** ($z = 0$, so $q_{in} = iz_R$):
 $$q_{out} = \frac{iz_R}{-iz_R/f + 1} = \frac{iz_R f}{f - iz_R}$$
 
-**Output waist location**: $z_{out} = \text{Re}(q_{out}) = \frac{z_R^2 f}{f^2 + z_R^2}$
+Multiplying out gives $\text{Re}(q_{out}) = -\frac{z_R^2 f}{f^2 + z_R^2}$. Since $q = z + iz_R$ measures $z$ from the waist, the negative sign means that the waist is still ahead.
+
+**Output waist location**: a distance $\frac{z_R^2 f}{f^2 + z_R^2}$ beyond the lens
 
 **Output waist size**: $w_{out} = w_0 \frac{f}{\sqrt{f^2 + z_R^2}}$
 
-**Minimum waist** occurs when $f = z_R$: $w_{min} = w_0/\sqrt{2}$
+**Limits**: A shorter focal length always gives a smaller waist. For $f \ll z_R$ the waist is $w_{out} \approx \lambda f/(\pi w_0)$, close to the focal plane. The waist is farthest from the lens, at $z_R/2$, when $f = z_R$; there $w_{out} = w_0/\sqrt{2}$.
 ```
 
 ## D.14 Practice Problems
@@ -657,10 +662,11 @@ $$q_{out} = \frac{iz_R}{-iz_R/f + 1} = \frac{iz_R f}{f - iz_R}$$
 :class: exercise
 
 Calculate the following for the vector field $\vec{F} = x^2 y \hat{x} + y^2 z \hat{y} + z^2 x \hat{z}$:
-a) $\nabla \cdot \vec{F}$
-b) $\nabla \times \vec{F}$
-c) $\nabla^2 \vec{F}$
-d) Is this field conservative? Why or why not?
+
+- (a) $\nabla \cdot \vec{F}$
+- (b) $\nabla \times \vec{F}$
+- (c) $\nabla^2 \vec{F}$
+- (d) Is this field conservative? Why or why not?
 ```
 
 ### D.14.2 Electromagnetic Waves
@@ -669,10 +675,11 @@ d) Is this field conservative? Why or why not?
 :class: exercise
 
 A plane electromagnetic wave has an electric field $\vec{E} = E_0(\hat{x} + i\hat{y})e^{i(kz - \omega t)}$.
-a) Find the magnetic field $\vec{B}$
-b) Calculate the Poynting vector $\vec{S}$
-c) What type of polarization is this?
-d) Calculate the time-averaged energy density
+
+- (a) Find the magnetic field $\vec{B}$
+- (b) Calculate the Poynting vector $\vec{S}$
+- (c) What type of polarization is this?
+- (d) Calculate the time-averaged energy density
 ```
 
 ### D.14.3 Waveguide Modes
@@ -681,10 +688,11 @@ d) Calculate the time-averaged energy density
 :class: exercise
 
 For a step-index optical fiber with core radius $a = 5$ μm, core index $n_1 = 1.46$, and cladding index $n_2 = 1.45$:
-a) Calculate the V-parameter at λ = 1550 nm
-b) How many modes can propagate?
-c) Find the mode field radius for the fundamental mode
-d) What happens if the wavelength is changed to 800 nm?
+
+- (a) Calculate the V-parameter at λ = 1550 nm
+- (b) How many modes can propagate?
+- (c) Find the mode field radius for the fundamental mode
+- (d) What happens if the wavelength is changed to 800 nm?
 ```
 
 ### D.14.4 Boundary Conditions
@@ -693,19 +701,16 @@ d) What happens if the wavelength is changed to 800 nm?
 :class: exercise
 
 Light travels from air (n₁ = 1) into glass (n₂ = 1.5) at 45° incidence:
-a) Apply boundary conditions to find reflection and transmission coefficients
-b) Calculate the phase change upon reflection for s and p polarizations
-c) Find the Brewster angle for this interface
-d) What happens to the Poynting vector at the interface?
+
+- (a) Apply boundary conditions to find reflection and transmission coefficients
+- (b) Calculate the phase change upon reflection for s and p polarizations
+- (c) Find the Brewster angle for this interface
+- (d) What happens to the Poynting vector at the interface?
 ```
 
 ## D.15 Final Thoughts: The Mathematical Beauty of Electromagnetism
 
 Vector calculus provides more than computational tools—it reveals the geometric and topological structure underlying electromagnetic phenomena. The elegance of Maxwell's equations in vector form reflects deep symmetries in space and time that govern how information and energy propagate through the universe.
-
-> "Maxwell's equations are the most beautiful equations in physics. They connect electricity, magnetism, and light in a unified theory that has stood unchanged for over 150 years."
->
-> — Freeman Dyson
 
 The mathematical framework we've explored connects to fundamental concepts throughout physics:
 

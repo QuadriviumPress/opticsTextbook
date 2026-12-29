@@ -12,7 +12,7 @@ This glossary provides concise definitions of key terms used throughout this opt
 ```{glossary}
 
 Aberration
-:  A departure from ideal behavior in an optical system where the system fails to focus all rays to a single point.
+:  A departure from ideal imaging, in which rays from one object point do not all meet at one image point.
 
 Absorption
 :  The process by which light energy is converted to other forms, typically heat, as it passes through a material.
@@ -21,7 +21,7 @@ Accommodation
 :  The ability of the eye to adjust its focal length to focus on objects at different distances by changing lens shape.
 
 Amplitude
-:  The maximum displacement of a wave from its equilibrium position; determines the intensity of light.
+:  The maximum displacement of a wave from its equilibrium value. The intensity of light is proportional to its square.
 
 Angstrom
 :  A unit of length equal to 10⁻¹⁰ meters, used to measure wavelengths of ultraviolet and visible light.
@@ -45,10 +45,10 @@ Birefringence
 :  The property of certain materials to have two different refractive indices depending on polarization direction.
 
 Brewster's Angle
-:  The angle of incidence at which reflected light is completely polarized.
+:  The angle of incidence at which light polarized in the plane of incidence is not reflected, so the reflected light is completely polarized.
 
 Candela
-:  The SI unit of luminous intensity, measuring the perceived brightness of light.
+:  The SI unit of luminous intensity, equal to one lumen per steradian.
 
 Coherence
 :  A measure of the correlation between different points in a light field.
@@ -72,10 +72,10 @@ Cornea
 :  The transparent front surface of the eye that provides most of the refractive power.
 
 Corpuscular Theory
-:  Newton's theory of light as consisting of streams of particles (photons).
+:  Newton's theory of light as streams of small particles (corpuscles). These are not the photons of quantum theory.
 
 Critical Angle
-:  The minimum angle of incidence at which total internal reflection occurs.
+:  The smallest angle of incidence at which total internal reflection occurs, for light traveling toward a medium of lower index.
 
 Crystalline Lens
 :  The flexible lens in the eye behind the cornea that adjusts its curvature.
@@ -99,7 +99,7 @@ Diffraction
 :  The bending and spreading of light waves when passing through an aperture or around an obstacle.
 
 Diffraction Grating
-:  A periodic structure with many slits or grooves that creates a diffraction pattern.
+:  A periodic structure of many slits or grooves that sends each wavelength into distinct directions.
 
 Diopter
 :  A unit of optical power equal to the reciprocal of focal length in meters.
@@ -240,7 +240,7 @@ Jones Vector
 :  A two-component complex vector describing the polarization state of light.
 
 Kerr Effect
-:  The nonlinear optical effect where an electric field induces birefringence.
+:  A change in refractive index proportional to the square of an applied electric field.
 
 Laser
 :  Light Amplification by Stimulated Emission of Radiation; a device that produces coherent light.
@@ -276,7 +276,7 @@ Luminance
 :  The luminous intensity per unit projected area of a light source.
 
 Luminous Efficiency
-:  The ratio of luminous flux to radiant flux.
+:  The luminous efficacy (luminous flux divided by radiant flux) as a fraction of its maximum, 683 lumens per watt.
 
 Luminous Flux
 :  The total perceived power of light emission, measured in lumens.
@@ -297,7 +297,7 @@ Maxwell's Equations
 :  Four fundamental equations describing electric and magnetic fields.
 
 Meridional Ray
-:  A ray that passes through the optical axis of the system.
+:  A ray that lies in a plane containing the optical axis.
 
 Michelson Interferometer
 :  An interferometer using a beam splitter and two mirrors.
@@ -309,7 +309,7 @@ Microwaves
 :  Electromagnetic radiation with wavelengths from about 1 mm to 1 m.
 
 Mode
-:  A discrete solution to Maxwell's equations in a cavity.
+:  A field pattern that keeps its shape in a cavity or waveguide.
 
 Modulation
 :  The process of varying amplitude, frequency, or phase of a carrier wave.
@@ -348,7 +348,7 @@ Normal Incidence
 :  Light hitting a surface perpendicular to the surface.
 
 Normal Dispersion
-:  The case where refractive index decreases with increasing wavelength.
+:  The usual case, in which refractive index decreases with increasing wavelength.
 
 Numerical Aperture
 :  A dimensionless number characterizing the range of angles focused by a lens.
@@ -393,7 +393,7 @@ Optics
 :  The branch of physics dealing with light and its applications.
 
 Ordinary Ray
-:  In birefringent materials, the ray without the anomalous refractive index.
+:  In a birefringent crystal, the ray whose refractive index does not depend on its direction.
 
 Order of Interference
 :  An integer m labeling the maxima in an interference pattern.
@@ -426,7 +426,7 @@ Phase Velocity
 :  The velocity of a wave surface of constant phase.
 
 Photometry
-:  The measurement and science of visible light.
+:  The measurement of light as perceived by the human eye.
 
 Photon
 :  A quantum of light with energy E = hν.
@@ -453,16 +453,16 @@ Polarizer
 :  An optical element that converts unpolarized light into polarized light.
 
 Principal Planes
-:  For thick lenses, the planes where the lens can be treated as thin.
+:  Two planes used to describe a thick lens or lens system. Measured from them, object and image distances obey the thin-lens equation.
 
 Principal Points
-:  Special points on the optical axis including focal points.
+:  The points where the principal planes cross the optical axis.
 
 Prism
 :  A transparent optical element with flat surfaces.
 
 Propagation Constant
-:  In waveguides, related to wavelength by β = 2π/λ.
+:  The phase change per unit length along a waveguide, β = 2πn/λ, where n is the effective index of the mode.
 
 Pupil
 :  The opening in the iris through which light enters the eye.
@@ -489,7 +489,7 @@ Radiant Intensity
 :  The radiant power per unit solid angle.
 
 Radiation Pressure
-:  The momentum transfer from photons to matter.
+:  The pressure light exerts on a surface by transferring momentum.
 
 Radiometry
 :  The measurement science for electromagnetic radiation.
@@ -534,7 +534,7 @@ Reflector
 :  An optical element used to reflect light.
 
 Regular Reflection
-:  Reflection from a smooth surface where the angle of incidence equals the angle of reflection.
+:  Mirror-like reflection from a smooth surface; another name for specular reflection.
 
 Resolution
 :  The ability to distinguish between two closely spaced objects.
@@ -552,10 +552,10 @@ Rods and Cones
 :  The photoreceptor cells in the retina.
 
 Sagittal Ray
-:  A ray in an optical system that does not pass through the optical axis.
+:  A ray in the plane that contains the chief ray and is perpendicular to the meridional plane.
 
 Saturation
-:  In lasers, the condition where further pump power increases produce no additional output.
+:  In lasers, the drop in gain that occurs when intense light depletes the population inversion.
 
 Scalar Diffraction Theory
 :  The approximation treating light as a scalar wave.
@@ -588,7 +588,7 @@ Spatial Coherence
 :  The correlation of phase between different points across the wavefront.
 
 Spatial Filter
-:  An aperture passing only diffraction-limited light.
+:  A small aperture at a focus that blocks unwanted spatial frequencies and passes a clean beam.
 
 Spectral Distribution
 :  The power per unit wavelength interval for a light source.
@@ -606,7 +606,7 @@ Spectrum
 :  The distribution of power or intensity as a function of wavelength or frequency.
 
 Specular Reflection
-:  Reflection from a smooth surface.
+:  Reflection from a smooth surface, in a single direction. The angle of reflection equals the angle of incidence.
 
 Spherical Aberration
 :  Aberration where different zones of a lens have different focal lengths.
@@ -625,6 +625,9 @@ Standing Wave
 
 Step Index Fiber
 :  An optical fiber with a sharp refractive index step.
+
+Stimulated Emission
+:  The emission of a photon by an excited atom, triggered by a passing photon and identical to it.
 
 Stokes Parameters
 :  Four real parameters completely describing the polarization state.
@@ -669,7 +672,7 @@ Threshold Condition
 :  In lasers, the condition where gain equals loss.
 
 Threshold Current
-:  In semiconductor lasers, the minimum current needed for stimulated emission.
+:  In a semiconductor laser, the minimum current needed for lasing.
 
 Throughput
 :  The light-gathering ability of an optical system.
@@ -678,7 +681,7 @@ Tight Focus
 :  A strongly focused beam with small spot size and high intensity.
 
 Titanium-Sapphire Laser
-:  A solid-state laser tunable across 700-1000 nm.
+:  A solid-state laser tunable over roughly 650-1100 nm.
 
 TE Mode
 :  Transverse electric mode where the electric field is perpendicular to propagation.
@@ -687,7 +690,7 @@ TM Mode
 :  Transverse magnetic mode where the magnetic field is perpendicular to propagation.
 
 Total Internal Reflection
-:  The complete reflection of light at an interface exceeding the critical angle.
+:  The complete reflection of light at a boundary with a lower-index medium when the angle of incidence exceeds the critical angle.
 
 Total Internal Reflection Fluorescence
 :  A microscopy technique using evanescent waves to excite fluorescence.
@@ -744,7 +747,7 @@ Unpolarized Light
 :  Light with completely random and rapidly fluctuating polarization.
 
 Vacuum
-:  Outer space or free space with refractive index n = 1.
+:  Space that contains no matter; its refractive index is exactly 1.
 
 Vector Optics
 :  The treatment of light as a vector electromagnetic wave.
@@ -756,7 +759,7 @@ Vignetting
 :  The darkening of image corners due to optical effects.
 
 Visibility
-:  The contrast of interference fringes.
+:  The contrast of interference fringes, (Imax − Imin)/(Imax + Imin).
 
 Visible Light
 :  Electromagnetic radiation detectable by human eyes, roughly 380-700 nm.
@@ -804,7 +807,7 @@ X-Ray Fluorescence
 :  The emission of characteristic X-rays when a material is bombarded with X-rays.
 
 Ytterbium Laser
-:  A fiber laser using ytterbium ions as the gain medium.
+:  A laser, often a fiber laser, that uses ytterbium ions as the gain medium.
 
 Yttrium Aluminum Garnet
 :  A crystalline host material for laser ions.
@@ -819,12 +822,10 @@ Zero Order
 :  In diffraction patterns, the central maximum.
 
 Zone Plate
-:  A diffractive optical element consisting of concentric rings.
+:  A diffractive element of concentric rings that focuses light.
 
 ```
 
 ## Using This Glossary
 
-This glossary contains over 300 terms essential for understanding optics. When encountering unfamiliar terminology in the main text, refer to this glossary for quick definitions. The glossary uses MyST's standard glossary directive for easy integration with the rest of the textbook.
-
-**Tip:** Many of these terms are used throughout the textbook chapters. The definitions here provide foundational understanding, while the chapters offer detailed explanations, derivations, and applications of these concepts.
+This glossary defines about 270 terms. Some do not appear in the chapters but are common in other optics books. The chapters give fuller explanations and derivations.

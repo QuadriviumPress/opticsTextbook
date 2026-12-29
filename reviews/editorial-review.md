@@ -1,6 +1,6 @@
 # Optics MyST editorial review
 
-Started 2026-09-30. Scope: the 32 student-facing pages in `myst.yml`.
+Started 2026-09-30. Scope: the student-facing pages in `myst.yml` (32 at the start, 33 now).
 This is a paced page-by-page review of the MyST book. The fleet inventory is
 tracked in `../../bindery/reviews/myst-fleet-2026.md`.
 
@@ -33,9 +33,15 @@ tracked in `../../bindery/reviews/myst-fleet-2026.md`.
 | Chapter 11 problems | Reviewed | Corrected the direction of the ray-vector transformation, signed front and back focal coordinates, stale section reference, and both figure descriptions. |
 | Appendix A: Complex numbers | Reviewed | Corrected phase-quadrant guidance, real-field intensity averaging, extinction-coefficient notation, total-internal-reflection Fresnel coefficient, absorbing-slab arithmetic and approximation, and exercise intensity units. |
 | Appendix B: Matrix multiplication | Reviewed | Aligned ray-vector conventions with Chapter 11, corrected matrix order and rotated Jones matrices, recomputed the telescope and Galilean expander, and completed the four practice solutions. |
-| Remaining appendices, downloads, author page | Pending | Continue in table-of-contents order. |
+| Appendix C: Fourier transform | Reviewed 2026-12-29 | Corrected missing factors of π in the cosine and circular-aperture transforms, the $1/(2\pi)^2$ in the angular spectrum, the far-field phase, the scaling-theorem explanation, the phase-contrast filter, and the coherent versus optical transfer functions with their cutoffs. The propagation code no longer takes square roots of negative numbers. Removed two quotations that had no traceable source. |
+| Appendix D: Vector calculus | Reviewed 2026-12-29 | Corrected the curl and magnetic field of the circularly polarized wave, the Gaussian-beam phase signs, the spherical-wave examples, the tangential magnetic boundary condition, waveguide field amplitudes, Rayleigh size dependence, the field commutator, and the focused-waist location and limits. Removed two quotations that had no traceable source. |
+| Mathematical notation | Reviewed 2026-12-29 | Distinguished reflection and refraction angles, phase and path difference, finesse and quality factor; qualified the refractive-index sign; repaired two table cells split by a vertical bar; replaced author-only equation instructions. |
+| Glossary | Reviewed 2026-12-29 | Corrected or sharpened 29 definitions (such as sagittal ray, principal points, saturation, and luminous efficiency), added stimulated emission, and corrected the claimed number of terms. |
+| Index | Reviewed 2026-12-29 | Searched the chapter text for every entry. Removed 37 topics that the chapters never mention, renamed two entries, and corrected chapter references that did not mention their topic. |
+| Downloads and author page | Reviewed 2026-12-29 | The author page now names the original authors, matching `SOURCES.md`. |
+| Sources page | Reviewed 2026-12-29 | Added to the table of contents after this review began. No changes needed. |
 
-Twenty-five of 32 pages have completed the editorial pass.
+All 33 pages have completed the editorial pass.
 
 ## Verification
 
@@ -82,6 +88,7 @@ Twenty-five of 32 pages have completed the editorial pass.
 - Appendix A numerical checks: for $\tilde n=1.5+0.01i$, the air-to-slab field reflection coefficient is approximately $-0.200013-0.003200i$, its power reflectance is $0.040015$, and the single-pass two-surface transmission prefactor is about $0.92157$. At 500 nm, a 1 mm slab gives an absorption exponent of about $-251.3$.
 - Appendix B symbolic checks: the afocal 100 mm/20 mm telescope has $(y,\theta)^T$ matrix $\begin{pmatrix}-0.2&120\\0&-5\end{pmatrix}$ with millimetre units for the upper-right entry; the $-50$ mm/$150$ mm Galilean expander at 100 mm spacing has $\begin{pmatrix}3&100\\0&1/3\end{pmatrix}$. The 4f system has $\operatorname{diag}(-0.5,-2)$, the thick-lens matrix has unit determinant for air on both sides, and the Jones exercise gives one-half transmitted intensity.
 
+- Appendix C and D numerical checks on 2026-12-29: direct summation reproduces the circular-aperture transform; finite differences confirm the Gaussian-beam phase signs (the previous signs fail the paraxial equation) and $\nabla\times\vec{E}=k\vec{E}$ for the circular wave; the propagation code reproduces the analytical width of a 0.5 mm waist after 1 m.
 
 ## Sources checked
 

@@ -439,7 +439,7 @@ An example where $A_{21}/B_{12}W(\omega)=0.5$ is shown in {numref}`fig:laser:las
 all times $t$. Therefore, this closed two-level system cannot develop population inversion when it is pumped only on the same transition.
 ```{figure} Images/08_08_laser_d_nn.png
 :name: fig:laser:laserDNn
-:alt: Population-difference curve rises from minus one toward about minus one fifth; the horizontal axis is dimensionless time $(A_{21}+2B_{12}W)t$.
+:alt: Population-difference curve rises from minus one toward about minus one fifth; the horizontal axis is dimensionless time (A₂₁+2B₁₂W)t.
 $\Delta N/N$ as a function of $(A_{21}+2B_{12}W)t$ when all atoms are in the ground state at $t=0$, i.e. $\Delta N(0)=-N$.
 ```
 

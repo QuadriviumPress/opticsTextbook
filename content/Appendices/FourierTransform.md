@@ -8,10 +8,6 @@ tags:
 (appendix:fourierTransform)=
 # Appendix C: Fourier Transform in Optics
 
-> "The Fourier transform is a tool that breaks down a signal into its constituent frequencies. In optics, it reveals how light decomposes into its spatial frequency components."
->
-> — Joseph Fourier (paraphrased)
-
 ```{note}
 While the Fourier transform may initially seem like abstract mathematics, it becomes the cornerstone of modern optics. From understanding diffraction patterns to designing optical processors, Fourier analysis provides the mathematical foundation for spatial frequency domain optics. This transform doesn't just simplify calculations—it reveals the fundamental wave nature of light itself.
 ```
@@ -49,7 +45,7 @@ $$f(x,y) = \frac{1}{(2\pi)^2} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} F(
 ```{warning}
 :class: important
 
-**Important:** **Spatial Frequencies**: $k_x$ and $k_y$ are spatial frequencies measured in radians per unit length. They tell us how many cycles per unit distance a sinusoidal pattern completes in the x and y directions.
+**Important:** **Spatial Frequencies**: $k_x$ and $k_y$ are spatial frequencies measured in radians per unit length. Divide by $2\pi$ to get the number of cycles per unit length along each direction.
 ```
 
 ### C.1.3 Physical Interpretation in Optics
@@ -71,7 +67,7 @@ In optics, the Fourier transform has profound physical meaning:
 * - **Frequency Domain**
   - $F(k_x, k_y)$
   - Amplitude of spatial frequency component
-  - Complex amplitude
+  - Units of $f$ times m²
 * - **Wave Vector**
   - $(k_x, k_y)$
   - Direction and spatial frequency of plane wave
@@ -85,7 +81,7 @@ The key insight is that **any optical field can be viewed as a superposition of 
 Fourier methods are particularly powerful in optics because:
 
 1. **Linear systems**: Most optical systems are linear, and Fourier transforms preserve linearity
-2. **Translation invariance**: Many optical elements affect all spatial frequencies in the same way
+2. **Translation invariance**: In a shift-invariant system, moving the input only moves the output, so each plane-wave component is multiplied by its own constant factor
 3. **Plane wave solutions**: Maxwell's equations have plane wave solutions, which are the building blocks of Fourier analysis
 4. **Convolution property**: Optical propagation often involves convolutions, which become simple multiplication in Fourier space
 
@@ -109,10 +105,10 @@ If we move a diffraction grating laterally, its Fourier transform magnitude stay
 
 ### C.2.3 Scaling Theorem
 
-Magnifying an object compresses its Fourier transform:
+Stretching a pattern compresses its Fourier transform, and squeezing it does the reverse:
 $$\mathcal{F}[f(ax, by)] = \frac{1}{|ab|} F\left(\frac{k_x}{a}, \frac{k_y}{b}\right)$$
 
-**Physical meaning**: A telescope that magnifies an image spreads out the angular frequencies (making them finer), which is exactly what we observe—magnification reveals finer angular details.
+**Physical meaning**: For $a>1$ the pattern $f(ax,by)$ is narrower and its transform is wider. This is why a narrower slit produces a wider diffraction pattern.
 
 ### C.2.4 Convolution Theorem
 
@@ -133,7 +129,7 @@ where $\star$ denotes convolution: $(f \star g)(x,y) = \int \int f(x',y') g(x-x'
 Energy is conserved between domains:
 $$\int \int |f(x,y)|^2 dx dy = \frac{1}{(2\pi)^2} \int \int |F(k_x, k_y)|^2 dk_x dk_y$$
 
-**Physical meaning**: The total optical power is the same whether we calculate it in the spatial domain or the frequency domain.
+**Physical meaning**: When $f$ is a field amplitude, the total optical power is the same whether we calculate it in the spatial domain or the frequency domain.
 
 ## C.3 Common Fourier Transform Pairs in Optics
 
@@ -156,7 +152,7 @@ $$\int \int |f(x,y)|^2 dx dy = \frac{1}{(2\pi)^2} \int \int |F(k_x, k_y)|^2 dk_x
   - $(2\pi)^2 \delta(k_x - k_0, k_y - k_1)$
   - Single spatial frequency
 * - **Cosine grating** $\cos(k_0 x)$
-  - $\pi[\delta(k_x - k_0) + \delta(k_x + k_0)]\delta(k_y)$
+  - $2\pi^2[\delta(k_x - k_0) + \delta(k_x + k_0)]\delta(k_y)$
   - Diffraction grating
 ```
 
@@ -168,11 +164,11 @@ $$\text{rect}\left(\frac{x}{a}\right)\text{rect}\left(\frac{y}{b}\right) \leftri
 where $\text{sinc}(u) = \sin(u)/u$.
 
 ```{note} Example: Single-Slit Diffraction
-A single slit of width $a$ has a Fourier transform proportional to $\text{sinc}(k_x a/2)$. The diffraction pattern intensity is the square of this: $\text{sinc}^2(k_x a/2)$. The first zeros occur when $k_x a/2 = \pi$, giving $k_x = 2\pi/a$. Since $k_x = k\sin\theta$ for small angles, the angular position of the first minimum is $\theta \approx \lambda/a$—exactly the familiar diffraction formula!
+A single slit of width $a$ has a Fourier transform proportional to $\text{sinc}(k_x a/2)$. The diffraction pattern intensity is the square of this: $\text{sinc}^2(k_x a/2)$. The first zeros occur when $k_x a/2 = \pi$, giving $k_x = 2\pi/a$. Since $k_x = k\sin\theta$, the first minimum satisfies $\sin\theta = \lambda/a$, or $\theta \approx \lambda/a$ for small angles—exactly the familiar diffraction formula!
 ```
 
 **Circular aperture** (radius $R$):
-$$\text{circ}\left(\frac{r}{R}\right) \leftrightarrow R^2 \frac{J_1(k_r R)}{k_r R/2}$$
+$$\text{circ}\left(\frac{r}{R}\right) \leftrightarrow \pi R^2 \frac{2J_1(k_r R)}{k_r R}$$
 
 where $J_1$ is the first-order Bessel function and $k_r = \sqrt{k_x^2 + k_y^2}$.
 
@@ -193,7 +189,7 @@ $$e^{-(x^2 + y^2)/2\sigma^2} \leftrightarrow 2\pi\sigma^2 e^{-\sigma^2(k_x^2 + k
 
 One of the most powerful concepts in Fourier optics is the **angular spectrum representation**. Any optical field $U(x,y,z)$ can be written as a superposition of plane waves:
 
-$$U(x,y,z) = \int \int A(k_x, k_y) e^{i(k_x x + k_y y + k_z z)} dk_x dk_y$$
+$$U(x,y,z) = \frac{1}{(2\pi)^2}\int \int A(k_x, k_y) e^{i(k_x x + k_y y + k_z z)} dk_x dk_y$$
 
 where:
 - $A(k_x, k_y)$ is the **angular spectrum** (Fourier transform of the field at z = 0)
@@ -222,10 +218,10 @@ $$U(x,y,z) \approx e^{ikz} \mathcal{F}^{-1}[A(k_x, k_y) e^{-i(k_x^2 + k_y^2)z/(2
 **Fraunhofer approximation** (far field):
 For $z \gg$ aperture size squared/wavelength:
 
-$$U(x,y,z) \approx \frac{e^{ikz}}{z} A\left(\frac{kx}{z}, \frac{ky}{z}\right)$$
+$$U(x,y,z) \approx \frac{e^{ikz}}{i\lambda z}\, e^{ik(x^2+y^2)/(2z)} A\left(\frac{kx}{z}, \frac{ky}{z}\right)$$
 
 ```{note}
-**Far-Field Insight**: In the far field, the diffraction pattern is simply the Fourier transform of the aperture function! This is why we can directly measure spatial frequency content by observing far-field diffraction patterns.
+**Far-Field Insight**: In the far field, the field amplitude is proportional to the Fourier transform of the field leaving the aperture. A detector records the squared magnitude, so the measured pattern shows how strong each spatial frequency is but not its phase.
 ```
 
 ## C.5 Applications in Optical Systems
@@ -234,7 +230,9 @@ $$U(x,y,z) \approx \frac{e^{ikz}}{z} A\left(\frac{kx}{z}, \frac{ky}{z}\right)$$
 
 A converging lens performs a spatial Fourier transform under the right conditions. If we place an object at the front focal plane of a lens, the field in the back focal plane is proportional to the Fourier transform of the object:
 
-$$U_{back}(x,y) \propto \mathcal{F}[U_{front}(x,y)]$$
+$$U_{back}(x,y) \propto F_{front}\left(\frac{kx}{f}, \frac{ky}{f}\right)$$
+
+where $F_{front}$ is the Fourier transform of the field in the front focal plane.
 
 ```{note} Example: 4f Optical Processor
 The classic 4f system (two lenses separated by the sum of their focal lengths) is a spatial frequency processor:
@@ -244,16 +242,18 @@ The classic 4f system (two lenses separated by the sum of their focal lengths) i
 3. **Filter**: Multiply by transfer function $H(k_x, k_y)$
 4. **Output plane**: Filtered result $\mathcal{F}^{-1}[H(k_x, k_y) \cdot F(k_x, k_y)]$
 
+The second lens also performs a forward transform, so the output image is inverted.
+
 This system can perform operations like edge detection, noise filtering, or pattern recognition in real time using optical processing.
 ```
 
 ### C.5.2 Transfer Functions
 
-Every linear optical system can be characterized by its **optical transfer function** (OTF):
+A linear, shift-invariant imaging system can be characterized by a **transfer function**. For coherent light it acts on the field and is called the coherent (or amplitude) transfer function:
 
 $$H(k_x, k_y) = \frac{\text{Output spectrum}}{\text{Input spectrum}}$$
 
-For an aberration-free lens with a circular aperture of radius $R$:
+For an aberration-free lens with a circular aperture of radius $R$ that forms an image at distance $z$, with frequencies measured in the image:
 
 $$H(k_x, k_y) = \begin{cases}
 1 & \text{if } \sqrt{k_x^2 + k_y^2} \leq \frac{2\pi R}{\lambda z} \\
@@ -263,7 +263,7 @@ $$H(k_x, k_y) = \begin{cases}
 ```{warning}
 :class: important
 
-**Important:** **Resolution Limit**: The cutoff frequency $k_c = 2\pi R/(\lambda z)$ determines the finest detail the lens can resolve. This leads directly to the Rayleigh criterion for optical resolution.
+**Important:** **Resolution Limit**: The cutoff frequency $k_c = 2\pi R/(\lambda z)$ limits the finest detail in a coherent image. For incoherent light the transfer function extends to $2k_c$ and falls gradually to zero. The Rayleigh criterion describes that incoherent case.
 ```
 
 ### C.5.3 Coherent vs. Incoherent Imaging
@@ -274,8 +274,8 @@ $$U_{image} = \mathcal{F}^{-1}[H_{coherent}(k_x, k_y) \cdot \mathcal{F}[U_{objec
 **Incoherent imaging**: The intensities add, and the system operates on intensity:
 $$I_{image} = \mathcal{F}^{-1}[H_{incoherent}(k_x, k_y) \cdot \mathcal{F}[I_{object}]]$$
 
-The incoherent transfer function is related to the coherent one:
-$$H_{incoherent}(k_x, k_y) = \int \int H_{coherent}(k_x', k_y') H_{coherent}^*(k_x' - k_x, k_y' - k_y) dk_x' dk_y'$$
+The incoherent transfer function, called the **optical transfer function** (OTF), is the normalized autocorrelation of the coherent one:
+$$H_{incoherent}(k_x, k_y) = \frac{\int \int H_{coherent}(k_x', k_y') H_{coherent}^*(k_x' - k_x, k_y' - k_y) dk_x' dk_y'}{\int \int |H_{coherent}(k_x', k_y')|^2 dk_x' dk_y'}$$
 
 ## C.6 Diffraction Analysis Using Fourier Methods
 
@@ -297,7 +297,7 @@ A transmission grating with $N$ slits can be analyzed by taking the Fourier tran
 
 $$f(x) = \sum_{n=0}^{N-1} \text{rect}\left(\frac{x - nd}{a}\right)$$
 
-The Fourier transform gives:
+Apart from a phase factor, the Fourier transform is:
 $$F(k_x) = a \cdot \text{sinc}\left(\frac{k_x a}{2}\right) \cdot \frac{\sin(Nk_x d/2)}{\sin(k_x d/2)}$$
 
 This produces:
@@ -312,11 +312,11 @@ For Fresnel diffraction, we need to include the propagation phase:
 
 $$U(x,y,z) = \frac{e^{ikz}}{i\lambda z} \int \int U_0(x',y') e^{ik[(x-x')^2 + (y-y')^2]/(2z)} dx' dy'$$
 
-This can be evaluated using **Fresnel integrals** for specific geometries like straight edges and circular apertures.
+This can be evaluated using **Fresnel integrals** for straight edges, slits, and rectangular apertures.
 
 ### C.6.3 Babinet's Principle
 
-If apertures A and B are **complementary** (A + B = complete aperture), then:
+If screens A and B are **complementary**, each open exactly where the other is opaque, their fields add up to the unobstructed field:
 $$U_A(\mathbf{r}) + U_B(\mathbf{r}) = U_{complete}(\mathbf{r})$$
 
 In Fourier terms:
@@ -339,14 +339,14 @@ $$H_{HP}(k_x, k_y) = 1 - H_{LP}(k_x, k_y)$$
 **Band-pass filter**: Selects a range of spatial frequencies
 $$H_{BP}(k_x, k_y) = \begin{cases} 1 & \text{if } k_1 < \sqrt{k_x^2 + k_y^2} < k_2 \\ 0 & \text{otherwise} \end{cases}$$
 
-### C.7.2 Phase Contrast and Differential Interference
+### C.7.2 Phase Contrast
 
 **Phase contrast**: Converts phase variations to intensity variations by introducing a phase shift to the zero-order (DC) component.
 
 **Zernike phase contrast**:
-$$H_{PC}(k_x, k_y) = 1 + \Delta\phi \cdot \delta(k_x, k_y)$$
+$$H_{PC}(k_x, k_y) = \begin{cases} e^{i\Delta\phi} & \text{in the small central spot around } k_x = k_y = 0 \\ 1 & \text{otherwise} \end{cases}$$
 
-where $\Delta\phi$ is typically $\pi/2$.
+where $\Delta\phi$ is typically $\pm\pi/2$.
 
 ### C.7.3 Optical Correlation
 
@@ -372,7 +372,7 @@ The **Fast Fourier Transform (FFT)** algorithm makes this computationally effici
 
 ### C.8.2 Sampling and Aliasing
 
-**Nyquist sampling theorem**: To avoid aliasing, the sampling frequency must be at least twice the highest spatial frequency:
+**Nyquist sampling theorem**: To avoid aliasing, the sampling frequency must exceed twice the highest spatial frequency:
 
 $$\Delta x < \frac{\pi}{k_{max}}$$
 
@@ -388,7 +388,7 @@ $$\Delta x < \frac{\pi}{k_{max}}$$
 import numpy as np
 
 def propagate_angular_spectrum(field, wavelength, distance, dx):
-    """Propagate optical field using angular spectrum method"""
+    """Propagate a square N x N field sampled at spacing dx."""
 
     # Fourier transform of input field
     Field_fft = np.fft.fft2(field)
@@ -400,10 +400,8 @@ def propagate_angular_spectrum(field, wavelength, distance, dx):
 
     # Calculate propagation phase
     k = 2 * np.pi / wavelength
-    kz = np.sqrt(k**2 - KX**2 - KY**2)
-
-    # Handle evanescent waves
-    kz = np.where(KX**2 + KY**2 < k**2, kz, 1j*np.sqrt(KX**2 + KY**2 - k**2))
+    # The complex square root makes evanescent waves decay for distance > 0
+    kz = np.sqrt((k**2 - KX**2 - KY**2).astype(complex))
 
     # Apply propagation operator
     propagator = np.exp(1j * kz * distance)
@@ -426,7 +424,7 @@ $$F_a(u) = \int_{-\infty}^{\infty} f(x) K_a(u,x) dx$$
 where the kernel $K_a(u,x)$ depends on the fractional parameter $a$.
 
 **Applications**:
-- **Beam propagation**: Fresnel propagation can be viewed as fractional Fourier transformation
+- **Beam propagation**: Fresnel propagation is a fractional Fourier transform combined with a scale change and a quadratic phase
 - **Lens design**: Graded-index lenses perform fractional transforms
 - **Signal processing**: Time-frequency analysis
 
@@ -434,7 +432,7 @@ where the kernel $K_a(u,x)$ depends on the fractional parameter $a$.
 
 While Fourier analysis provides frequency information, **wavelets** provide both frequency and spatial localization:
 
-$$W(a,b) = \int_{-\infty}^{\infty} f(x) \psi^*\left(\frac{x-b}{a}\right) dx$$
+$$W(a,b) = \frac{1}{\sqrt{|a|}}\int_{-\infty}^{\infty} f(x) \psi^*\left(\frac{x-b}{a}\right) dx$$
 
 **Optical applications**:
 - **Edge detection**: Better localization than Fourier methods
@@ -489,7 +487,7 @@ $$W(a,b) = \int_{-\infty}^{\infty} f(x) \psi^*\left(\frac{x-b}{a}\right) dx$$
 
 **Solutions**:
 - Always relate Fourier components back to physical plane waves
-- Remember that negative frequencies represent waves traveling in opposite directions
+- Remember that positive and negative spatial frequencies represent plane waves tilted to opposite sides of the axis
 - Visualize magnitude and phase separately
 - Connect mathematical operations to physical optics concepts
 ```
@@ -511,7 +509,7 @@ An image contains high-frequency noise that you want to remove while preserving 
 
 **Filter design**: Place a circular aperture in the Fourier plane to block high spatial frequencies.
 
-**Cutoff frequency calculation**: If we want to preserve features larger than 10 μm, the cutoff spatial frequency is:
+**Cutoff frequency calculation**: If we want to preserve detail with periods longer than 10 μm, the cutoff spatial frequency is:
 $$k_c = \frac{2\pi}{10 \times 10^{-6}} = 6.28 \times 10^5~\text{rad/m}$$
 
 **Physical aperture size**: In the Fourier plane, spatial frequency maps to position:
@@ -540,7 +538,7 @@ A diffraction grating has 600 lines/mm and is illuminated by λ = 500 nm light. 
 - m = ±2: $\sin\theta_2 = ±0.60$, so $\theta_2 = ±36.9°$
 - m = ±3: $\sin\theta_3 = ±0.90$, so $\theta_3 = ±64.2°$
 
-**Angular width of each order**: If the grating has width W = 10 mm, the angular width of each order is approximately:
+**Angular width of each order**: If the grating has width W = 10 mm, the angle from the center of an order to its first zero is approximately:
 $$\Delta\theta \approx \frac{\lambda}{W\cos\theta_m}$$
 
 For m = 1: $\Delta\theta_1 \approx \frac{500 \times 10^{-9}}{0.01 \times \cos(17.5°)} = 5.2 \times 10^{-5}$ rad = 0.003°
@@ -558,13 +556,13 @@ A microscope objective has numerical aperture NA = 1.4 and operates at λ = 400 
 **Resolution limit**: For a circular aperture:
 $$\Delta x = \frac{1.22\lambda}{2 \times NA} = \frac{1.22 \times 400 \times 10^{-9}}{2 \times 1.4} = 174~\text{nm}$$
 
-**Spatial frequency cutoff**: The highest spatial frequency that can be transmitted is:
+**Spatial frequency cutoff**: With coherent illumination along the axis, the highest object frequency that enters the objective is:
 $$k_c = \frac{2\pi \times NA}{\lambda} = \frac{2\pi \times 1.4}{400 \times 10^{-9}} = 2.2 \times 10^7~\text{rad/m}$$
 
-**Transfer function**: The optical transfer function is:
+**Transfer function**: The coherent transfer function is:
 $$H(k_x, k_y) = \begin{cases} 1 & \text{if } \sqrt{k_x^2 + k_y^2} \leq k_c \\ 0 & \text{otherwise} \end{cases}$$
 
-This circular cutoff in frequency space corresponds to the finite aperture of the objective lens.
+The Rayleigh criterion assumes incoherent point sources. Their transfer function reaches $2k_c = 4.4 \times 10^7$ rad/m, a period of $\lambda/(2NA) = 143$ nm.
 ```
 
 ## C.12 Summary and Physical Insights
@@ -600,16 +598,16 @@ The Fourier transform succeeds in optics because it captures the wave nature of 
 
 **Signal processing**: Digital image processing techniques directly parallel optical spatial filtering.
 
-**Crystallography**: X-ray diffraction patterns are Fourier transforms of crystal structures.
+**Crystallography**: The amplitude of an X-ray diffraction pattern is the Fourier transform of the electron density in the crystal. Detectors record only its squared magnitude, so the phases must be recovered separately.
 
 ### C.12.3 Modern Applications
 
 ```{note} Contemporary Uses of Fourier Optics
-**Adaptive optics**: Real-time wavefront correction using spatial frequency analysis
-**Optical communications**: Signal processing in fiber optic systems
-**Medical imaging**: OCT, ultrasound, and MRI all rely on Fourier analysis
-**Machine vision**: Automated inspection and pattern recognition
-**Quantum optics**: Analyzing entangled photon states and quantum correlations
+- **Adaptive optics**: Real-time wavefront correction using spatial frequency analysis
+- **Optical communications**: Signal processing in fiber optic systems
+- **Medical imaging**: OCT and MRI reconstruct images with Fourier transforms
+- **Machine vision**: Automated inspection and pattern recognition
+- **Quantum optics**: Analyzing entangled photon states and quantum correlations
 ```
 
 ## C.13 Practice Problems
@@ -620,10 +618,11 @@ The Fourier transform succeeds in optics because it captures the wave nature of 
 :class: exercise
 
 Calculate the Fourier transform of the following functions:
-a) A Gaussian function $f(x) = e^{-x^2/(2\sigma^2)}$
-b) A rectangular pulse $f(x) = \text{rect}(x/a)$
-c) A cosine function $f(x) = \cos(k_0 x)$
-d) A triangular function $f(x) = \Lambda(x/a)$ where $\Lambda$ is the triangle function
+
+- (a) A Gaussian function $f(x) = e^{-x^2/(2\sigma^2)}$
+- (b) A rectangular pulse $f(x) = \text{rect}(x/a)$
+- (c) A cosine function $f(x) = \cos(k_0 x)$
+- (d) A triangular function $f(x) = \Lambda(x/a)$ where $\Lambda$ is the triangle function
 ```
 
 ### C.13.2 Diffraction Patterns
@@ -632,10 +631,11 @@ d) A triangular function $f(x) = \Lambda(x/a)$ where $\Lambda$ is the triangle f
 :class: exercise
 
 A circular aperture of radius R is illuminated by a plane wave of wavelength λ.
-a) Write the aperture function in terms of the circ function
-b) Find the Fourier transform (the diffraction pattern)
-c) Calculate the angular radius of the first dark ring
-d) How does the pattern change if the aperture radius doubles?
+
+- (a) Write the aperture function in terms of the circ function
+- (b) Find the Fourier transform (the diffraction pattern)
+- (c) Calculate the angular radius of the first dark ring
+- (d) How does the pattern change if the aperture radius doubles?
 ```
 
 ### C.13.3 Optical System Design
@@ -644,10 +644,11 @@ d) How does the pattern change if the aperture radius doubles?
 :class: exercise
 
 Design a 4f optical correlator to detect a specific pattern in an image:
-a) If the input image is 10×10 mm and the lenses have focal length f = 300 mm, what is the scale in the Fourier plane?
-b) How would you create a filter to detect circular objects of diameter 100 μm?
-c) What happens if the input pattern is rotated by 45°?
-d) How does noise in the input affect the correlation peak?
+
+- (a) If the input image is 10×10 mm and the lenses have focal length f = 300 mm, what is the scale in the Fourier plane?
+- (b) How would you create a filter to detect circular objects of diameter 100 μm?
+- (c) What happens if the input pattern is rotated by 45°?
+- (d) How does noise in the input affect the correlation peak?
 ```
 
 ### C.13.4 Numerical Implementation
@@ -656,22 +657,19 @@ d) How does noise in the input affect the correlation peak?
 :class: exercise
 
 Implement numerical beam propagation:
-a) Create a Gaussian beam with waist w₀ = 1 mm at z = 0
-b) Propagate it 10 cm using the angular spectrum method
-c) Compare with the analytical Gaussian beam solution
-d) What sampling requirements must be satisfied to avoid aliasing?
+
+- (a) Create a Gaussian beam with waist w₀ = 1 mm at z = 0
+- (b) Propagate it 10 cm using the angular spectrum method
+- (c) Compare with the analytical Gaussian beam solution
+- (d) What sampling requirements must be satisfied to avoid aliasing?
 ```
 
 ## C.14 Final Thoughts: The Unity of Wave Physics
 
 The Fourier transform reveals a profound truth about wave phenomena: **every localized disturbance is composed of extended waves, and every pure wave requires infinite space**. This duality—localization versus frequency purity—appears throughout physics and represents a fundamental limitation of wave-based information processing.
 
-> "The Fourier transform is a tool that reveals the hidden periodicities in data. In optics, it shows us the plane wave components that combine to create complex optical fields."
->
-> — Ronald Bracewell, "The Fourier Transform and Its Applications"
-
 In optics, this manifests as:
-- **Heisenberg uncertainty**: $\Delta x \Delta k \geq 1/2$
+- **Position and spatial frequency**: $\Delta x \Delta k_x \geq 1/2$ for the standard deviations of $|f|^2$ and $|F|^2$
 - **Resolution limits**: Finite apertures limit spatial frequency bandwidth
 - **Beam propagation**: Gaussian beams balance spatial and spectral width
 

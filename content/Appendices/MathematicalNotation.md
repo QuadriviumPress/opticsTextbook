@@ -31,13 +31,13 @@ This appendix provides a comprehensive reference for the mathematical symbols, o
 | $\delta$ | delta | Phase difference, small increment |
 | $\epsilon$ | epsilon | Permittivity, small parameter |
 | $\varepsilon_0$ | epsilon-naught | Permittivity of free space ($8.854 \times 10^{-12}$ F/m) |
-| $\zeta$ | zeta | Damping ratio |
+| $\zeta$ | zeta | Gouy phase, damping ratio |
 | $\eta$ | eta | Efficiency, refractive index |
 | $\theta$ | theta | Angle, phase |
 | $\kappa$ | kappa | Coupling coefficient |
 | $\lambda$ | lambda | Wavelength |
 | $\mu$ | mu | Permeability, magnification |
-| $\mu_0$ | mu-naught | Permeability of free space ($4\pi \times 10^{-7}$ H/m) |
+| $\mu_0$ | mu-naught | Permeability of free space ($\approx 4\pi \times 10^{-7}$ H/m) |
 | $\nu$ | nu | Frequency (Hz) |
 | $\xi$ | xi | Normalized frequency parameter |
 | $\rho$ | rho | Radial coordinate, density |
@@ -111,24 +111,25 @@ This appendix provides a comprehensive reference for the mathematical symbols, o
 | $R$ | Radius of curvature | Radius of spherical surface |
 | $n_1, n_2$ | Refractive indices | Before and after interface |
 | $\theta_i$ | Angle of incidence | Angle relative to surface normal |
-| $\theta_r$ | Angle of refraction | Angle relative to surface normal |
-| $\theta_c$ | Critical angle | Angle for total internal reflection |
+| $\theta_r$ | Angle of reflection | Angle relative to surface normal |
+| $\theta_t$ | Angle of refraction (transmission) | Angle relative to surface normal |
+| $\theta_c$ | Critical angle | Smallest angle of incidence for total internal reflection |
 | $NA$ | Numerical aperture | $n\sin\theta_{max}$ |
 
 ## Wave Optics and Interference
 
 | Symbol | Quantity | Description |
 |--------|----------|-------------|
-| $\delta$ | Phase difference | Difference in optical path |
-| $\Delta$ | Path difference | Physical path difference |
-| $\Delta_{\text{opt}}$ | Optical path difference | $n \times \text{physical path}$ |
+| $\delta$ | Phase difference | $2\pi/\lambda$ times the optical path difference |
+| $\Delta$ | Path difference | Difference in physical length |
+| $\Delta_{\text{opt}}$ | Optical path difference | Difference in $n$ times physical length |
 | $m$ | Order of interference | Integer for bright/dark fringes |
 | $d$ | Spacing | Distance between slits or grating lines |
 | $\Lambda$ | Grating period | Spatial period of periodic structure |
 | $\mathcal{V}$ | Visibility (contrast) | $(I_{max} - I_{min})/(I_{max} + I_{min})$ |
 | $\gamma_{12}$ | Complex degree of coherence | Normalized correlation function |
-| $\ell_c$ | Coherence length | Spatial extent of coherence |
-| $\tau_c$ | Coherence time | Temporal extent of coherence |
+| $\ell_c$ | Coherence length | Path difference over which light stays coherent |
+| $\tau_c$ | Coherence time | Delay over which light stays coherent |
 
 ## Diffraction
 
@@ -173,7 +174,7 @@ This appendix provides a comprehensive reference for the mathematical symbols, o
 | $k_x, k_y$ | Spatial frequency coordinates | Fourier domain variables |
 | $k_r$ | Radial spatial frequency | $\sqrt{k_x^2 + k_y^2}$ |
 | $H(k_x, k_y)$ | Transfer function | System frequency response |
-| $\text{rect}(x)$ | Rectangle function | 1 if $|x| < 1/2$, 0 otherwise |
+| $\text{rect}(x)$ | Rectangle function | 1 if $\lvert x\rvert < 1/2$, 0 otherwise |
 | $\text{circ}(r)$ | Circle function | 1 if $r < 1$, 0 otherwise |
 | $\star$ | Convolution operator | Convolution in spatial domain |
 | $\otimes$ | Cross-correlation | Correlation operator |
@@ -199,8 +200,8 @@ This appendix provides a comprehensive reference for the mathematical symbols, o
 | $\alpha$ | Loss coefficient | Loss per unit length |
 | $R$ | Mirror reflectivity | Fraction of light reflected |
 | $L$ | Cavity length | Length of laser resonator |
-| $\mathcal{F}$ | Finesse | Quality factor of cavity |
-| $Q$ | Quality factor | Energy stored / energy lost per cycle |
+| $\mathcal{F}$ | Finesse | Free spectral range divided by resonance width |
+| $Q$ | Quality factor | $2\pi$ times energy stored / energy lost per cycle |
 | $\Delta\nu$ | Linewidth | Spectral width of laser emission |
 | $N_2, N_1$ | Population densities | Upper and lower level populations |
 
@@ -226,7 +227,7 @@ This textbook uses several custom LaTeX macros for convenience and consistency:
 | Partial derivative | $\partial/\partial x$ | Derivative with respect to $x$ |
 | Total derivative | $\dif/\dif t$ | Total time derivative |
 | Complex conjugate | $z^*$ or $\bar{z}$ | Complex conjugate of $z$ |
-| Magnitude | $|z|$ or $\|\vec{v}\|$ | Absolute value or vector magnitude |
+| Magnitude | $\lvert z\rvert$ or $\lVert\vec{v}\rVert$ | Absolute value or vector magnitude |
 
 ## Special Functions
 
@@ -277,22 +278,19 @@ Throughout this textbook, we adopt the following sign conventions:
    - Negative below the optical axis
 
 4. **Angles**:
-   - Measured from the surface normal
-   - Positive in the counterclockwise direction
+   - Angles of incidence, reflection, and refraction are measured from the surface normal
+   - Ray angles in matrix optics are measured from the optical axis, positive in the counterclockwise direction
 
 5. **Phase**:
    - Time dependence: $e^{-i\omega t}$ (physics convention)
    - Alternative: $e^{+i\omega t}$ (engineering convention) - noted when used
 
-6. **Refractive index**: Always positive for passive media
+6. **Refractive index**: Positive for ordinary materials. Some metamaterials have a negative index
 
 ## Equation Numbering Reference
 
-This textbook uses automatic equation numbering. Numbered equations can be referenced using:
-- Inline reference: `{eq}equation-label`
-- Formatted reference: `{eq}\`equation-label\``
-
-Example: See equation {eq}`eq:basics:photonEnergy` in Chapter 1.
+Equations are numbered automatically. In the web edition, select an equation
+number such as {eq}`eq:basics:photonEnergy` to go to the equation.
 
 ## Units and Notation
 
@@ -319,7 +317,7 @@ Standard SI units are used throughout:
 - **Photon energy**: $E = h\nu = \hbar\omega$
 - **Photon momentum**: $p = h/\lambda = E/c$
 - **Wave equation**: $\nabla^2 E - \frac{1}{c^2}\frac{\partial^2 E}{\partial t^2} = 0$
-- **Speed of light**: $c = \lambda\nu$
+- **Speed of light in vacuum**: $c = \lambda\nu$
 - **Refractive index**: $n = c/v$
 
 ### Geometric Optics
@@ -327,14 +325,14 @@ Standard SI units are used throughout:
 - **Snell's law**: $n_1\sin\theta_1 = n_2\sin\theta_2$
 - **Thin lens equation**: $\frac{1}{f} = \frac{1}{s} + \frac{1}{s'}$
 - **Magnification**: $m = \frac{h'}{h} = -\frac{s'}{s}$
-- **Lensmaker's equation**: $\frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)$
+- **Lensmaker's equation** (thin lens in air): $\frac{1}{f} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)$
 
 ### Wave Optics
 
 - **Young's double slit**: Bright fringes at $d\sin\theta = m\lambda$
 - **Single slit diffraction**: First minimum at $a\sin\theta = \lambda$
-- **Grating equation**: $d\sin\theta = m\lambda$
-- **Rayleigh criterion**: $\theta_{\text{min}} = 1.22\lambda/D$
+- **Grating equation** (normal incidence): $d\sin\theta = m\lambda$
+- **Rayleigh criterion** (circular aperture, small angles): $\theta_{\text{min}} = 1.22\lambda/D$
 
 ### Maxwell's Equations
 

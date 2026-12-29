@@ -10,21 +10,19 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 ## A
 
-**Aberration**, {ref}`chapter:geo` · {ref}`chapter:inst` · {ref}`chapter:adv`
+**Aberration**, {ref}`chapter:geo` · {ref}`chapter:inst`
 
 **Accommodation (eye)**, {ref}`chapter:inst`
 
-**Amplitude**, {ref}`chapter:basics` · {ref}`chapter:wave`
+**Amplitude**, {ref}`chapter:wave`
 
-**Angular frequency**, {ref}`chapter:wave` · {ref}`chapter:coh`
+**Angular frequency**, {ref}`chapter:wave`
 
-**Anisotropic materials**, {ref}`chapter:pol`
-
-**Antireflection coatings**, {ref}`chapter:geo` · {ref}`chapter:pol`
+**Anisotropic materials**, {ref}`chapter:diff`
 
 **Aperture**, {ref}`chapter:inst` · {ref}`chapter:diff`
 
-**Astigmatism**, {ref}`chapter:inst` · {ref}`chapter:adv`
+**Astigmatism**, {ref}`chapter:inst`
 
 ## B
 
@@ -34,15 +32,13 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Birefringence**, {ref}`chapter:pol`
 
-**Brewster's angle**, {ref}`chapter:geo` · {ref}`chapter:pol`
+**Brewster's angle**, {ref}`chapter:pol`
 
 ## C
 
 **Camera**, {ref}`chapter:inst`
 
-**Candela**, {ref}`chapter:basics`
-
-**Chromatic aberration**, {ref}`chapter:inst` · {ref}`chapter:adv`
+**Chromatic aberration**, {ref}`chapter:geo`
 
 **Circular polarization**, {ref}`chapter:pol`
 
@@ -66,13 +62,11 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Cornea**, {ref}`chapter:inst`
 
-**Critical angle**, {ref}`chapter:geo` · {ref}`chapter:fiber`
+**Critical angle**, {ref}`chapter:fiber`
 
-**Cross-polarization**, {ref}`chapter:pol`
+**Crossed polarizer and analyzer**, {ref}`chapter:pol`
 
 **Crystal birefringence**, {ref}`chapter:pol`
-
-**Cylindrical lens**, {ref}`chapter:inst`
 
 ## D
 
@@ -80,7 +74,7 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Degree of polarization**, {ref}`chapter:pol`
 
-**Destructive interference**, {ref}`chapter:coh` · {ref}`chapter:diff`
+**Destructive interference**, {ref}`chapter:diff`
 
 **Dichroic mirror**, {ref}`chapter:adv`
 
@@ -90,9 +84,9 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Diffraction limit**, {ref}`chapter:diff` · {ref}`chapter:adv`
 
-**Dipole**, {ref}`chapter:basics`
+**Dipole**, {ref}`chapter:geo`
 
-**Dispersion**, {ref}`chapter:geo` · {ref}`chapter:fiber`
+**Dispersion**, {ref}`chapter:fiber`
 
 **Diopter**, {ref}`chapter:inst`
 
@@ -112,7 +106,7 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Etalon**, {ref}`chapter:coh`
 
-**Evanescent waves**, {ref}`chapter:geo` · {ref}`chapter:fiber`
+**Evanescent waves**, {ref}`chapter:fiber`
 
 **Eye**, {ref}`chapter:inst`
 
@@ -126,7 +120,7 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Fiber optics**, {ref}`chapter:fiber`
 
-**Field of view**, {ref}`chapter:inst` · {ref}`chapter:adv`
+**Field of view**, {ref}`chapter:inst`
 
 **Fluorescence**, {ref}`chapter:adv`
 
@@ -140,23 +134,15 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Frequency**, {ref}`chapter:basics` · {ref}`chapter:wave`
 
-**Fresnel coefficients**, {ref}`chapter:geo`
-
 **Fresnel diffraction**, {ref}`chapter:diff`
 
-**Fresnel equations**, {ref}`chapter:geo`
-
-**Fresnel lens**, {ref}`chapter:inst`
-
-**Fresnel zones**, {ref}`chapter:diff`
-
-**Fringe**, {ref}`chapter:coh` · {ref}`chapter:diff`
+**Fringe**, {ref}`chapter:coh`
 
 ## G
 
 **Gain**, {ref}`chapter:laser`
 
-**Gaussian beam**, {ref}`chapter:laser`
+**Gaussian beam**, {ref}`chapter:wave`
 
 **Gaussian optics**, {ref}`chapter:ray`
 
@@ -166,7 +152,7 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Grating**, {ref}`chapter:diff`
 
-**Group velocity**, {ref}`chapter:wave` · {ref}`chapter:fiber`
+**Group velocity**, {ref}`chapter:wave`
 
 ## H
 
@@ -174,7 +160,7 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Harmonic oscillation**, {ref}`chapter:wave`
 
-**Holography**, {ref}`chapter:diff`
+**Holography**, {ref}`chapter:laser`
 
 **Huygens principle**, {ref}`chapter:diff`
 
@@ -182,13 +168,9 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 ## I
 
-**Image formation**, {ref}`chapter:geo` · {ref}`chapter:inst`
+**Image formation**, {ref}`chapter:geo`
 
 **Immersion**, {ref}`chapter:inst` · {ref}`chapter:adv`
-
-**Impedance matching**, {ref}`chapter:geo`
-
-**Index matching**, {ref}`chapter:fiber`
 
 **Intensity**, {ref}`chapter:basics` · {ref}`chapter:wave`
 
@@ -198,9 +180,9 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Iris**, {ref}`chapter:inst`
 
-**Irradiance**, {ref}`chapter:basics`
+**Irradiance**, {ref}`chapter:wave`
 
-**Isotropic**, {ref}`chapter:pol`
+**Isotropic**, {ref}`chapter:geo`
 
 ## J
 
@@ -208,21 +190,17 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Jones vector**, {ref}`chapter:pol`
 
-## K
-
-**Kerr effect**, {ref}`chapter:pol`
-
 ## L
 
 **Laser**, {ref}`chapter:laser` · {ref}`chapter:fiber`
 
 **Lasing threshold**, {ref}`chapter:laser`
 
-**Lateral magnification**, {ref}`chapter:geo` · {ref}`chapter:inst`
+**Lateral magnification**, {ref}`chapter:inst`
 
 **Lens**, {ref}`chapter:geo` · {ref}`chapter:inst` · {ref}`chapter:ray`
 
-**Lens maker's equation**, {ref}`chapter:geo` · {ref}`chapter:ray`
+**Lens maker's equation**, {ref}`chapter:ray`
 
 **Light**, {ref}`chapter:basics`
 
@@ -232,15 +210,9 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Longitudinal mode**, {ref}`chapter:laser`
 
-**Luminance**, {ref}`chapter:basics`
-
-**Luminous intensity**, {ref}`chapter:basics`
-
-**Lux**, {ref}`chapter:basics`
-
 ## M
 
-**Magnification**, {ref}`chapter:geo` · {ref}`chapter:inst` · {ref}`chapter:adv`
+**Magnification**, {ref}`chapter:geo` · {ref}`chapter:inst`
 
 **Magnifying glass**, {ref}`chapter:inst`
 
@@ -250,25 +222,17 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Maxwell equations**, {ref}`chapter:basics` · {ref}`chapter:wave`
 
-**Metallic reflection**, {ref}`chapter:geo`
-
 **Michelson interferometer**, {ref}`chapter:coh`
 
 **Microscope**, {ref}`chapter:inst` · {ref}`chapter:adv`
 
 **Microwave**, {ref}`chapter:basics`
 
-**Miller indices**, {ref}`chapter:pol`
-
 **Mode**, {ref}`chapter:laser` · {ref}`chapter:fiber`
 
-**Mode locking**, {ref}`chapter:laser`
-
-**Modulation**, {ref}`chapter:pol`
+**Modulation**, {ref}`chapter:fiber`
 
 **Monochromatic light**, {ref}`chapter:coh`
-
-**Monomode fiber**, {ref}`chapter:fiber`
 
 **Multimode fiber**, {ref}`chapter:fiber`
 
@@ -282,13 +246,11 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Nearsightedness**, {ref}`chapter:inst`
 
-**Newton's rings**, {ref}`chapter:coh`
+**Newton's rings**, {ref}`chapter:basics`
 
-**Nonlinear optics**, {ref}`chapter:pol`
+**Nonlinear optics**, {ref}`chapter:diff`
 
-**Nonpolarized light**, {ref}`chapter:pol`
-
-**Normal incidence**, {ref}`chapter:geo`
+**Normal incidence**, {ref}`chapter:coh` · {ref}`chapter:laser`
 
 **Numerical aperture**, {ref}`chapter:inst` · {ref}`chapter:adv` · {ref}`chapter:fiber`
 
@@ -298,11 +260,9 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Objective**, {ref}`chapter:inst` · {ref}`chapter:adv`
 
-**Oblique incidence**, {ref}`chapter:geo`
+**Optical activity**, {ref}`chapter:basics`
 
-**Optical activity**, {ref}`chapter:pol`
-
-**Optical axis**, {ref}`chapter:pol` · {ref}`chapter:ray`
+**Optical axis**, {ref}`chapter:ray`
 
 **Optical cavity**, {ref}`chapter:laser`
 
@@ -318,13 +278,13 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Optical rotation**, {ref}`chapter:pol`
 
-**Optical thickness**, {ref}`chapter:geo`
+**Optical thickness**, {ref}`chapter:laser`
 
 **Optics**, {ref}`chapter:basics`
 
 **Order of diffraction**, {ref}`chapter:diff`
 
-**Ordinary ray**, {ref}`chapter:pol`
+**Ordinary and extraordinary refractive indices**, {ref}`chapter:pol`
 
 **Oscillation**, {ref}`chapter:wave`
 
@@ -346,8 +306,6 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Phase contrast**, {ref}`chapter:adv`
 
-**Phase matching**, {ref}`chapter:pol`
-
 **Phase velocity**, {ref}`chapter:wave`
 
 **Photon**, {ref}`chapter:basics` · {ref}`chapter:laser`
@@ -356,11 +314,7 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Planck constant**, {ref}`chapter:basics`
 
-**Plane wave**, {ref}`chapter:wave` · {ref}`chapter:coh`
-
-**Plano-convex lens**, {ref}`chapter:inst`
-
-**Polarimeter**, {ref}`chapter:pol`
+**Plane wave**, {ref}`chapter:wave`
 
 **Polarization**, {ref}`chapter:pol`
 
@@ -370,47 +324,39 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Population inversion**, {ref}`chapter:laser`
 
-**Power (optical)**, {ref}`chapter:geo` · {ref}`chapter:inst`
+**Power (optical)**, {ref}`chapter:inst`
 
 **Principal planes**, {ref}`chapter:ray`
 
-**Principal points**, {ref}`chapter:geo` · {ref}`chapter:ray`
+**Principal points**, {ref}`chapter:ray`
 
-**Prism**, {ref}`chapter:geo`
+**Prism**, {ref}`chapter:basics` · {ref}`chapter:inst`
 
 **Propagation**, {ref}`chapter:geo` · {ref}`chapter:wave` · {ref}`chapter:fiber`
 
-**Pupil**, {ref}`chapter:inst` · {ref}`chapter:adv`
+**Pupil**, {ref}`chapter:inst`
 
 ## Q
 
 **Quarter-wave plate**, {ref}`chapter:pol`
 
-**Quantum efficiency**, {ref}`chapter:inst`
-
-**Quantum mechanics**, {ref}`chapter:basics` · {ref}`chapter:laser`
+**Quantum mechanics**, {ref}`chapter:basics`
 
 ## R
 
-**Radiance**, {ref}`chapter:basics`
-
-**Radiant intensity**, {ref}`chapter:basics`
-
 **Ray**, {ref}`chapter:geo` · {ref}`chapter:ray`
-
-**Ray equation**, {ref}`chapter:ray`
 
 **Ray matrix**, {ref}`chapter:ray`
 
-**Ray tracing**, {ref}`chapter:geo` · {ref}`chapter:ray`
+**Ray tracing**, {ref}`chapter:ray`
 
-**Rayleigh criterion**, {ref}`chapter:diff` · {ref}`chapter:adv`
+**Rayleigh criterion**, {ref}`chapter:diff`
 
 **Rayleigh scattering**, {ref}`chapter:fiber`
 
 **Reflection**, {ref}`chapter:geo`
 
-**Reflectance**, {ref}`chapter:geo`
+**Reflectance**, {ref}`chapter:coh`
 
 **Refracting telescope**, {ref}`chapter:inst`
 
@@ -432,15 +378,9 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Scattering**, {ref}`chapter:basics` · {ref}`chapter:fiber`
 
-**Sensitivity**, {ref}`chapter:inst`
-
 **Single mode**, {ref}`chapter:fiber`
 
-**Singlet state**, {ref}`chapter:laser`
-
 **Snell's law**, {ref}`chapter:geo`
-
-**Solid angle**, {ref}`chapter:basics`
 
 **Solid state laser**, {ref}`chapter:laser`
 
@@ -448,33 +388,25 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Spatial coherence**, {ref}`chapter:coh`
 
-**Spatial filter**, {ref}`chapter:diff`
-
 **Spectral distribution**, {ref}`chapter:coh`
 
-**Spectrometer**, {ref}`chapter:inst`
+**Spectrometer**, {ref}`chapter:coh` · {ref}`chapter:diff`
 
 **Spectrum**, {ref}`chapter:basics` · {ref}`chapter:wave`
 
-**Spherical aberration**, {ref}`chapter:geo` · {ref}`chapter:inst` · {ref}`chapter:adv`
+**Spherical aberration**, {ref}`chapter:geo`
 
-**Spherical mirror**, {ref}`chapter:geo` · {ref}`chapter:inst`
+**Spherical mirror**, {ref}`chapter:laser` · {ref}`chapter:ray`
 
 **Spherical wavefront**, {ref}`chapter:wave` · {ref}`chapter:diff`
 
 **Slab waveguide**, {ref}`chapter:fiber`
-
-**Snell window**, {ref}`chapter:geo`
 
 **Standing wave**, {ref}`chapter:laser`
 
 **Step index fiber**, {ref}`chapter:fiber`
 
 **Stimulated emission**, {ref}`chapter:laser`
-
-**Stokes parameters**, {ref}`chapter:pol`
-
-**Stokes shift**, {ref}`chapter:adv`
 
 **Superposition**, {ref}`chapter:wave` · {ref}`chapter:coh`
 
@@ -494,13 +426,11 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Threshold**, {ref}`chapter:laser`
 
-**Total internal reflection**, {ref}`chapter:geo` · {ref}`chapter:fiber`
+**Total internal reflection**, {ref}`chapter:fiber`
 
 **Transverse**, {ref}`chapter:basics` · {ref}`chapter:wave`
 
 **Transverse mode**, {ref}`chapter:laser` · {ref}`chapter:fiber`
-
-**Triplet state**, {ref}`chapter:laser`
 
 **Two-level system**, {ref}`chapter:laser`
 
@@ -512,11 +442,11 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 ## V
 
-**Vector diffraction**, {ref}`chapter:diff`
+**Vector diffraction**, {ref}`chapter:wave`
 
 **Velocity**, {ref}`chapter:basics` · {ref}`chapter:wave`
 
-**Visibility**, {ref}`chapter:coh` · {ref}`chapter:diff`
+**Visibility**, {ref}`chapter:coh`
 
 **Vitreous humor**, {ref}`chapter:inst`
 
@@ -530,15 +460,13 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Wave number**, {ref}`chapter:wave`
 
-**Wave optics**, {ref}`chapter:wave` · {ref}`chapter:coh` · {ref}`chapter:diff`
+**Wave optics**, {ref}`chapter:wave` · {ref}`chapter:coh`
 
 **Wavefront**, {ref}`chapter:wave`
 
 **Waveguide**, {ref}`chapter:fiber`
 
 **Wavelength**, {ref}`chapter:basics` · {ref}`chapter:wave`
-
-**Working distance**, {ref}`chapter:inst` · {ref}`chapter:adv`
 
 ## X
 
@@ -548,17 +476,11 @@ This index provides a comprehensive reference to major topics, concepts, and ter
 
 **Young's double slit**, {ref}`chapter:coh` · {ref}`chapter:diff`
 
-## Z
-
-**Zeeman effect**, {ref}`chapter:laser`
-
-**Zone plate**, {ref}`chapter:diff`
-
 ---
 
 ## How to Use This Index
 
-This index lists major concepts and topics covered in the optics textbook, with chapter references showing where each topic is primarily discussed. Topics are organized alphabetically for easy lookup.
+This index lists major concepts and topics covered in the optics textbook, with references to chapters that discuss each one. Topics are organized alphabetically for easy lookup.
 
 **Chapter Labels:**
 - `chapter:basics` - Nature of Light
@@ -573,4 +495,4 @@ This index lists major concepts and topics covered in the optics textbook, with 
 - `chapter:fiber` - Fiber Optics
 - `chapter:ray` - Ray Vectors and Ray Matrices
 
-**Tip:** Multiple chapter references indicate that a concept is discussed across multiple chapters, with the listed chapters providing the most comprehensive coverage. Use the glossary ({ref}`appendix:glossary`) for detailed definitions of technical terms.
+**Tip:** Use the glossary ({ref}`appendix:glossary`) for detailed definitions of technical terms.
