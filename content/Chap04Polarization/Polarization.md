@@ -243,6 +243,7 @@ Illustration of different types of polarization. The horizontal and vertical arr
 ```
 
 ```{openlyceum} LightPropagation
+:placeholder: /images/simulations/LightPropagation.png
 :screen: 1
 :label: fig:pol-em-wave-sim
 
@@ -472,6 +473,7 @@ Light that is a mixture of polarized and unpolarized light is called partially p
 ### Quarter-Wave Plates
 
 ```{openlyceum} LightPropagation
+:placeholder: /images/simulations/LightPropagation.png
 :screen: 3
 :label: fig:pol-waveplates-sim
 

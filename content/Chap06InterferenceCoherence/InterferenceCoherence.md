@@ -400,6 +400,7 @@ A Michelson interferometer to study the temporal coherence of a field. A beam is
 ```
 
 ```{openlyceum} InterferometryLab
+:placeholder: /images/simulations/InterferometryLab.png
 :screen: 1
 :label: fig:coh-michelson-sim
 
@@ -576,6 +577,7 @@ While for temporal coherence we used a **Michelson interferometer**, the natural
 **Young's experiment**, because it allows the fields in two points $P_1$, $P_2$ which are separated in space to interfere with each other.
 
 ```{phet} wave-interference
+:placeholder: /images/simulations/wave-interference.png
 :screen: 3
 :label: fig:coh-young-sim
 
@@ -1038,6 +1040,7 @@ Illustration of $I_{\text{max}}$ and $I_{\text{min}}$ of an interference pattern
 ## Fabry–Perot resonator
 
 ```{openlyceum} InterferometryLab
+:placeholder: /images/simulations/InterferometryLab.png
 :screen: 3
 :label: fig:coh-fabry-perot-sim
 
@@ -1167,6 +1170,7 @@ For normal incidence, $\lambda_0=600\,\mathrm{nm}$ and $n_2d=12\,\mathrm{mm}$ gi
 ## Interference and polarization
 
 ```{openlyceum} LightPropagation
+:placeholder: /images/simulations/LightPropagation.png
 :screen: 2
 :label: fig:coh-polarization-interference-sim
 

@@ -53,7 +53,7 @@ If you’re unsure where to start, look for issues labeled **good first issue**,
 | Node.js | 18+ LTS | Needed for MyST tooling, linting, build, and PWA scripts |
 | npm | 9+ | Installed with Node |
 | Git | Latest stable | Standard distributed workflow |
-| LaTeX toolchain | texlive-xetex, latexmk | Required for PDF generation (`npm run build`) |
+| LaTeX toolchain | texlive-xetex, latexmk | Required for PDF generation (`npm run pdf`) |
 
 ### Initial Setup
 
@@ -69,7 +69,8 @@ npm install
 ### Helpful Scripts
 
 - `npm run start` – local dev server with live reload at http://localhost:3000
-- `npm run build` – full build (image optimization → exports → HTML → PWA)
+- `npm run build` – website build (image optimization → HTML → PWA)
+- `npm run build:full` – generate the PDFs, then build the website
 - `npm run lint:fix` – auto-fix common MyST and formatting issues
 - `npm run validate` – validate references, citations, labels
 - `npm test` – run Jest unit tests

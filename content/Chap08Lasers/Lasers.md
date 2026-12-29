@@ -140,6 +140,7 @@ The gaps in the electromagnetic spectrum that are not directly addressed by lase
 ## Optical Resonator
 
 ```{openlyceum} InterferometryLab
+:placeholder: /images/simulations/InterferometryLab.png
 :screen: 3
 :label: fig:laser-fabry-perot-cavity-sim
 
@@ -396,6 +397,7 @@ inversion** and it is essential for the operation of the laser. At fixed spectra
 ### Population Inversion
 
 ```{phet-legacy} lasers
+:placeholder: /images/simulations/lasers.png
 :sim-name: Lasers
 :label: fig:laser-phet-sim
 

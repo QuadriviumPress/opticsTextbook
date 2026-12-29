@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "myst start",
-    "prebuild": "npm run optimize-images && npm run generate-exports",
+    "prebuild": "npm run optimize-images",
     "build": "myst build --html && npm run copy-exports && npm run inject-scripts && myst-tools pwa && myst-tools check-site",
     "verify": "myst-tools verify && npm run lint:quiet && node scripts/validation/validate-content.js --quiet && npm run standardize:labels:check -- --quiet && npm run validate:style:quiet && npm run validate:alt-text -- --strict && npm test",
     "deploy": "npm run verify && bash scripts/deploy-site.sh && myst-tools check-site",
@@ -19,6 +19,7 @@
     "test": "jest",
     "test:coverage": "jest --coverage",
     "test:watch": "jest --watch",
+    "build:full": "npm run generate-exports && npm run build",
     "build:no-pwa": "myst build --html && npm run copy-exports",
     "checklinks": "myst build --check-links",
     "clean": "myst clean",

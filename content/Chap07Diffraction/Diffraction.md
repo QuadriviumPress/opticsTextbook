@@ -810,6 +810,7 @@ A crystal acts as a three-dimensional grating whose period is the period of the 
 X-rays have wavelengths comparable to atomic spacings, ranging across and below the ångström scale. When a beam of x-rays illuminates a crystal, a detector in the far field measures the Fraunhofer diffraction pattern given by the intensity of the Fourier transform of the refracted near field. These diffraction orders of crystals for x-rays were discovered by Von Laue and are used to study the atomic structure of crystals.
 
 ```{openlyceum} OpticsLab
+:placeholder: /images/simulations/OpticsLab.png
 :screen: 4
 :label: fig:diff-optics-lab-grating-sim
 
@@ -819,6 +820,7 @@ Transmission and reflection gratings on an optical bench. Change the grating per
 ## Fraunhofer Diffraction Revisited
 
 ```{phet} wave-interference
+:placeholder: /images/simulations/wave-interference.png
 :screen: 4
 :label: fig:diff-wave-interference-sim
 

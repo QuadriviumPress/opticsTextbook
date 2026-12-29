@@ -1,7 +1,7 @@
 # Offline reading
 
 Optics uses the shared QuadriviumPress MyST installer and service worker.
-Run `npm ci` and `npm run build` for a full local build. To reproduce the
+Run `npm ci` and `npm run build` for a local website build. To reproduce the
 Pages path, set `BASE_URL=/opticsTextbook` for the whole build. To refresh
 an existing HTML build, run `npm run setup-pwa` with the same base URL.
 

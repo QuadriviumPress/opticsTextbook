@@ -62,7 +62,8 @@ npm run standardize:labels
 
 ```bash
 # Standard build pipeline
-npm run build                      # Full build with PWA
+npm run build                      # Website with PWA, no PDFs
+npm run build:full                 # PDFs, then website with PWA
 npm run build:no-pwa               # Build without PWA setup
 
 # Build components
