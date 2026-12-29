@@ -147,7 +147,7 @@ where
 {\cal P}= \frac{2n}{R},
 \end{align*}
 ```
-is the power of the mirror, $n_1=n$ but $n_2=-n$, because the convention is used that if a ray propagates from **right to left** (i.e. in the negative $z$-direction), the refractive index in the ray vectors and ray matrices is chosen **negative**. Note that when the mirror is flat: $R=\infty$, the ray matrix of the reflector implies
+is the power of the mirror; $n_1=n$ but $n_2=-n$, because the convention is used that if a ray propagates from **right to left** (i.e. in the negative $z$-direction), the refractive index in the ray vectors and ray matrices is chosen **negative**. Note that when the mirror is flat: $R=\infty$, the ray matrix of the reflector implies
 
 ```{math}
 \begin{align*}

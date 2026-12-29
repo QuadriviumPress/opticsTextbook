@@ -36,7 +36,7 @@ where $\Delta x = x_1-x_2$.
 
 **(d)** What should be the phase difference between the point sources such that for $x/z=0$ on the screen at large distance $z$ the intensity vanishes?
 
-**Problem 7.2** Consider two slits of equal width $a$ in a non-transparent screen of thickness $d$ in the plane $z=0$ as shown in {numref}`fig:diff:twoSlits`. The screen is illuminated by a plane wave with unit amplitude and propagating in the positive $z$-direction.
+**Problem 7.2** Consider two slits of equal width $a$ in a non-transparent screen of thickness $d$ in the plane $z=0$ as shown in {numref}`fig:diff:twoSlits`. The screen is illuminated by a plane wave with unit amplitude propagating in the positive $z$-direction.
 In the second slit there is a piece of glass with refractive index $n$ and thickness $d$.
 In the first slit there is vacuum. Neglect interface reflections, absorption, and the small lateral displacement inside the glass; treat it as an ideal phase-only insert.
 

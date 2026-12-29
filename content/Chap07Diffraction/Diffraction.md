@@ -54,7 +54,7 @@ A quantitative model of the propagation of light is required to predict the prop
 
 From electromagnetic theory, we know that in homogeneous matter (i.e. the
 permittivity is constant), every component $U$ of a time-harmonic
-electromagnetic field satisfies the scalar Helmholtz {eq}`eq:diff:helmholtz`:
+electromagnetic field satisfies the scalar Helmholtz equation, {eq}`eq:diff:helmholtz`:
 
 ```{math}
 :label: eq:diff:helmholtz

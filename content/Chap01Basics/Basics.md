@@ -145,7 +145,7 @@ For photons, which have zero rest mass ($m = 0$), the fundamental equations redu
 p = \frac{E}{c}
 ```
 
-This tells us that a photon's momentum is directly proportional to its energy, with the speed of light as the proportionality constant.
+This tells us that a photon's momentum is directly proportional to its energy, with the reciprocal of the speed of light, $1/c$, as the proportionality constant.
 
 The de Broglie wavelength for photons becomes:
 

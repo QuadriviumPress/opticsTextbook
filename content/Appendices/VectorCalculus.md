@@ -518,7 +518,7 @@ $$\frac{\partial E_x}{\partial t} = \frac{1}{\epsilon}\left(\frac{H_z(y+\Delta y
 Expand fields in basis functions:
 $$\vec{E}(\vec{r}) = \sum_i E_i \vec{N}_i(\vec{r})$$
 
-Substitute into wave equation and apply Galerkin method to obtain matrix equation:
+Substitute the expansion into the wave equation and apply the Galerkin method to obtain a matrix equation:
 $$[K]\{E\} = \omega^2[M]\{E\}$$
 
 ### D.11.3 Method of Moments

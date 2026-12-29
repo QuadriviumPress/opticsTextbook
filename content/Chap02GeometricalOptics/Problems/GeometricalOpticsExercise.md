@@ -167,7 +167,7 @@ Consider a spherical surface with radius of curvature $R$, with a medium of refr
 **(b)** Derive the conditions such that the plane at distance $d_2$ is the
   image of the plane at distance $d_1$. Express the formula in
   coordinates $s_o=-d_1$, $s_i=d_2$ with respect to the vertex as origin and
-  show that the result is identical to formula {eq}`eq:geo:singleSurfacePowerForm`
+  show that the result is identical to formula {eq}`eq:geo:singleSurfacePowerForm`.
 
 **(c)** Assume that
 $n_1=1$, $n_2=2$ and $R= 2$ cm.
