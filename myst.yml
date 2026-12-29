@@ -69,9 +69,11 @@ project:
     '\Vector': '\boldsymbol{#1}'
     '\Real': '\mathbb{R}'
     '\Complex': '\mathbb{C}'
+  # Bindery media configuration
   plugins:
     - node_modules/@quadriviumpress/myst-media/simulation.mjs
     - plugins/reader-navigation.mjs
+  # End Bindery media configuration
   options:
     cache: true
 
