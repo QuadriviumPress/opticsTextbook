@@ -27,7 +27,7 @@ npm run check
 
 - `dependencies` keeps `js-yaml`. `mystmd`, `sharp`, `yaml`, the shared MyST tools, and `@types/node` (`^26.6.12`) are in `devDependencies`. `@types/node` is direct so the lockfile resolves Node 26 types; Jest depends on `@types/node` with `*`.
 - Optional `package.json` keys: `keywords`, `repository`, `bugs`, `homepage`, `overrides` (pins `smol-toml` for `markdownlint-cli2`).
-- `build` optimizes images, copies any existing exports into the site, injects scripts, and installs PWA assets through the shared `myst-tools pwa`. It does not make PDFs: run `pdf` or `build:full` for those. `deploy` always makes or restores them.
+- `build` optimizes images, copies any existing exports into the site, installs shared keyboard navigation, and installs PWA assets through the shared `myst-tools pwa`. It does not make PDFs: run `pdf` or `build:full` for those. `deploy` always makes or restores them.
 - Simulation embeds set `:placeholder:` to a saved screenshot in `images/simulations/`, so exports do not download it. A test checks this. Record new files in `SOURCES.md`.
 - `verify` runs the optics lint, reference, label, image, style, and alt-text checks, then Jest.
 - Extra script groups: `export`, `pdf`, `docx`, `lint:*`, `validate:*`, `fix:*`, `images:*`, `standardize:*`, `test`, `test:watch`, `test:coverage`, `clean`, `serve`, `build:no-pwa`, `build:full`.

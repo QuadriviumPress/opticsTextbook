@@ -54,7 +54,7 @@ Then the electric field vector does not have a $z$-component and hence the real 
 \end{array}\right).
 \end{align*}
 ```
-where ${\cal A}_x$ and ${\cal A}_y$ are positive amplitudes and $\varphi_x$, $\varphi_y$ are the phases of the electric field components. While $k$ and $\omega$ are fixed, we can vary ${\cal A}_x$, ${\cal A}_y$, $\varphi_x$ and $\varphi_y$. This degree of freedom is why different states of polarization exist: **the state of polarization is determined by the ratio of the amplitudes and by the phase difference $\varphi_y-\varphi_x$ between the two orthogonal components of the light wave** {cite:p}`retardation`. Consider the electric field in a fixed plane $z=0$:
+where ${\cal A}_x$ and ${\cal A}_y$ are positive amplitudes and $\varphi_x$, $\varphi_y$ are the phases of the electric field components. While $k$ and $\omega$ are fixed, we can vary ${\cal A}_x$, ${\cal A}_y$, $\varphi_x$ and $\varphi_y$. This degree of freedom is why different states of polarization exist: **the state of polarization is determined by the ratio of the amplitudes and by the phase difference $\varphi_y-\varphi_x$ between the two orthogonal components of the light wave** {cite:p}`retardation`. This phase difference is also called the **retardation**. Consider the electric field in a fixed plane $z=0$:
 
 ```{math}
 \begin{align*}
@@ -258,7 +258,7 @@ To turn such randomly polarized light into linearly polarized light in a certain
 A third method is sending the light through a wire grid polarizer, which consists of a metallic grating with sub-wavelength slits. Such a grating only transmits the electric field component that is perpendicular to the slits.
 
 So suppose that with one of these methods we have obtained linearly polarized light. Then the question arises: how can linearly polarized light be changed into circularly or elliptically polarized light? Or how the state of linear polarization can be rotated over a certain angle? We have seen that the polarization state depends on the ratio of the amplitudes and on the phase difference $\varphi_y-\varphi_x$ of the orthogonal components ${\cal E}_y$ and ${\cal E}_x$ of the electric field. Thus, to change linearly polarized light to some other state of polarization, a certain phase shift (say $\Delta \varphi_x$) must be introduced to one component (say ${\cal E}_x$), and another phase shift $\Delta \varphi_y$ to the orthogonal component ${\cal E}_y$. We can achieve this with a **birefringent crystal**, such as calcite.
-What is special about such a crystal is that it has two refractive indices: light polarized in a certain direction experiences a refractive index $n_o$, while light polarized perpendicular to it feels another refractive index $n_e$ (the subscripts $o$ and $e$ stand for "ordinary" and "extraordinary", but for our purpose we do not need to understand this terminology). The direction for which the refractive index is *smallest* (which can be either $n_o$ or $n_e$) is called the **fast axis** because its phase velocity is largest, and the other direction is the **slow axis**. Because there are two different refractive indices, one can see double images through a birefringent crystal{cite:p}`viking_calcite`. The difference between the two refractive indices $\Delta n=n_e-n_o$ is called the **birefringence**.
+What is special about such a crystal is that it has two refractive indices: light polarized in a certain direction experiences a refractive index $n_o$, while light polarized perpendicular to it feels another refractive index $n_e$ (the subscripts $o$ and $e$ stand for "ordinary" and "extraordinary", but for our purpose we do not need to understand this terminology). The direction for which the refractive index is *smallest* (which can be either $n_o$ or $n_e$) is called the **fast axis** because its phase velocity is largest, and the other direction is the **slow axis**. Because there are two different refractive indices, one can see double images through a birefringent crystal{cite:p}`viking_calcite`. The difference between the two refractive indices $\Delta n=n_e-n_o$ is called the **birefringence**. Bartholinus described double refraction in calcite in 1669 {cite:p}`bartholinus`.
 
 Suppose $n_e>n_o$ and that the fast axis, which corresponds to $n_o$, is aligned with ${\cal E}_x$, while the slow axis (which then has refractive index $n_e$) is aligned with ${\cal E}_y$. If the wave travels a distance $d$ through the crystal, ${\cal E}_y$ will accumulate a phase $\Delta \varphi_y=2\pi n_e d/\lambda_0$, and ${\cal E}_x$ will accumulate $\Delta \varphi_x=2\pi n_o d/\lambda_0$, where $\lambda_0$ is the vacuum wavelength. Thus, the phase difference $\varphi_y-\varphi_x$ increases by
 
@@ -519,7 +519,7 @@ In particular, if incident linear polarization is at $45^\circ$ to either plate 
 \end{array}\right).
 \end{align*}
 ```
-A demonstration is shown in{cite:p}`bartholinus`.
+See the quarter-wave plate demonstrations in the video list below.
 
 ### Half-Wave Plates
 
@@ -685,22 +685,6 @@ To see what happens to an arbitrary elliptical polarization state in a circular 
 7. [MIT OCW - Half-wave Plate](https://ocw.mit.edu/resources/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/demonstrations-in-physical-optics/half-wave-plate/): Demonstration of the half-wave plate.
 ```
 
-
-[^1]: The phase difference $\varphi_y-\varphi_x$ is sometimes called the retardation.
-
-[^2]: For more details, see Born and Wolf, *Principles of Optics*, Chapter 3.
-
-[^3]: This is why calcite crystals were used in Viking navigation - navigators could see two images of the sun through clouds and determine its position.
-
-[^4]: For more information about polarization states and Jones vectors, see Hecht, *Optics*, Chapter 8.
-
-[^5]: For details on creating and manipulating polarization states, see Saleh and Teich, *Fundamentals of Photonics*, Chapter 6.
-
-[^6]: The concept of birefringence was first discovered by Erasmus Bartholinus in 1669.
-
-[^7]: For more information about wave plates and their applications, see Fowles, *Introduction to Modern Optics*, Chapter 3.
-
-[^8]: For a detailed treatment of Jones matrices, see Goldstein, *Polarized Light*, Chapter 4.
 
 ## References
 

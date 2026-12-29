@@ -188,10 +188,7 @@ npm run setup-pwa
 npm run copy-exports
 ```
 
-### Inject Scripts
-```bash
-npm run inject-scripts
-```
+Bindery manages keyboard navigation during build, check and deployment.
 
 ## Common Workflows
 

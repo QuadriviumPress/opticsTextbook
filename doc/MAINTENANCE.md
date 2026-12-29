@@ -423,7 +423,6 @@ opticsTextbook/
 ├── scripts/                   # Utility scripts (organized by function)
 │   ├── build/                # Build-time scripts
 │   │   ├── copy-export-files.js
-│   │   ├── inject-custom-scripts.js
 │   │   └── optimize-images.js
 │   ├── images/               # Image management
 │   │   ├── delete-unreferenced.js

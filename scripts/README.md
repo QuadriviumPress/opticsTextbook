@@ -10,7 +10,6 @@ The scripts are organized by responsibility:
 scripts/
 ├── build/                  # Build & deployment scripts
 │   ├── copy-export-files.js
-│   ├── inject-custom-scripts.js
 │   └── optimize-images.js
 │
 ├── validation/            # Content validation scripts
@@ -68,7 +67,6 @@ npm run build:no-pwa               # Build without PWA setup
 
 # Build components
 npm run copy-exports               # Copy PDF/DOCX exports to build
-npm run inject-scripts             # Inject custom scripts into HTML
 npm run optimize-images            # Optimize images for web
 
 # PWA setup

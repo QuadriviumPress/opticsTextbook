@@ -223,7 +223,7 @@ Classical light sources such as incandescent lamps and also LEDs have relatively
 To answer this question, we must study the topic of coherence. One distinguishes between two extremes: fully **coherent** and fully **incoherent** light, while the degree of coherence of practical light is somewhere in between. A broader frequency band generally gives a shorter temporal coherence time. Spatial coherence also depends on source size and geometry. It is a very important observation that no light is actually completely coherent or completely incoherent. All light is **partially coherent**, but some light is more coherent than others.
 
 An intuitive way to think about these concepts is in terms of the ability to form interference fringes. For example, with laser light, which usually is almost monochromatic and hence coherent, one can form an interference pattern with clear maxima and minima in intensities using a double slit, while with sunlight (which is incoherent) this is much more difficult. Every frequency in the spectrum of sunlight gives its own interference pattern with its own frequency dependent fringe pattern. These fringe patterns wash out due to superposition and the total intensity therefore shows little fringe contrast, i.e. the coherence is less.
-However, it is not impossible to create interference fringes with natural light{cite:p}`young_interference`.
+However, it is not impossible to create interference fringes with natural light{cite:p}`young_interference`.[^1]
 The trick is to let the two slits be so close together (of the order of $0.02~\text{mm}$) that the *difference* in distances from the slits to the sun is small enough for the fields in the slits to be sufficiently coherent to interfere.
 For one point source, a path difference determines the time delay between fields at two observation points. For an extended source, distance matters as well: it changes the angular size of the source and thus the spatial coherence.
 
@@ -368,7 +368,7 @@ We furthermore assume that the fields are **ergodic**, which means that taking
 the time-average over a long time interval amounts to the same as taking the
 average over the ensemble of possible fields. It can be shown that this property
 implies that the limit $T\rightarrow \infty$ in {eq}`eq:coh:timeAverage` indeed
-exists{cite:p}`mandel_wolf`.
+exists{cite:p}`mandel_wolf`.[^2]
 
 
 We use for the intensity again the expression without the factor $1/2$ in front, i.e.
@@ -1217,9 +1217,7 @@ These principles explain why a shared polarization was useful in the scalar calc
 5. {cite:t}`fresnel_arago`: Original work on polarized light interference
 ```
 
-[^1]:
-See [Veritasium - The original double-slit experiment, starting at 2:15](https://www.youtube.com/watch?v=Iuv6hY6zsd0) -
-Demonstration of an interference pattern obtained with sunlight.
+[^1]: See [Veritasium - The original double-slit experiment, starting at 2:15](https://www.youtube.com/watch?v=Iuv6hY6zsd0) - Demonstration of an interference pattern obtained with sunlight.
 
 [^2]: For more details see J.W. Goodman, *Statistical Optics*
 

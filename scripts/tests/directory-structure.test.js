@@ -75,10 +75,6 @@ describe('Scripts Directory Structure', () => {
       expect(fs.existsSync(script)).toBe(true);
     });
 
-    test('should have inject-custom-scripts.js', () => {
-      const script = path.join(buildDir, 'inject-custom-scripts.js');
-      expect(fs.existsSync(script)).toBe(true);
-    });
 
     test('should have optimize-images.js', () => {
       const script = path.join(buildDir, 'optimize-images.js');
@@ -187,7 +183,6 @@ describe('Scripts Directory Structure', () => {
     test('all scripts should be valid JavaScript', () => {
       const allScripts = [
         'build/copy-export-files.js',
-        'build/inject-custom-scripts.js',
         'validation/validate-all.js',
         'validation/validate-references.js',
         'transform/standardize-labels.js',

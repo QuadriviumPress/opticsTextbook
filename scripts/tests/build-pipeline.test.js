@@ -3,7 +3,6 @@
  *
  * Tests that the build scripts work correctly together:
  * - copy-export-files.js
- * - inject-custom-scripts.js
  */
 
 const fs = require('fs');
@@ -17,7 +16,6 @@ describe('Build Pipeline', () => {
   describe('Build Scripts Existence', () => {
     const requiredScripts = [
       'copy-export-files.js',
-      'inject-custom-scripts.js',
       'optimize-images.js'
     ];
 
@@ -36,15 +34,6 @@ describe('Build Pipeline', () => {
       expect(content).toContain("copyExports()");
     });
 
-    test('inject-custom-scripts.js should be valid JavaScript', () => {
-      const scriptPath = path.join(SCRIPTS_DIR, 'inject-custom-scripts.js');
-      const content = fs.readFileSync(scriptPath, 'utf8');
-
-      // Should contain HTML injection logic
-      expect(content).toContain('</body>');
-      expect(content).toContain('findHtmlFiles');
-      expect(content).toContain('script');
-    });
   });
 
   describe('Required Configuration Files', () => {
@@ -63,7 +52,9 @@ describe('Build Pipeline', () => {
       // Required build scripts
       expect(packageJson.scripts.build).toBeDefined();
       expect(packageJson.scripts['copy-exports']).toBeDefined();
-      expect(packageJson.scripts['inject-scripts']).toBeDefined();
+      for (const key of ['build', 'check', 'deploy']) {
+        expect(packageJson.scripts[key]).toContain('node scripts/keyboard.mjs');
+      }
       expect(packageJson.scripts['setup-pwa']).toBeDefined();
     });
   });
@@ -125,44 +116,5 @@ describe('Build Pipeline', () => {
         });
       });
     });
-  });
-});
-
-describe('HTML Injection Logic', () => {
-  test('should properly detect HTML closing tags', () => {
-    const sampleHtml = `
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Test</title>
-</head>
-<body>
-  <div>Content</div>
-</body>
-</html>`;
-
-    expect(sampleHtml.includes('</head>')).toBe(true);
-    expect(sampleHtml.includes('</body>')).toBe(true);
-
-    // Test injection positions
-    const headCloseIndex = sampleHtml.indexOf('</head>');
-    const bodyCloseIndex = sampleHtml.lastIndexOf('</body>');
-
-    expect(headCloseIndex).toBeGreaterThan(0);
-    expect(bodyCloseIndex).toBeGreaterThan(headCloseIndex);
-  });
-
-  test('should handle files with existing scripts', () => {
-    const htmlWithScript = `
-<!DOCTYPE html>
-<html>
-<head></head>
-<body>
-  <script src="custom-scripts.js"></script>
-</body>
-</html>`;
-
-    // Should detect existing custom-scripts.js
-    expect(htmlWithScript.includes('custom-scripts.js')).toBe(true);
   });
 });
