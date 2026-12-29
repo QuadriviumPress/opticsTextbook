@@ -167,17 +167,19 @@
 }
 /* End QuadriviumPress reading styles. */
 
-/* Custom styles for Optics Textbook */
+/* Bindery media styles */
 
-/*
- * Simulation embeds (from plugins/simulation.css). MyST ships only the single
- * site.options.style file, so these rules are inlined here rather than
- * @imported — keep them in sync with plugins/simulation.css when editing.
- */
+/* The static fallback exists for PDF, DOCX, Markdown, and print. */
 .simulation-placeholder {
   display: none;
 }
 
+/*
+ * The MyST theme wraps every iframe in a div carrying an inline
+ * `padding-bottom: 60%`, which is the aspect ratio. 60% matches the
+ * SceneryStack 1024x618 frame almost exactly, so only other ratios need a rule
+ * here -- and each one has to win against an inline style.
+ */
 .simulation-aspect-768x504 > div {  /* PhET */
   padding-bottom: 65.63% !important;
 }
@@ -194,15 +196,13 @@
   padding-bottom: 100% !important;
 }
 
+/* The caption line that links to the live simulation. */
 .simulation-link {
   font-size: 0.9em;
 }
 
 @media print {
-  .simulation-frame {
-    display: none;
-  }
-
+  .simulation-frame { display: none; }
   .simulation-placeholder {
     display: block;
     max-width: 100%;
@@ -210,6 +210,8 @@
     margin: 0 auto;
   }
 }
+
+/* End Bindery media styles */
 
 /* Auto-expand all table of contents items in the left sidebar */
 /* This keeps all navigation items visible without requiring clicks */
