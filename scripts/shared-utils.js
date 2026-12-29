@@ -12,7 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { spawnSync } = require('child_process');
 
 // Configuration file path
 const CONFIG_FILE = path.join(__dirname, 'config.json');
@@ -426,22 +426,16 @@ function runMystCommand(command, timeout = 180000) {
    * @param {number} timeout - Timeout in milliseconds (default: 180000)
    * @returns {Object} {stdout, stderr, returnCode}
    */
-  try {
-    console.log(`Running command: ${command.join(' ')}`);
-    const stdout = execSync(command.join(' '), {
-      timeout,
-      encoding: 'utf8',
-      stdio: ['pipe', 'pipe', 'pipe']
-    });
-    return { stdout, stderr: '', returnCode: 0 };
-  } catch (err) {
-    if (err.killed) {
-      console.error(`Command timed out after ${timeout} ms`);
-      return { stdout: '', stderr: `Command timed out after ${timeout} ms`, returnCode: 1 };
-    }
-    console.error(`Command failed: ${err.message}`);
-    return { stdout: err.stdout || '', stderr: err.stderr || err.message, returnCode: err.status || 1 };
-  }
+  console.log(`Running command: ${command.join(' ')}`);
+  const result = spawnSync(command[0], command.slice(1), {
+    timeout, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+    shell: process.platform === 'win32'
+  });
+  return {
+    stdout: result.stdout || '',
+    stderr: result.stderr || result.error?.message || '',
+    returnCode: result.status ?? 1
+  };
 }
 
 // ============================================================================

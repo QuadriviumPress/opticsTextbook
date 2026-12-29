@@ -35,7 +35,7 @@ const { ReportGenerator, MarkdownReportBuilder } = require('../report-utils');
 /**
  * Run MyST validation with enhanced reporting.
  */
-function runMystValidation() {
+function runMystValidation(html) {
   console.log("Running MyST validation...");
 
   const results = {
@@ -47,16 +47,16 @@ function runMystValidation() {
   };
 
   // Standard HTML build
-  let result = runMystCommand(['npx', 'myst', 'build', '--html']);
+  let result = html ?? runMystCommand(['npx', 'myst', 'build', '--html']);
   results.buildOutput = result.stdout;
   results.buildErrors = result.stderr;
-  results.returnCodes.push(result.code);
+  results.returnCodes.push(result.returnCode);
 
   // Link checking
   result = runMystCommand(['npx', 'myst', 'build', '--check-links']);
   results.checkOutput = result.stdout;
   results.checkErrors = result.stderr;
-  results.returnCodes.push(result.code);
+  results.returnCodes.push(result.returnCode);
 
   return results;
 }
@@ -363,7 +363,7 @@ function saveReport(mystIssues, manualIssues, analysis, outputFile) {
   return { mdFile, jsonFile };
 }
 
-function main() {
+function main(html) {
   const args = process.argv.slice(2);
   const options = {
     outputFile: 'reference_validation',
@@ -407,7 +407,11 @@ function main() {
 
   // Run MyST validation
   if (!options.manualOnly) {
-    const results = runMystValidation();
+    const results = runMystValidation(html);
+    if (results.returnCodes.some(code => code !== 0)) {
+      console.error(results.buildErrors, results.checkErrors);
+      return 1;
+    }
     mystIssues = parseMystOutput(results);
   }
 
@@ -455,6 +459,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  main,
   runMystValidation,
   parseMystOutput,
   manualValidation,

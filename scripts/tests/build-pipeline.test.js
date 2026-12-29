@@ -108,7 +108,7 @@ describe('Build Pipeline', () => {
       };
 
       // Built-in modules that don't need to be in package.json
-      const builtins = ['fs', 'path', 'child_process', 'os', 'url', 'util'];
+      const { isBuiltin } = require('node:module');
 
       const scriptFiles = fs.readdirSync(SCRIPTS_DIR)
         .filter(f => f.endsWith('.js'));
@@ -121,7 +121,7 @@ describe('Build Pipeline', () => {
           const moduleName = match.match(/require\(['"]([^'"./][^'"]*)['"]\)/)[1];
           const baseModule = moduleName.split('/')[0];
 
-          if (!builtins.includes(baseModule)) {
+          if (!isBuiltin(moduleName)) {
             expect(allDeps).toHaveProperty(baseModule);
           }
         });

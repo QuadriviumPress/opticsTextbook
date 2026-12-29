@@ -13,7 +13,7 @@
     "start": "myst start",
     "prebuild": "npm run optimize-images && npm run generate-exports",
     "build": "myst build --html && npm run copy-exports && npm run inject-scripts && myst-tools pwa && myst-tools check-site",
-    "verify": "myst-tools verify && npm run lint:quiet && npm run validate:references -- --quiet && npm run standardize:labels:check -- --quiet && npm run validate:images -- --quiet && npm run validate:style:quiet && npm run validate:alt-text -- --strict && npm test",
+    "verify": "myst-tools verify && npm run lint:quiet && node scripts/validation/validate-content.js --quiet && npm run standardize:labels:check -- --quiet && npm run validate:style:quiet && npm run validate:alt-text -- --strict && npm test",
     "check": "npm run verify && myst build --html --strict --check-links && myst-tools check-site",
     "test": "jest",
     "test:coverage": "jest --coverage",

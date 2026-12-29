@@ -53,13 +53,6 @@ function copyExports() {
     'Full textbook PDF'
   );
 
-  // Copy full textbook DOCX (if it exists)
-  copyFile(
-    path.join(EXPORTS_DIR, 'textbook.docx'),
-    path.join(BUILD_EXPORTS_DIR, 'textbook.docx'),
-    'Full textbook DOCX'
-  );
-
   // Copy chapter PDFs
   const chaptersDir = path.join(EXPORTS_DIR, 'chapters');
   if (fs.existsSync(chaptersDir)) {

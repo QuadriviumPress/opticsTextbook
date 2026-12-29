@@ -32,13 +32,14 @@ const { ReportGenerator } = require('../report-utils');
  *
  * @returns {Object} {referencedImages, output}
  */
-function getMystBuildReferences() {
+function getMystBuildReferences(html) {
   console.log('Running MyST build to identify referenced images...');
 
   // HTML-only build: enough to surface image processing output, and avoids
   // `npm run build`'s prebuild PDF export + PWA steps (those pulled in a
   // mystmd 1.13 got/p-cancelable race under Node 26 in CI).
-  const { stdout, stderr } = runMystCommand(['npx', 'myst', 'build', '--html']);
+  const { stdout, stderr, returnCode } = html ?? runMystCommand(['npx', 'myst', 'build', '--html']);
+  if (returnCode) throw new Error(stderr || 'HTML build failed');
   let output = stdout + stderr;
 
   // Extract image references from build output
@@ -259,7 +260,7 @@ function findCorrespondingImageFile(aiPath) {
  * @param {string} contentDir - Content directory
  * @returns {Object} Analysis results
  */
-function analyzeReferences(allImages, aiFiles, contentDir = 'content') {
+function analyzeReferences(allImages, aiFiles, contentDir = 'content', html) {
   console.log('Analyzing image references using multiple methods...');
 
   // Method 1: Parse markdown files directly
@@ -268,7 +269,7 @@ function analyzeReferences(allImages, aiFiles, contentDir = 'content') {
 
   // Method 2: Use MyST build output
   console.log('  2. Using MyST build output...');
-  const { referencedImages: mystRefs, output: buildOutput } = getMystBuildReferences();
+  const { referencedImages: mystRefs, output: buildOutput } = getMystBuildReferences(html);
 
   // Combine all references
   const allReferenced = new Set();
@@ -449,7 +450,7 @@ function printSummary(results, includeAi = true) {
   }
 }
 
-function main() {
+function main(html) {
   const args = process.argv.slice(2);
   const options = {
     contentDir: 'content',
@@ -479,7 +480,7 @@ function main() {
   }
 
   // Analyze references
-  const results = analyzeReferences(allImages, aiFiles, options.contentDir);
+  const results = analyzeReferences(allImages, aiFiles, options.contentDir, html);
 
   // Print summary
   printSummary(results, options.includeAi);
@@ -508,6 +509,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  main,
   findAllImages,
   parseMarkdownReferences,
   analyzeReferences,
