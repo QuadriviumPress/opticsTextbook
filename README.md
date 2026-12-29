@@ -2,7 +2,7 @@
 
 An interactive open textbook on optics for undergraduate students in physics, electrical engineering, and related fields.
 
-[![Validate & Test](https://github.com/QuadriviumPress/opticsTextbook/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/QuadriviumPress/opticsTextbook/actions/workflows/validate.yml)
+[![CI](https://github.com/QuadriviumPress/opticsTextbook/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/QuadriviumPress/opticsTextbook/actions/workflows/ci.yml)
 [![Deploy](https://github.com/QuadriviumPress/opticsTextbook/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/QuadriviumPress/opticsTextbook/actions/workflows/deploy.yml)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 

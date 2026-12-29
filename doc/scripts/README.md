@@ -178,7 +178,7 @@ npm run test:coverage
 
 ### Setup PWA
 ```bash
-npm run setup-pwa
+npx myst-tools pwa
 ```
 
 ## Build Scripts

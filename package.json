@@ -11,7 +11,6 @@
   },
   "scripts": {
     "start": "myst start",
-    "prebuild": "npm run optimize-images",
     "build": "myst build --html && npm run copy-exports && myst-tools pwa && node scripts/keyboard.mjs && myst-tools check-site",
     "verify": "myst-tools verify && myst-tools structure && npm run lint:quiet && node scripts/validation/validate-content.js --quiet && npm run standardize:labels:check -- --quiet && npm run validate:style:quiet && npm run validate:alt-text -- --strict && npm test",
     "deploy": "npm run verify && bash scripts/deploy-site.sh && node scripts/keyboard.mjs && myst-tools check-site",
@@ -20,7 +19,6 @@
     "test:coverage": "jest --coverage",
     "test:watch": "jest --watch",
     "build:full": "npm run generate-exports && npm run build",
-    "build:no-pwa": "myst build --html && npm run copy-exports",
     "checklinks": "myst build --check-links",
     "clean": "myst clean",
     "copy-exports": "node scripts/build/copy-export-files.js",
@@ -50,7 +48,6 @@
     "optimize-images": "node scripts/build/optimize-images.js",
     "pdf": "myst build --pdf && node scripts/build/check-exports.js typst",
     "serve": "npx serve _build/html",
-    "setup-pwa": "myst-tools pwa",
     "standardize:figures": "node scripts/transform/standardize-figures.js",
     "standardize:figures:dry": "node scripts/transform/standardize-figures.js --dry-run",
     "standardize:labels": "node scripts/transform/standardize-labels.js --fix",

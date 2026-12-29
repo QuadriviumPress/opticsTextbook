@@ -240,7 +240,7 @@ npm run validate
 
 ### Optimizing Images Manually
 
-Large images are auto-optimized before each build, but you can force optimization:
+MyST serves WebP images. To compress large cached originals between local builds, run:
 ```bash
 npm run optimize-images
 # Resizes images to max 1920px width
@@ -446,8 +446,8 @@ opticsTextbook/
 │   └── report-utils.js       # Reporting utilities
 ├── .github/
 │   └── workflows/            # CI/CD automation
-│       ├── deploy.yml   # Deployment
-│       └── validate.yml      # Validation on push
+│       ├── ci.yml   # Shared verification and build
+│       └── deploy.yml   # Deployment
 ├── .husky/
 │   └── pre-commit            # Local validation before commit
 ├── myst.yml                  # MyST configuration

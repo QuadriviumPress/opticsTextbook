@@ -55,7 +55,7 @@ describe('Build Pipeline', () => {
       for (const key of ['build', 'check', 'deploy']) {
         expect(packageJson.scripts[key]).toContain('node scripts/keyboard.mjs');
       }
-      expect(packageJson.scripts['setup-pwa']).toBeDefined();
+      expect(packageJson.scripts.build).toContain('myst-tools pwa');
     });
   });
 

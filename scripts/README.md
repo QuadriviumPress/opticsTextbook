@@ -63,14 +63,13 @@ npm run standardize:labels
 # Standard build pipeline
 npm run build                      # Website with PWA, no PDFs
 npm run build:full                 # PDFs, then website with PWA
-npm run build:no-pwa               # Build without PWA setup
 
 # Build components
 npm run copy-exports               # Copy PDF/DOCX exports to build
 npm run optimize-images            # Optimize images for web
 
 # PWA setup
-npm run setup-pwa                  # Complete PWA installation
+npx myst-tools pwa                 # Complete PWA installation
 ```
 
 ### Validation
