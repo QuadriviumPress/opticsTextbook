@@ -31,29 +31,29 @@ project:
       severity: ignore
       keys:
         - "{http,https}://**"
-        - exports/textbook.pdf
-        - exports/chapters/chapter-01-basics.pdf
-        - exports/chapters/chapter-01-basics.docx
-        - exports/chapters/chapter-02-geometrical-optics.pdf
-        - exports/chapters/chapter-02-geometrical-optics.docx
-        - exports/chapters/chapter-03-optical-instrument.pdf
-        - exports/chapters/chapter-03-optical-instrument.docx
-        - exports/chapters/chapter-04-polarization.pdf
-        - exports/chapters/chapter-04-polarization.docx
-        - exports/chapters/chapter-05-wave.pdf
-        - exports/chapters/chapter-05-wave.docx
-        - exports/chapters/chapter-06-interference.pdf
-        - exports/chapters/chapter-06-interference.docx
-        - exports/chapters/chapter-07-diffraction.pdf
-        - exports/chapters/chapter-07-diffraction.docx
-        - exports/chapters/chapter-08-laser.pdf
-        - exports/chapters/chapter-08-laser.docx
-        - exports/chapters/chapter-09-advanced-instruments.pdf
-        - exports/chapters/chapter-09-advanced-instruments.docx
-        - exports/chapters/chapter-10-fiber-optics.pdf
-        - exports/chapters/chapter-10-fiber-optics.docx
-        - exports/chapters/chapter-11-ray-matrix.pdf
-        - exports/chapters/chapter-11-ray-matrix.docx
+        - ../exports/textbook.pdf
+        - ../exports/chapters/chapter-01-basics.pdf
+        - ../exports/chapters/chapter-01-basics.docx
+        - ../exports/chapters/chapter-02-geometrical-optics.pdf
+        - ../exports/chapters/chapter-02-geometrical-optics.docx
+        - ../exports/chapters/chapter-03-optical-instrument.pdf
+        - ../exports/chapters/chapter-03-optical-instrument.docx
+        - ../exports/chapters/chapter-04-polarization.pdf
+        - ../exports/chapters/chapter-04-polarization.docx
+        - ../exports/chapters/chapter-05-wave.pdf
+        - ../exports/chapters/chapter-05-wave.docx
+        - ../exports/chapters/chapter-06-interference.pdf
+        - ../exports/chapters/chapter-06-interference.docx
+        - ../exports/chapters/chapter-07-diffraction.pdf
+        - ../exports/chapters/chapter-07-diffraction.docx
+        - ../exports/chapters/chapter-08-laser.pdf
+        - ../exports/chapters/chapter-08-laser.docx
+        - ../exports/chapters/chapter-09-advanced-instruments.pdf
+        - ../exports/chapters/chapter-09-advanced-instruments.docx
+        - ../exports/chapters/chapter-10-fiber-optics.pdf
+        - ../exports/chapters/chapter-10-fiber-optics.docx
+        - ../exports/chapters/chapter-11-ray-matrix.pdf
+        - ../exports/chapters/chapter-11-ray-matrix.docx
     - rule: doi-link-valid
       severity: ignore
   numbering:

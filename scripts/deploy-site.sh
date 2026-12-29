@@ -53,3 +53,4 @@ npm run inject-scripts
 npx myst-tools pwa
 
 npm run copy-exports
+node scripts/build/check-downloads.js
