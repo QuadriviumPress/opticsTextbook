@@ -24,7 +24,7 @@ test('changed inputs, damaged files and incomplete sets invalidate reuse', () =>
     fs.mkdirSync('content');
     fs.mkdirSync('exports');
     fs.writeFileSync('myst.yml', 'project: {exports: [{format: typst, output: exports/a.pdf}]}');
-    fs.writeFileSync('content/Downloads.md', '[PDF](exports/a.pdf)');
+    fs.writeFileSync('content/Downloads.md', '[PDF](../exports/a.pdf)');
     fs.writeFileSync('exports/a.pdf', 'original');
     fs.writeFileSync('image.png', 'first');
     const id = digest(['image.png']);
@@ -38,7 +38,7 @@ test('changed inputs, damaged files and incomplete sets invalidate reuse', () =>
     expect(() => transfer('restore', 'cache', id)).toThrow();
     fs.unlinkSync('cache/exports/a.pdf');
     expect(() => transfer('restore', 'cache', id)).toThrow();
-    fs.appendFileSync('content/Downloads.md', '[extra](exports/b.pdf)');
+    fs.appendFileSync('content/Downloads.md', '[extra](../exports/b.pdf)');
     expect(outputs).toThrow();
   } finally {
     process.chdir(root);

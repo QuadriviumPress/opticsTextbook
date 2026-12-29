@@ -46,7 +46,7 @@ function key() {
 function outputs() {
   const { project } = parse(fs.readFileSync('myst.yml', 'utf8'));
   const files = project.exports.filter(x => ['typst', 'docx'].includes(x.format)).map(x => x.output);
-  const links = [...fs.readFileSync('content/Downloads.md', 'utf8').matchAll(/\]\((exports\/[^)]+)\)/g)];
+  const links = [...fs.readFileSync('content/Downloads.md', 'utf8').matchAll(/\]\(\.\.\/(exports\/[^)]+)\)/g)];
   if (!links.length || links.some(([, file]) => !files.includes(file))) {
     throw new Error('Download page and print outputs disagree');
   }
