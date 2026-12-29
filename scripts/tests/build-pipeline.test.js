@@ -119,10 +119,10 @@ describe('Build Pipeline', () => {
 
         requireMatches.forEach(match => {
           const moduleName = match.match(/require\(['"]([^'"./][^'"]*)['"]\)/)[1];
-          const baseModule = moduleName.split('/')[0];
+          const baseModule = moduleName.split('/').slice(0, moduleName.startsWith('@') ? 2 : 1).join('/');
 
           if (!isBuiltin(moduleName)) {
-            expect(allDeps).toHaveProperty(baseModule);
+            expect(allDeps).toHaveProperty([baseModule]);
           }
         });
       });
