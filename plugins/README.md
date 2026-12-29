@@ -5,8 +5,7 @@ simulations on the website and falls back to a screenshot plus caption link in
 PDF, DOCX, Markdown, and print. Directives: `{simulation}`, `{openlyceum}`,
 `{phet}`, `{phet-legacy}`.
 
-Copied from the `modernPhysics` sibling; keep the two in sync when either
-changes.
+Bindery manages the plugin and its shared CSS.
 
 Registered in [`../myst.yml`](../myst.yml):
 
@@ -16,8 +15,7 @@ project:
     - node_modules/@quadriviumpress/myst-media/simulation.mjs
 site:
   options:
-    # MyST ships only one style file; simulation rules are inlined at the top
-    # of css/custom.css (keep in sync with plugins/simulation.css).
+    # Bindery manages simulation styles in the book stylesheet.
     style: css/custom.css
 ```
 

@@ -69,9 +69,11 @@ project:
     '\Vector': '\boldsymbol{#1}'
     '\Real': '\mathbb{R}'
     '\Complex': '\mathbb{C}'
+  # Bindery media configuration
   plugins:
     - node_modules/@quadriviumpress/myst-media/simulation.mjs
     - plugins/reader-navigation.mjs
+  # End Bindery media configuration
   options:
     cache: true
 
@@ -317,8 +319,7 @@ site:
     logo_alt: Exploring Optics logo
     logo: img/advanced_optics_logo_white.svg
     favicon: img/favicon.ico
-    # Simulation print/aspect rules are inlined at the top of custom.css
-    # (keep in sync with plugins/simulation.css); MyST ships only one style file.
+    # Bindery manages simulation styles in the book stylesheet.
     style: css/custom.css
     analytics:
       google: G-BT4TZCELT2
