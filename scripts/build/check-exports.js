@@ -10,7 +10,9 @@ async function checkWord(data, output) {
   for (const [name, bytes] of Object.entries(files)) {
     if (!/^word\/media\/.+/.test(name)) continue;
     try {
-      await sharp(bytes).stats();
+      // Decode every pixel, including the final rows. Metadata and thumbnails
+      // can miss truncation, and we don't need the statistics from stats().
+      await sharp(bytes).raw().toBuffer();
     } catch (cause) {
       throw new Error('Unreadable image in ' + output + ' at ' + name, { cause });
     }
