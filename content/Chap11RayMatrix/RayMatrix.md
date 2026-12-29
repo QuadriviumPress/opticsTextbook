@@ -394,6 +394,7 @@ The space to the left of the lens is called the **object space** and that to the
 ## Focusing with a Thin Lens
 
 ```{openlyceum} OpticsLab
+:placeholder: /images/simulations/OpticsLab.png
 :screen: 2
 :label: fig:ray-optics-lab-sim
 

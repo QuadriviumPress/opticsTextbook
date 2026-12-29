@@ -36,8 +36,7 @@ function getMystBuildReferences(html) {
   console.log('Running MyST build to identify referenced images...');
 
   // HTML-only build: enough to surface image processing output, and avoids
-  // `npm run build`'s prebuild PDF export + PWA steps (those pulled in a
-  // mystmd 1.13 got/p-cancelable race under Node 26 in CI).
+  // `npm run build`'s image optimization and PWA steps.
   const { stdout, stderr, returnCode } = html ?? runMystCommand(['npx', 'myst', 'build', '--html']);
   if (returnCode) throw new Error(stderr || 'HTML build failed');
   let output = stdout + stderr;

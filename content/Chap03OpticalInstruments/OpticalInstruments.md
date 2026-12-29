@@ -108,6 +108,7 @@ Accommodation changes the shape of the crystalline lens: the ciliary muscle is r
 The cornea and crystalline lens form a compound optical system. For a first approximation, we replace them with one effective thin lens near the front of the eye. This simplified model neglects the separation of the eye's refracting surfaces.
 
 ```{phet} geometric-optics-basics
+:placeholder: /images/simulations/geometric-optics-basics.png
 :label: fig:inst-eye-optics-sim
 
 A single thin lens with object and image distances under control. Treat it as the one-lens model of the eye used below: move the object inside and outside the near point and watch the image distance respond the way accommodation must.

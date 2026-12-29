@@ -473,7 +473,8 @@ opticsTextbook/
 | Command | What it does |
 |---------|-------------|
 | `npm run start` | Start dev server with auto-reload |
-| `npm run build` | Build HTML (optimizes images first) |
+| `npm run build` | Build HTML (optimizes images first, no PDFs) |
+| `npm run build:full` | Generate the PDFs, then build HTML |
 | `npm run lint` | Check for linting issues |
 | `npm run lint:fix` | Auto-fix linting issues |
 | `npm run lint:spell` | Check spelling (cspell) |

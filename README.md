@@ -43,7 +43,8 @@ Use Node 26 and install the pinned dependencies from the lockfile:
 npm install
 npm run start          # live preview
 npm run verify         # content validation and unit tests
-npm run build          # HTML, exports, and PWA assets
+npm run build          # HTML and PWA assets
+npm run build:full     # generate the PDFs, then run the website build
 npm run check          # verify and link-check the HTML build
 ```
 
@@ -67,7 +68,7 @@ npm install
 npm run start
 # Open http://localhost:3000 in your browser
 
-# Static HTML build (also runs image/export/PWA steps)
+# Static HTML build (also optimizes images and adds PWA assets)
 npm run build
 ```
 

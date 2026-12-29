@@ -48,6 +48,7 @@ After this theoretical view on optical fibers, we zoom out a little to introduce
 ## Total internal reflection
 
 ```{phet} bending-light
+:placeholder: /images/simulations/bending-light.png
 :screen: 2
 :label: fig:fiber-tir-sim
 

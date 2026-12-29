@@ -38,6 +38,7 @@ downloads:
 - Understand the limitations of geometrical optics, in particular when diffraction optics is needed.
 ```
 ```{phet} geometric-optics
+:placeholder: /images/simulations/geometric-optics.png
 :label: fig:geo-geometric-optics-sim
 
 Place a lens or mirror, drag the object, and watch real and virtual images form. This is the interactive companion to the Gaussian imaging constructions later in the chapter.
@@ -252,6 +253,7 @@ Ray from $P$ to $Q$ refracted by an interface.
 ```
 
 ```{phet} bending-light
+:placeholder: /images/simulations/bending-light.png
 :label: fig:geo-bending-light-sim
 
 Refraction and reflection at a planar interface with adjustable indices. Measure $\theta_i$ and $\theta_t$ and check that $n_i\sin\theta_i = n_t\sin\theta_t$ matches the protractor — the same Snell's law just derived from Fermat's principle.
@@ -346,6 +348,7 @@ In Gaussian geometrical optics only paraxial rays and spherical surfaces are con
 ```
 
 ```{openlyceum} OpticsLab
+:placeholder: /images/simulations/OpticsLab.png
 :screen: 2
 :label: fig:geo-optics-lab-sim
 
