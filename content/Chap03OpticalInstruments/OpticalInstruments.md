@@ -36,7 +36,7 @@ If the hole is too large, the image is very blurred. At the cost of less light, 
 The camera obscura can have a wide angular field and can keep objects over a large range of distances acceptably sharp (great depth of field), as in the right picture of {numref}`fig:inst:cameraObscura`.
 If a film is used to record the image, long exposure times are often needed because only a small amount of light enters the pinhole. Some artists have used a camera obscura as a drawing aid.
 
-```{figure} Images/03_01_camera_obscura.jpg
+```{figure} Images/03_01_camera_obscura.avif
 :name: fig:inst:cameraObscura
 :alt: Diagram of an inverted image forming through a pinhole, alongside a room-sized camera obscura projecting an outdoor scene.
 The principle of the camera obscura (from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Camera_obscura_1.jpg) in Fizyka z. (1910) / Public Domain). Contemporary examples of camera obscura photography can be found in the work of [Abelardo Morell](https://www.abelardomorell.net/selectedworks/camera-obscura).
@@ -66,7 +66,7 @@ The **depth of field** is a range of object distances around a given distance fo
 When the aperture is wide open, rays forming the image will make larger angles with the optical axis. With a large diaphragm, rays from objects at various distances produce more blurred images on the sensor (see {numref}`fig:inst:legoDepth`). When the aperture is reduced, this effect is less and therefore a smaller diaphragm implies a larger depth of field.
 The drawback is that less light reaches the sensor; therefore, a longer exposure time is needed.
 
-```{figure} Images/03_04_lego_depth.jpg
+```{figure} Images/03_04_lego_depth.avif
 :name: fig:inst:legoDepth
 :alt: Four photographs of Lego figures comparing wide and narrow apertures and different focus distances; the narrow-aperture view keeps more figures sharp.
 Four images taken with different diaphragm settings and different focal planes. The image on the bottom right is taken with a small diaphragm and the entire image appears clear (photos taken by Aur&egrave;le J.L. ADAM / CC BY-SA).

@@ -444,7 +444,7 @@ In graded index fibers, the refractive index changes in a continuous fashion ove
 
 Another fiber type is the so-called holey fiber, see {numref}`fig:fiber:holeyPbf`. Instead of changing the refractive index using dopants, the cladding of holey fibers contains a carefully designed array of holes containing air, which change the refractive index of the ''cladding'' (part of the fiber with holes) with respect to the ''core'' (part of the fiber without holes). These holes run over the whole length of the fiber. This implies holey fibers can be constructed from a single material.
 
-```{figure} Images/10_15_photonic_crystal_fiber_from_nrl.jpg
+```{figure} Images/10_15_photonic_crystal_fiber_from_nrl.avif
 :name: fig:fiber:holeyPbf
 :alt: Two grayscale microscope images show a photonic-crystal-fiber cross-section filled with a regular array of air holes and a close-up of several holes.
 SEM micrographs of US Naval Research Laboratory-produced photonic-crystal fiber. (left) The diameter of the solid core at the center of the fiber is $\sim 5~\mu\text{m}$, while (right) the diameter of the holes is $\sim 4~\mu\text{m}$. (Image courtesy of US Naval Research Laboratory / CC BY-SA)
@@ -555,7 +555,7 @@ For optical amplification, an intense pump signal is coupled into an amplifier, 
 
 With polarization controllers the polarization of the light within an optical fiber can be influenced. These controllers consist of two or three ''flaps'' around which the fiber is wound, see {numref}`fig:fiber:polarizationController`. By adjusting the position of these flaps, either manually or electronically, the polarization state of the propagating light is controlled as a result of stresses applied to the fiber. A suitable controller can transform the output polarization over a useful range; complete control depends on the number of paddles and their adjustment.
 
-```{figure} Images/10_20_fiber_polarization_controller_a1_780.jpg
+```{figure} Images/10_20_fiber_polarization_controller_a1_780.avif
 :name: fig:fiber:polarizationController
 :alt: Photograph of a fiber wound around two adjustable black paddles mounted on a Thorlabs base.
 A fiber polarization controller (courtesy of [Thorlabs](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=343)).

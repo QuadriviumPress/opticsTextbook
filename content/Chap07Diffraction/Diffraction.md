@@ -1176,7 +1176,7 @@ The ideal slab proposal dates to 2000 [^10]. Artificial composites can approxima
 
 - **Hyperbolic materials.** An anisotropic material can have permittivity components of opposite sign, giving a hyperbolic dispersion relation. In an ideal effective-medium model, some waves with transverse spatial frequency too high to propagate in ordinary media can propagate inside it. Real materials have absorption and a high-frequency cutoff set by their microscopic structure, so unlimited resolution and perfect imaging do not follow.
 
-```{figure} Images/07_22_metamaterials.jpg
+```{figure} Images/07_22_metamaterials.avif
 :alt: Six examples of layered, patterned, and nanowire structures used to approximate anisotropic optical materials.
 :name: fig:diff:multilayers
 Examples of composite materials consisting of thin (sub-wavelength) layers of metals and dielectrics. These artificial materials are called metamaterials. (A. Poddubny, I. Iorsh, P. Belov, \& Y. Kivshar, *Hyperbolic Metamaterials*, {N}at. {P}hoton., 7(12), 948-957 [(2013)](https://doi.org/10.1038/nphoton.2013.243)).

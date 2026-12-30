@@ -75,7 +75,7 @@ Color-coded confocal surface-height map of a star on a one-euro coin, with later
 
 Fluorescent labels, such as green fluorescent protein (GFP) or fluorescent dyes, can mark structures of interest. Illumination excites the labels, which emit light at wavelengths that are usually longer than the excitation wavelength. A dichroic mirror directs excitation light toward the sample while transmitting or reflecting the emitted light along a separate detection path; an emission filter further rejects excitation light. A pinhole is used when fluorescence imaging is also confocal, but is not required for ordinary wide-field fluorescence microscopy. Different labels can produce the multicolor image in {numref}`fig:adv:flurorescence`.
 
-```{figure} Images/09_03_fluorescent_cells.jpg
+```{figure} Images/09_03_fluorescent_cells.avif
 :name: fig:adv:flurorescence
 :alt: Several cultured cells show red filament networks, green filament bundles, and blue oval nuclei against a black background.
 Fluorescence image of endothelial cells: nuclei are blue, microtubules green, and actin filaments red. [Image source: Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FluorescentCells.jpg).
@@ -90,13 +90,13 @@ A scanning near-field optical microscope (SNOM, also called NSOM) places a probe
 
 {numref}`fig:adv:nsom` shows an atomic-force-microscopy topography image of a patterned structure. Such a height map helps identify features, but by itself is not an optical SNOM image. In near-field measurements, the probe can disturb the field it samples, so optical contrast and surface topography must be interpreted carefully.
 
-```{figure} Images/09_04_nsom_collection.jpg
+```{figure} Images/09_04_nsom_collection.avif
 :name: fig:adv:snom
 :alt: Single collection-mode near-field diagram: a tapered optical fiber tip above a sample gathers locally scattered light and guides it upward to a detector.
 Collection-mode SNOM schematic: a subwavelength fiber tip gathers light from the illuminated sample and carries it to a detector.
 ```
 
-```{figure} Images/09_05_nsom_image_a.jpg
+```{figure} Images/09_05_nsom_image_a.avif
 :name: fig:adv:nsom
 :alt: Single atomic-force topography panel marked A shows a hexagonal patterned structure, a 2.4 micrometre scale bar, and a height color scale from zero to 60.5 nanometres.
 Atomic-force-microscopy topography of a patterned photonic structure, with a 2.4 μm horizontal scale bar and a 0–60.5 nm height scale. This image does not display a companion optical SNOM panel.

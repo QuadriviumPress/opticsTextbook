@@ -20,6 +20,8 @@ project:
   short_title: Exploring Optics
   open_access: true
   github: QuadriviumPress/opticsTextbook
+  thumbnail: images/social-card.png
+  subject: Physics
   bibliography: doc/references.bib
   # Remote hosts often answer 403, 404, or 5xx to the CI checker even when the
   # page is fine in a browser. Export downloads are build artifacts, produced

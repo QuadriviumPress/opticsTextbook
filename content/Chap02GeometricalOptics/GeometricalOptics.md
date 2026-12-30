@@ -144,7 +144,7 @@ to the ray path. It is often, but not always, the shortest OPL.
 ```
 
 
-```{figure} Images/02_02_theory_of_mirage.jpg
+```{figure} Images/02_02_theory_of_mirage.avif
 :name: fig:geo:theoryOfMirage
 :alt: Historical drawing of rays curving near hot ground from a palm tree toward an observer; backward extensions place an inverted virtual tree below the ground.
 Because the temperature close to the ground is higher, the refractive index is lower there. Therefore the rays bend upwards, creating a mirror image of the tree below the ground. (From Popular Science Monthly Volume 5, Public Domain, [link](https://commons.wikimedia.org/w/index.php?curid=10770493)).

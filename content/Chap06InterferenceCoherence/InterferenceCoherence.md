@@ -34,17 +34,17 @@ downloads:
 ## Introduction
 
 Although the model of geometrical optics helps us to design optical systems and explains many phenomena, there are properties of light that require a more elaborate model. For example, interference fringes observed in Young's double-slit experiment or the Arago spot ({numref}`fig:coh:arago`) indicate that light is more accurately modeled as a wave.
-```{figure} Images/06_01_arago1.jpg
+```{figure} Images/06_01_arago1.avif
 :alt: Diffraction image of a four-millimeter circular obstacle showing a small bright spot in the center of its dark shadow.
 
 Arago spot observed with a 4 mm diameter circular disc. The bright central spot appears at the center of the disc's shadow, demonstrating the wave nature of light through constructive interference of diffracted waves. Image captured at 1 m distance using 633 nm laser light.
 ```
-```{figure} Images/06_02_arago2.jpg
+```{figure} Images/06_02_arago2.avif
 :alt: Diffraction image of a two-millimeter circular obstacle with a central bright Arago spot and surrounding rings.
 
 Arago spot observed with a 2 mm diameter circular disc. The relative size of the central bright spot increases compared to the disc diameter, as diffraction effects become more pronounced with smaller obstacles. Image captured at 1 m distance using 633 nm laser light.
 ```
-```{figure} Images/06_03_arago3.jpg
+```{figure} Images/06_03_arago3.avif
 :alt: Diffraction image of a one-millimeter circular obstacle with a central bright spot and pronounced surrounding rings.
 :name: fig:coh:arago
 The Arago spot is the bright spot which occurs at the center of the shadow of a circular disc and which is caused by diffraction. The three images in this sequence show discs of diameter 4&nbsp;mm, 2&nbsp;mm, and 1&nbsp;mm, respectively. The wavelength is 633&nbsp;nm, and the intensity is recorded at 1&nbsp;m behind the discs and has a width of 16&nbsp;mm.
