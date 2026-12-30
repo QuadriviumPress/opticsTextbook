@@ -11,7 +11,7 @@ test.each(['/', '/opticsTextbook', '/opticsTextbook/'])('install Optics offline 
   const scope = base.endsWith('/') ? base : base + '/';
   try {
     fs.mkdirSync(output, {recursive: true});
-    for (const file of ['myst.yml', 'images/logo.png', 'pwa/offline.html', 'pwa/service-worker.js', 'scripts/site-check.json']) {
+    for (const file of ['myst.yml', 'images/logo.png', 'scripts/site-check.json']) {
       fs.mkdirSync(path.dirname(path.join(cwd, file)), {recursive: true});
       fs.copyFileSync(path.join(root, file), path.join(cwd, file));
     }
@@ -35,9 +35,10 @@ test.each(['/', '/opticsTextbook', '/opticsTextbook/'])('install Optics offline 
       expect(icon.sizes).toBe(width + 'x' + height);
     }
     expect(fs.readFileSync(path.join(output, 'service-worker.js'), 'utf8'))
-      .toEqual(fs.readFileSync(path.join(root, 'pwa/service-worker.js'), 'utf8'));
+      .toEqual(fs.readFileSync(path.join(root, 'node_modules/@quadriviumpress/myst-tools/pwa/service-worker.js'), 'utf8'));
     const offline = fs.readFileSync(path.join(output, 'offline.html'), 'utf8');
     expect(offline).toContain('<title>Offline</title>');
+    expect(offline).toContain('#1e40af');
     expect(offline).toContain(scope + 'manifest.webmanifest');
   } finally {
     fs.rmSync(cwd, {recursive: true, force: true});

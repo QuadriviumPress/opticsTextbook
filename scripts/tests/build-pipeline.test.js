@@ -52,10 +52,10 @@ describe('Build Pipeline', () => {
       // Required build scripts
       expect(packageJson.scripts.build).toBeDefined();
       expect(packageJson.scripts['copy-exports']).toBeDefined();
-      for (const key of ['build', 'check', 'deploy']) {
-        expect(packageJson.scripts[key]).toContain('node scripts/keyboard.mjs');
+      for (const key of ['build', 'check']) {
+        expect(packageJson.scripts[key]).toContain('myst-tools site');
       }
-      expect(packageJson.scripts.build).toContain('myst-tools pwa');
+      expect(packageJson.scripts.build).toContain('--copy-exports');
     });
   });
 
