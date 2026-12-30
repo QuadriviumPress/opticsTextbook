@@ -154,7 +154,7 @@ Before submitting, run `npm run validate` to catch missing labels, malformed dir
   - `scripts/images/` - Image management utilities
   - `scripts/transform/` - Content transformation scripts
   - `scripts/validation/` - Validation and linting
-  - Update `doc/scripts/README.md` when adding or changing behavior.
+  - Update `scripts/README.md` when adding or changing behavior.
 - **Configuration:** Some scripts rely on `scripts/config.json` (chapter mappings) and `myst.yml` (TOC, exports). Update both when adding chapters or exports.
 - **Testing:** Add or update Jest tests in `scripts/tests/` when you change scripts. Run `npm test` to verify.
 - **Service worker & PWA:** Maintain the shared worker and installer in Bindery. See [PWA setup](PWA_SETUP.md).
@@ -182,7 +182,7 @@ Before submitting, run `npm run validate` to catch missing labels, malformed dir
 - **Documentation references:**
   - [`MAINTENANCE.md`](MAINTENANCE.md)
   - [`MYST_CONVENTIONS.md`](MYST_CONVENTIONS.md)
-  - [`scripts/README.md`](scripts/README.md)
+  - [`scripts/README.md`](../scripts/README.md)
   - [`STYLE_GUIDE.md`](STYLE_GUIDE.md)
   - [`AGENTS.md`](AGENTS.md)
 

@@ -68,7 +68,7 @@ npm install
 npm run start
 # Open http://localhost:3000 in your browser
 
-# Static HTML build (also optimizes images and adds PWA assets)
+# Static HTML build (includes available exports and PWA assets)
 npm run build
 ```
 
@@ -78,7 +78,7 @@ For detailed workflows and maintenance tasks, see the `doc/` directory:
 
 - **[MAINTENANCE.md](doc/MAINTENANCE.md)** - Comprehensive guide for common tasks
 - **[MYST_CONVENTIONS.md](doc/MYST_CONVENTIONS.md)** - MyST Markdown conventions
-- **[scripts/README.md](doc/scripts/README.md)** - Utility scripts documentation
+- **[scripts/README.md](scripts/README.md)** - Utility scripts documentation
 
 ### Need Help?
 
