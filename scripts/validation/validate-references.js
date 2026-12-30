@@ -308,7 +308,7 @@ function printReport(mystIssues, manualIssues, analysis, includeSuggestions) {
     console.log("\n=== FIX SUGGESTIONS ===");
     console.log("💡 Check that all referenced images exist in the correct directories");
     console.log("💡 Verify image paths are relative to the markdown file");
-    console.log("💡 Use validation/find-unreferenced.js to identify unused images");
+    console.log("💡 Run npm run images:find-unreferenced:dry to identify unused images");
     console.log("💡 Run 'npm run build' regularly to catch issues early");
   }
 }

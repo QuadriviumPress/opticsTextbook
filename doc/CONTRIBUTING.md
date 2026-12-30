@@ -143,7 +143,7 @@ Before submitting, run `npm run validate` to catch missing labels, malformed dir
   ```
   ```
 - **Optimization:** `npm run build` optimizes images automatically. Do not commit generated `_build/` assets.
-- **Unreferenced images:** Run `npm run find-unreferenced-dry` to ensure every image used has a reference.
+- **Unreferenced images:** Run `npm run images:find-unreferenced:dry` to ensure every image used has a reference.
 
 ---
 

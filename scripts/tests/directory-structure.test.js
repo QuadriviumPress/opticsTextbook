@@ -173,8 +173,8 @@ describe('Scripts Directory Structure', () => {
       const findUnreferencedPath = path.join(scriptsDir, 'images', 'find-unreferenced.js');
       if (fs.existsSync(findUnreferencedPath)) {
         const content = fs.readFileSync(findUnreferencedPath, 'utf8');
-        // Should use ../shared-utils (new path)
-        expect(content).toContain("require('../shared-utils')");
+        // Shares the validator's implementation rather than duplicating it
+        expect(content).toContain("require('../validation/validate-images')");
       }
     });
   });

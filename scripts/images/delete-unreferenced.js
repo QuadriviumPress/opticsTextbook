@@ -5,12 +5,12 @@
  * This improved script:
  * 1. Handles both image files and their corresponding .ai source files
  * 2. Provides better safety checks and preview functionality
- * 3. Uses the output from find_unreferenced_images_myst.js
+ * 3. Uses the output from scripts/images/find-unreferenced.js
  * 4. Allows selective deletion of just images or just .ai files
  * 5. Creates comprehensive logs and backup information
  *
  * Usage:
- *     node delete_unreferenced_images_myst.js [options]
+ *     npm run images:clean-unreferenced -- [options]
  *
  * Options:
  *     --dry-run           Show what would be deleted without actually deleting
@@ -416,11 +416,11 @@ async function main() {
   if (imageFiles.length === 0 && aiFiles.length === 0) {
     if (deleteImages && !fs.existsSync(options.inputImages)) {
       console.log(`❌ Error: Image file list '${options.inputImages}' not found!`);
-      console.log("Please run 'node scripts/find_unreferenced_images_myst.js' first.");
+      console.log("Please run 'npm run images:find-unreferenced' first.");
     }
     if (deleteAi && !fs.existsSync(options.inputAi)) {
       console.log(`❌ Error: AI file list '${options.inputAi}' not found!`);
-      console.log("Please run 'node scripts/find_unreferenced_images_myst.js --include-ai' first.");
+      console.log("Please run 'npm run images:find-unreferenced' first.");
     }
     return 1;
   }
