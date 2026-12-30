@@ -229,6 +229,10 @@ project:
       id: chapter-11-docx
       output: exports/chapters/chapter-11-ray-matrix.docx
       article: content/Chap11RayMatrix/RayMatrix.md
+  abbreviations:
+    PSF: point spread function
+    OPL: optical path length
+    UV: ultraviolet
   toc:
     - title: Preface
       file: content/Preface/Preface.md
@@ -314,6 +318,7 @@ project:
 site:
   title: "Exploring Optics: From Fundamentals to Advanced Applications"
   options:
+    outline_maxdepth: 2
     logo_dark: img/advanced_optics_logo_dark.svg
     logo_text: Optics Textbook
     logo_alt: Exploring Optics logo
