@@ -50,10 +50,10 @@ If you’re unsure where to start, look for issues labeled **good first issue**,
 
 | Requirement | Recommended Version | Notes |
 | ----------- | ------------------- | ----- |
-| Node.js | 18+ LTS | Needed for MyST tooling, linting, build, and PWA scripts |
-| npm | 9+ | Installed with Node |
+| Node.js | 26 | Needed for MyST tooling, linting, build, and PWA scripts |
+| npm | 11 | Installed with Node |
 | Git | Latest stable | Standard distributed workflow |
-| LaTeX toolchain | texlive-xetex, latexmk | Required for PDF generation (`npm run pdf`) |
+| Typst | See the shared build workflow | Required for PDF generation (`npm run pdf`) |
 
 ### Initial Setup
 
@@ -63,25 +63,10 @@ git clone https://github.com/<your-username>/opticsTextbook.git
 cd opticsTextbook
 
 # Install Node dependencies
-npm install
+npm ci
 ```
 
-### Helpful Scripts
-
-- `npm run start` – local dev server with live reload at http://localhost:3000
-- `npm run build` – website build (image optimization → HTML → PWA)
-- `npm run build:full` – generate the PDFs, then build the website
-- `npm run lint:fix` – auto-fix common MyST and formatting issues
-- `npm run validate` – validate references, citations, labels
-- `npm test` – run Jest unit tests
-
-### Content Quality Tools
-
-- `npm run lint:spell` – check spelling across content (uses cspell with optics dictionary)
-- `npm run lint:grammar` – check grammar and style suggestions (uses write-good)
-- `npm run validate:alt-text` – check images have alt text for accessibility
-
----
+See the [script guide](../scripts/README.md) for preview, validation and export commands.
 
 ## Development Workflow
 
@@ -93,25 +78,12 @@ npm install
 3. **Make focused changes.** Keep PRs scoped to a single topic so reviews stay fast.
 4. **Run required checks locally.**
    ```bash
-   npm run lint:fix
-   npm run validate
-   npm run build
-   npm test  # run Jest unit tests
+   npm run check
    ```
 5. **Review the diff.** Ensure only intentional files changed and no large binaries were added accidentally.
 6. **Commit with a descriptive message** (see [Commit Messages](#commit-messages--pull-requests)).
 7. **Open a pull request** against `main`, referencing any related issues (e.g., `Fixes #59`).
 8. **Respond to feedback promptly.** Reviewers may request adjustments for style, clarity, or tooling.
-
-> **Pre-commit hook:** Husky automatically runs checks when you commit:
-> - MyST linter (warnings only)
-> - Spell checker on staged markdown files (warnings only)
-> - Alt text validation on staged images (warnings only)
-> - Jest unit tests (must pass or commit is blocked)
->
-> Fix test failures before retrying the commit.
-
----
 
 ## Content and Style Guidelines
 
@@ -124,7 +96,7 @@ npm install
 - **Tone:** Maintain an approachable, instructional tone. Avoid slang or colloquialisms.
 - **Citations:** Use the existing `references.bib` entries or add new ones when citing external material.
 
-Before submitting, run `npm run validate` to catch missing labels, malformed directives, and split references.
+Before submitting, run `npm run verify` to catch missing labels, malformed directives, and split references.
 
 ---
 
@@ -132,7 +104,7 @@ Before submitting, run `npm run validate` to catch missing labels, malformed dir
 
 - **Preferred formats:** PNG or JPG for photos; SVG or PNG for diagrams. Avoid WebP (breaks PDF export).
 - **Naming convention:** `ChapterNumber_FigureNumber_description.ext` (e.g., `05_03_lens_diagram.png`).
-- **Insertion:** Use `npm run images:insert` to automate file naming, numbering, and reference updates. If doing it manually, follow the format below:
+- **Insertion:** Follow this format when adding figures.
   ```markdown
   ```{figure} Images/05_03_lens_diagram.png
   :name: fig:lens_diagram
@@ -142,21 +114,21 @@ Before submitting, run `npm run validate` to catch missing labels, malformed dir
   Ray diagram showing how a converging lens focuses parallel rays into the focal plane.
   ```
   ```
-- **Optimization:** `npm run build` optimizes images automatically. Do not commit generated `_build/` assets.
-- **Unreferenced images:** Run `npm run images:find-unreferenced:dry` to ensure every image used has a reference.
+- **Optimization:** Use `npx myst-tools photos images/photo.jpg` for reviewed photographs and retain the original. Do not commit generated `_build/` assets.
+- **Unreferenced images:** Run `npm run images:find-unreferenced -- --dry-run` to ensure every image used has a reference.
 
 ---
 
 ## Tooling & Code Changes
 
 - **Scripts directory:** All utility scripts are written in Node.js and organized by function in subdirectories:
-  - `scripts/build/` - Build-time operations (PWA, optimization)
+  - `scripts/build/` - Print exports and download checks
   - `scripts/images/` - Image management utilities
   - `scripts/transform/` - Content transformation scripts
   - `scripts/validation/` - Validation and linting
   - Update `scripts/README.md` when adding or changing behavior.
 - **Configuration:** Some scripts rely on `scripts/config.json` (chapter mappings) and `myst.yml` (TOC, exports). Update both when adding chapters or exports.
-- **Testing:** Add or update Jest tests in `scripts/tests/` when you change scripts. Run `npm test` to verify.
+- **Testing:** Add or update Node tests in `scripts/tests/` when you change scripts. Run `npm test` to verify.
 - **Service worker & PWA:** Maintain the shared worker and installer in Bindery. See [PWA setup](PWA_SETUP.md).
 
 ---

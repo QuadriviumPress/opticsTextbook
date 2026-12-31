@@ -12,60 +12,20 @@
   "scripts": {
     "start": "myst start",
     "build": "myst-tools site --copy-exports",
-    "verify": "myst-tools verify && myst-tools structure && npm run lint:quiet && node scripts/validation/validate-content.js --quiet && npm run standardize:labels:check -- --quiet && npm run validate:style:quiet && npm run validate:alt-text -- --strict && npm test",
+    "verify": "myst-tools verify && myst-tools structure && npm run lint -- --quiet && node scripts/validation/validate-content.js --quiet && npm run standardize:labels -- --check --quiet && npm run validate:style -- --quiet && npm run validate:alt-text -- --strict && npm test",
     "deploy": "npm run verify && bash scripts/deploy-site.sh && npx myst-tools check-site",
     "check": "npm run verify && myst-tools site --strict --check-links",
-    "test": "jest",
-    "test:coverage": "jest --coverage",
-    "test:watch": "jest --watch",
-    "build:full": "npm run generate-exports && npm run build",
-    "checklinks": "myst build --check-links",
-    "clean": "myst clean",
+    "test": "node --test scripts/tests/*.test.js",
     "copy-exports": "node scripts/build/copy-export-files.js",
     "docx": "node --require ./scripts/build/docx-buffers.cjs node_modules/mystmd/dist/myst.cjs build --docx && node scripts/build/check-exports.js docx",
-    "export": "myst build -a",
-    "fix:directives": "node scripts/transform/fix-directive-syntax.js",
-    "fix:directives:admonitions": "node scripts/transform/fix-directive-syntax.js --admonitions-only",
-    "fix:directives:dry": "node scripts/transform/fix-directive-syntax.js --dry-run",
-    "fix:directives:fences": "node scripts/transform/fix-directive-syntax.js --fences-only",
-    "fix:split-refs": "node scripts/transform/fix-split-references.js",
-    "fix:split-refs:dry": "node scripts/transform/fix-split-references.js --dry-run",
-    "generate-exports": "npm run pdf",
-    "images:clean-unreferenced": "node scripts/images/delete-unreferenced.js",
-    "images:clean-unreferenced:dry": "node scripts/images/delete-unreferenced.js --dry-run",
-    "images:find-unreferenced": "node scripts/images/find-unreferenced.js",
-    "images:find-unreferenced:dry": "node scripts/images/find-unreferenced.js --dry-run",
-    "images:insert": "node scripts/images/insert-figure.js",
-    "lint": "node scripts/validation/lint-markdown.js",
-    "lint:fix": "node scripts/validation/lint-markdown.js --fix",
-    "lint:grammar": "node scripts/validation/check-grammar.js",
-    "lint:grammar:suggestions": "node scripts/validation/check-grammar.js --suggestions",
-    "lint:markdown": "markdownlint-cli2 \"content/**/*.md\" \"*.md\"",
-    "lint:markdown:fix": "markdownlint-cli2 --fix \"content/**/*.md\" \"*.md\"",
-    "lint:quiet": "node scripts/validation/lint-markdown.js --quiet",
-    "lint:spell": "cspell \"content/**/*.md\" --no-progress",
-    "lint:spell:fix": "cspell \"content/**/*.md\" --no-progress --words-only",
-    "optimize-images": "node scripts/build/optimize-images.js",
     "pdf": "myst build --pdf && node scripts/build/check-exports.js typst",
-    "serve": "npx serve _build/html",
-    "standardize:figures": "node scripts/transform/standardize-figures.js",
-    "standardize:figures:dry": "node scripts/transform/standardize-figures.js --dry-run",
-    "standardize:labels": "node scripts/transform/standardize-labels.js --fix",
-    "standardize:labels:check": "node scripts/transform/standardize-labels.js --check",
-    "standardize:labels:equations": "node scripts/transform/standardize-labels.js --fix --type equation",
-    "standardize:labels:figures": "node scripts/transform/standardize-labels.js --fix --type figure",
-    "validate": "node scripts/validation/validate-all.js",
+    "images:clean-unreferenced": "node scripts/images/delete-unreferenced.js",
+    "images:find-unreferenced": "node scripts/images/find-unreferenced.js",
+    "lint": "node scripts/validation/lint-markdown.js",
+    "standardize:labels": "node scripts/transform/standardize-labels.js",
     "validate:alt-text": "node scripts/validation/validate-alt-text.js",
-    "validate:alt-text:fix": "node scripts/validation/validate-alt-text.js --fix",
-    "validate:fix": "node scripts/validation/validate-all.js --fix",
-    "validate:images": "node scripts/validation/validate-images.js",
-    "validate:quiet": "node scripts/validation/validate-all.js --quiet",
     "validate:references": "node scripts/validation/validate-references.js",
-    "validate:references:suggestions": "node scripts/validation/validate-references.js --fix-suggestions",
-    "validate:strict": "node scripts/validation/validate-all.js --strict",
-    "validate:style": "node scripts/validation/validate-style-guide.js",
-    "validate:style:quiet": "node scripts/validation/validate-style-guide.js --quiet",
-    "validate:style:strict": "node scripts/validation/validate-style-guide.js --strict"
+    "validate:style": "node scripts/validation/validate-style-guide.js"
   },
   "devDependencies": {
     "mystmd": "1.15.0",
@@ -73,17 +33,7 @@
     "yaml": "2.9.1",
     "@quadriviumpress/myst-media": "1.4.0",
     "@quadriviumpress/myst-tools": "2.15.0",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.12",
-    "cspell": "^10.7.0",
-    "fflate": "0.8.4",
-    "husky": "^9.1.7",
-    "jest": "^30.5.2",
-    "markdownlint-cli2": "^0.25.0",
-    "write-good": "^1.0.8"
-  },
-  "dependencies": {
-    "js-yaml": "^5.6.1"
+    "fflate": "0.8.4"
   },
   "keywords": [
     "optics",
@@ -101,14 +51,8 @@
   },
   "homepage": "https://quadriviumpress.com/opticsTextbook/",
   "overrides": {
-    "markdownlint-cli2": {
-      "smol-toml": "1.9.1"
-    },
     "micromark-extension-math": {
       "katex": "0.18.2"
-    },
-    "re2js": "2.9.1",
-    "glob": "15.0.20",
-    "minimatch": "11.0.31"
+    }
   }
 }

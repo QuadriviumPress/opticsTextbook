@@ -1,3 +1,5 @@
+const { describe, test } = require('node:test');
+const assert = require('node:assert/strict');
 /**
  * Tests for standardize-labels.js
  *
@@ -22,7 +24,7 @@ describe('standardize-labels', () => {
       const figurePattern = /^fig:[a-z]+:[a-z][a-zA-Z0-9]*$/;
 
       validFigureLabels.forEach(label => {
-        expect(label).toMatch(figurePattern);
+        assert.match(label, figurePattern);
       });
     });
 
@@ -38,7 +40,7 @@ describe('standardize-labels', () => {
       const figurePattern = /^fig:[a-z]+:[a-z][a-zA-Z0-9]*$/;
 
       invalidFigureLabels.forEach(label => {
-        expect(label).not.toMatch(figurePattern);
+        assert.doesNotMatch(label, figurePattern);
       });
     });
 
@@ -52,7 +54,7 @@ describe('standardize-labels', () => {
       const equationPattern = /^eq:[a-z]+:[a-z][a-zA-Z0-9-]+$/;
 
       validEquationLabels.forEach(label => {
-        expect(label).toMatch(equationPattern);
+        assert.match(label, equationPattern);
       });
     });
 
@@ -66,7 +68,7 @@ describe('standardize-labels', () => {
       const sectionPattern = /^\(sec:[a-z]+:[a-z][a-zA-Z0-9]*\)=$/;
 
       validSectionLabels.forEach(label => {
-        expect(label).toMatch(sectionPattern);
+        assert.match(label, sectionPattern);
       });
     });
 
@@ -80,7 +82,7 @@ describe('standardize-labels', () => {
       const chapterPattern = /^\(chapter:[a-z][a-zA-Z0-9]*\)=$/;
 
       validChapterLabels.forEach(label => {
-        expect(label).toMatch(chapterPattern);
+        assert.match(label, chapterPattern);
       });
     });
 
@@ -94,7 +96,7 @@ describe('standardize-labels', () => {
       const tablePattern = /^table:[a-z]+:[a-z][a-zA-Z0-9]*$/;
 
       validTableLabels.forEach(label => {
-        expect(label).toMatch(tablePattern);
+        assert.match(label, tablePattern);
       });
     });
   });
@@ -110,7 +112,7 @@ describe('standardize-labels', () => {
       testCases.forEach(({ input, expected }) => {
         // We expect the normalized version to be camelCase
         // The actual normalization happens in the script
-        expect(input.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase())).toMatch(expected);
+        assert.match(input.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase()), expected);
       });
     });
 
@@ -123,7 +125,7 @@ describe('standardize-labels', () => {
 
       testCases.forEach(({ input, expected }) => {
         // We expect the normalized version to be camelCase
-        expect(input.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())).toMatch(expected);
+        assert.match(input.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), expected);
       });
     });
 
@@ -137,7 +139,7 @@ describe('standardize-labels', () => {
       const camelCasePattern = /^[a-z][a-zA-Z0-9]*$/;
 
       camelCaseLabels.forEach(label => {
-        expect(label).toMatch(camelCasePattern);
+        assert.match(label, camelCasePattern);
       });
     });
   });
@@ -159,8 +161,8 @@ describe('standardize-labels', () => {
       ];
 
       validChapterCodes.forEach(code => {
-        expect(code).toMatch(/^[a-z]+$/);
-        expect(code.length).toBeGreaterThan(0);
+        assert.match(code, /^[a-z]+$/);
+        assert.ok(code.length > 0);
       });
     });
 
@@ -178,9 +180,9 @@ describe('standardize-labels', () => {
 
       invalidChapterCodes.forEach(code => {
         if (code === '') {
-          expect(code).toBe('');
+          assert.equal(code, '');
         } else if (/[A-Z]/.test(code) || /[_-]/.test(code) || /^\d+$/.test(code)) {
-          expect(code).not.toMatch(/^[a-z]+$/);
+          assert.doesNotMatch(code, /^[a-z]+$/);
         }
       });
     });
@@ -195,7 +197,7 @@ describe('standardize-labels', () => {
       ];
 
       figureLabels.forEach(text => {
-        expect(text).toMatch(/fig:[a-z]/);
+        assert.match(text, /fig:[a-z]/);
       });
     });
 
@@ -207,7 +209,7 @@ describe('standardize-labels', () => {
       ];
 
       equationLabels.forEach(text => {
-        expect(text).toMatch(/eq:[a-z]/);
+        assert.match(text, /eq:[a-z]/);
       });
     });
 
@@ -219,7 +221,7 @@ describe('standardize-labels', () => {
       ];
 
       sectionLabels.forEach(text => {
-        expect(text).toMatch(/\(sec:[a-z]/);
+        assert.match(text, /\(sec:[a-z]/);
       });
     });
 
@@ -231,7 +233,7 @@ describe('standardize-labels', () => {
       ];
 
       chapterLabels.forEach(text => {
-        expect(text).toMatch(/\(chapter:[a-z]/);
+        assert.match(text, /\(chapter:[a-z]/);
       });
     });
   });
@@ -239,20 +241,20 @@ describe('standardize-labels', () => {
   describe('Integration Tests', () => {
     test('script should exist and be executable', () => {
       const scriptPath = path.join(__dirname, '..', 'transform', 'standardize-labels.js');
-      expect(fs.existsSync(scriptPath)).toBe(true);
+      assert.equal(fs.existsSync(scriptPath), true);
 
       const stat = fs.statSync(scriptPath);
-      expect(stat.isFile()).toBe(true);
+      assert.equal(stat.isFile(), true);
     });
 
     test('shared-utils should be accessible', () => {
       const sharedUtilsPath = path.join(__dirname, '..', 'shared-utils.js');
-      expect(fs.existsSync(sharedUtilsPath)).toBe(true);
+      assert.equal(fs.existsSync(sharedUtilsPath), true);
 
       // Try to require it
       const sharedUtils = require('../shared-utils');
-      expect(sharedUtils).toBeDefined();
-      expect(typeof sharedUtils.getChapterCodes).toBe('function');
+      assert.notEqual(sharedUtils, undefined);
+      assert.equal(typeof sharedUtils.getChapterCodes, 'function');
     });
   });
 });

@@ -328,27 +328,10 @@ site:
     favicon: img/favicon.ico
     # Bindery manages simulation styles in the book stylesheet.
     style: css/custom.css
-    analytics:
-      google: G-BT4TZCELT2
-    hide_myst_branding: true
-    repository:
-      url: https://github.com/QuadriviumPress/opticsTextbook/
-      branch: main
-    use_edit_page_button: true
-    use_repository_button: true
-    use_issues_button: true
-    search:
-      minimum_characters: 2
-      max_results: 20
-      index_all: true
   nav:
     - title: Book catalogue
       url: https://quadriviumpress.github.io/
     - title: "Sources & Attribution"
       url: /sources
     - title: "Contribute"
-      children:
-        - title: "Report Issue"
-          url: https://github.com/QuadriviumPress/opticsTextbook/issues/new?labels=correction
-        - title: "Join Project"
-          url: https://github.com/QuadriviumPress/opticsTextbook/blob/main/README.md
+      url: https://github.com/QuadriviumPress/opticsTextbook/issues/new?labels=correction

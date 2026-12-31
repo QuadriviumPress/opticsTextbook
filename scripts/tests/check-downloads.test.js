@@ -1,3 +1,5 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -11,16 +13,16 @@ test('download links must lead to published files', () => {
     fs.mkdirSync(path.join(root, 'exports'));
     fs.writeFileSync(path.join(root, 'exports/a.pdf'), 'pdf');
     page('/book/exports/a.pdf');
-    expect(checkDownloads(root, '/book')).toBe(1);
+    assert.equal(checkDownloads(root, '/book'), 1);
     page('../exports/a.pdf');
-    expect(checkDownloads(root, '/book')).toBe(1);
+    assert.equal(checkDownloads(root, '/book'), 1);
     // The path that returned 404 on the live site.
     page('/book/downloads/exports/a.pdf');
-    expect(() => checkDownloads(root, '/book')).toThrow('Broken download links');
+    assert.throws(() => checkDownloads(root, '/book'), /Broken download links/);
     page('/exports/a.pdf');
-    expect(() => checkDownloads(root, '/book')).toThrow('Broken download links');
+    assert.throws(() => checkDownloads(root, '/book'), /Broken download links/);
     page('/book/exports/a.txt');
-    expect(() => checkDownloads(root, '/book')).toThrow('No links');
+    assert.throws(() => checkDownloads(root, '/book'), /No links/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

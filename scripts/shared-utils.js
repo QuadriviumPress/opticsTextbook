@@ -82,7 +82,7 @@ function validateConfig(config) {
    * @param {Object} config - Configuration dictionary to validate
    * @throws {ConfigurationError} If configuration is invalid
    */
-  const requiredFields = ['chapters', 'image_extensions', 'image_optimization', 'reports'];
+  const requiredFields = ['chapters', 'image_extensions', 'reports'];
 
   for (const field of requiredFields) {
     if (!(field in config)) {
@@ -111,15 +111,6 @@ function validateConfig(config) {
   // Validate image extensions
   if (!Array.isArray(config.image_extensions)) {
     throw new ConfigurationError("'image_extensions' must be a list");
-  }
-
-  // Validate image optimization settings
-  const opt = config.image_optimization;
-  const requiredOptFields = ['max_dimension', 'quality', 'min_size_mb'];
-  for (const field of requiredOptFields) {
-    if (!(field in opt)) {
-      throw new ConfigurationError(`Missing image_optimization field: '${field}'`);
-    }
   }
 }
 

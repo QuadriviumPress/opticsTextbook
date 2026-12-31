@@ -1,3 +1,5 @@
+const { describe, test } = require('node:test');
+const assert = require('node:assert/strict');
 /**
  * Tests for report-utils.js
  *
@@ -14,17 +16,17 @@ describe('report-utils', () => {
   describe('ReportGenerator', () => {
     test('should create a ReportGenerator instance', () => {
       const generator = new ReportGenerator('test-report');
-      expect(generator).toBeDefined();
-      expect(generator).toBeInstanceOf(ReportGenerator);
+      assert.notEqual(generator, undefined);
+      assert.ok(generator instanceof ReportGenerator);
     });
 
     test('should have required methods', () => {
       const generator = new ReportGenerator('test-report');
-      expect(typeof generator.writeMarkdown).toBe('function');
-      expect(typeof generator.writeJson).toBe('function');
-      expect(typeof generator.writeText).toBe('function');
-      expect(typeof generator.writeAll).toBe('function');
-      expect(typeof generator.getPath).toBe('function');
+      assert.equal(typeof generator.writeMarkdown, 'function');
+      assert.equal(typeof generator.writeJson, 'function');
+      assert.equal(typeof generator.writeText, 'function');
+      assert.equal(typeof generator.writeAll, 'function');
+      assert.equal(typeof generator.getPath, 'function');
     });
 
     test('should generate file paths correctly', () => {
@@ -32,8 +34,8 @@ describe('report-utils', () => {
       const mdPath = generator.getPath('md');
       const jsonPath = generator.getPath('json');
 
-      expect(mdPath).toContain('test-report.md');
-      expect(jsonPath).toContain('test-report.json');
+      assert.ok(mdPath.includes('test-report.md'));
+      assert.ok(jsonPath.includes('test-report.json'));
     });
 
     test('should write JSON report', () => {
@@ -41,9 +43,9 @@ describe('report-utils', () => {
       const data = { test: 'data', count: 42 };
       const filepath = generator.writeJson(data);
 
-      expect(fs.existsSync(filepath)).toBe(true);
+      assert.equal(fs.existsSync(filepath), true);
       const content = JSON.parse(fs.readFileSync(filepath, 'utf8'));
-      expect(content).toEqual(data);
+      assert.deepEqual(content, data);
 
       // Cleanup
       fs.unlinkSync(filepath);
@@ -54,9 +56,9 @@ describe('report-utils', () => {
       const markdown = '# Test Report\n\nThis is a test.';
       const filepath = generator.writeMarkdown(markdown);
 
-      expect(fs.existsSync(filepath)).toBe(true);
+      assert.equal(fs.existsSync(filepath), true);
       const content = fs.readFileSync(filepath, 'utf8');
-      expect(content).toBe(markdown);
+      assert.equal(content, markdown);
 
       // Cleanup
       fs.unlinkSync(filepath);
@@ -66,20 +68,20 @@ describe('report-utils', () => {
   describe('MarkdownReportBuilder', () => {
     test('should create a MarkdownReportBuilder instance', () => {
       const builder = new MarkdownReportBuilder('Test Report');
-      expect(builder).toBeDefined();
-      expect(builder).toBeInstanceOf(MarkdownReportBuilder);
+      assert.notEqual(builder, undefined);
+      assert.ok(builder instanceof MarkdownReportBuilder);
     });
 
     test('should have formatting methods', () => {
       const builder = new MarkdownReportBuilder('Test');
-      expect(typeof builder.addTitle).toBe('function');
-      expect(typeof builder.addSection).toBe('function');
-      expect(typeof builder.addText).toBe('function');
-      expect(typeof builder.addList).toBe('function');
-      expect(typeof builder.addCodeBlock).toBe('function');
-      expect(typeof builder.addTable).toBe('function');
-      expect(typeof builder.addSummary).toBe('function');
-      expect(typeof builder.build).toBe('function');
+      assert.equal(typeof builder.addTitle, 'function');
+      assert.equal(typeof builder.addSection, 'function');
+      assert.equal(typeof builder.addText, 'function');
+      assert.equal(typeof builder.addList, 'function');
+      assert.equal(typeof builder.addCodeBlock, 'function');
+      assert.equal(typeof builder.addTable, 'function');
+      assert.equal(typeof builder.addSummary, 'function');
+      assert.equal(typeof builder.build, 'function');
     });
 
     test('should build markdown content', () => {
@@ -89,11 +91,11 @@ describe('report-utils', () => {
       builder.addList(['Item 1', 'Item 2', 'Item 3']);
 
       const markdown = builder.build();
-      expect(typeof markdown).toBe('string');
-      expect(markdown).toContain('Test Report');
-      expect(markdown).toContain('Section 1');
-      expect(markdown).toContain('This is a test report');
-      expect(markdown).toContain('- Item 1');
+      assert.equal(typeof markdown, 'string');
+      assert.ok(markdown.includes('Test Report'));
+      assert.ok(markdown.includes('Section 1'));
+      assert.ok(markdown.includes('This is a test report'));
+      assert.ok(markdown.includes('- Item 1'));
     });
 
     test('should format headings correctly', () => {
@@ -102,9 +104,9 @@ describe('report-utils', () => {
       builder.addSection('Another Section', 3);
 
       const markdown = builder.build();
-      expect(markdown).toContain('# Main Title');
-      expect(markdown).toContain('## Subsection');
-      expect(markdown).toContain('### Another Section');
+      assert.ok(markdown.includes('# Main Title'));
+      assert.ok(markdown.includes('## Subsection'));
+      assert.ok(markdown.includes('### Another Section'));
     });
 
     test('should format lists correctly', () => {
@@ -112,9 +114,9 @@ describe('report-utils', () => {
       builder.addList(['First', 'Second', 'Third']);
 
       const markdown = builder.build();
-      expect(markdown).toContain('- First');
-      expect(markdown).toContain('- Second');
-      expect(markdown).toContain('- Third');
+      assert.ok(markdown.includes('- First'));
+      assert.ok(markdown.includes('- Second'));
+      assert.ok(markdown.includes('- Third'));
     });
 
     test('should format code blocks correctly', () => {
@@ -122,9 +124,9 @@ describe('report-utils', () => {
       builder.addCodeBlock('const x = 42;', 'javascript');
 
       const markdown = builder.build();
-      expect(markdown).toContain('```javascript');
-      expect(markdown).toContain('const x = 42;');
-      expect(markdown).toContain('```');
+      assert.ok(markdown.includes('```javascript'));
+      assert.ok(markdown.includes('const x = 42;'));
+      assert.ok(markdown.includes('```'));
     });
 
     test('should chain method calls', () => {
@@ -135,10 +137,10 @@ describe('report-utils', () => {
         .addList(['Item'])
         .build();
 
-      expect(markdown).toContain('Test');
-      expect(markdown).toContain('Section');
-      expect(markdown).toContain('Content');
-      expect(markdown).toContain('- Item');
+      assert.ok(markdown.includes('Test'));
+      assert.ok(markdown.includes('Section'));
+      assert.ok(markdown.includes('Content'));
+      assert.ok(markdown.includes('- Item'));
     });
 
     test('should format tables correctly', () => {
@@ -151,9 +153,9 @@ describe('report-utils', () => {
       builder.addTable(headers, rows);
 
       const markdown = builder.build();
-      expect(markdown).toContain('Name');
-      expect(markdown).toContain('Alice');
-      expect(markdown).toContain('Bob');
+      assert.ok(markdown.includes('Name'));
+      assert.ok(markdown.includes('Alice'));
+      assert.ok(markdown.includes('Bob'));
     });
 
     test('should add summary correctly', () => {
@@ -166,10 +168,10 @@ describe('report-utils', () => {
       builder.addSummary(summary);
 
       const markdown = builder.build();
-      expect(markdown).toContain('Total');
-      expect(markdown).toContain('100');
-      expect(markdown).toContain('Passed');
-      expect(markdown).toContain('95');
+      assert.ok(markdown.includes('Total'));
+      assert.ok(markdown.includes('100'));
+      assert.ok(markdown.includes('Passed'));
+      assert.ok(markdown.includes('95'));
     });
   });
 });

@@ -13,7 +13,7 @@
  *   - Appendix: (appendix:descriptiveName)=
  *   - Equation: eq:chapter-code:descriptiveName
  *
- * Chapter codes: basics, geo, inst, pol, wave, coh, diff, laser, adv, fiber, ray
+ * Chapter codes come from scripts/config.json.
  *
  * Usage:
  *   node transform/standardize-labels.js [options] [file_path ...]

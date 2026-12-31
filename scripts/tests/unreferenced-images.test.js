@@ -1,17 +1,18 @@
+const { describe, test } = require('node:test');
+const assert = require('node:assert/strict');
 const images = require('../validation/validate-images');
 
 describe('unreferenced image scan', () => {
-  afterEach(() => jest.restoreAllMocks());
 
   test('both CLI entry points share one implementation', () => {
-    expect(require('../images/find-unreferenced')).toBe(images);
+    assert.equal(require('../images/find-unreferenced'), images);
   });
 
-  test('a failed build stops the scan before anything can be listed for deletion', () => {
-    jest.spyOn(console, 'log').mockImplementation(() => {});
+  test('a failed build stops the scan before anything can be listed for deletion', t => {
+    const log = t.mock.method(console, 'log', () => {});
     const failed = { stdout: '', stderr: 'build broke', returnCode: 1 };
 
-    expect(() => images.main(failed)).toThrow('build broke');
-    expect(console.log).not.toHaveBeenCalledWith('\n=== SAVING RESULTS ===');
+    assert.throws(() => images.main(failed), /build broke/);
+    assert.ok(!log.mock.calls.some(call => call.arguments[0] === '\n=== SAVING RESULTS ==='));
   });
 });

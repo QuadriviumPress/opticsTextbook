@@ -1,3 +1,5 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -7,13 +9,13 @@ const { parseMystOutput } = require('../validation/validate-references');
 
 test('capture successful diagnostics and subprocess failures', () => {
   const result = runMystCommand([process.execPath, '-e', 'console.error("diagnostic")']);
-  expect(result.stderr.trim()).toBe('diagnostic');
-  expect(result.returnCode).toBe(0);
-  expect(runMystCommand([process.execPath, '-e', 'process.exit(3)']).returnCode).toBe(3);
+  assert.equal(result.stderr.trim(), 'diagnostic');
+  assert.equal(result.returnCode, 0);
+  assert.equal(runMystCommand([process.execPath, '-e', 'process.exit(3)']).returnCode, 3);
   const issues = parseMystOutput({ buildOutput: '', buildErrors: 'WARNING missing image',
     checkOutput: '', checkErrors: 'WARNING link not found' });
-  expect(issues.missingFigures).toHaveLength(1);
-  expect(issues.externalLinkErrors).toHaveLength(1);
+  assert.equal(issues.missingFigures.length, 1);
+  assert.equal(issues.externalLinkErrors.length, 1);
 });
 
 test('changed inputs, damaged files and incomplete sets invalidate reuse', () => {
@@ -30,16 +32,16 @@ test('changed inputs, damaged files and incomplete sets invalidate reuse', () =>
     const id = digest(['image.png']);
     transfer('save', 'cache', id);
     fs.writeFileSync('image.png', 'edited');
-    expect(() => transfer('restore', 'cache', digest(['image.png']))).toThrow();
+    assert.throws(() => transfer('restore', 'cache', digest(['image.png'])));
     fs.unlinkSync('exports/a.pdf');
     transfer('restore', 'cache', id);
-    expect(fs.readFileSync('exports/a.pdf', 'utf8')).toBe('original');
+    assert.equal(fs.readFileSync('exports/a.pdf', 'utf8'), 'original');
     fs.writeFileSync('cache/exports/a.pdf', 'corrupt');
-    expect(() => transfer('restore', 'cache', id)).toThrow();
+    assert.throws(() => transfer('restore', 'cache', id));
     fs.unlinkSync('cache/exports/a.pdf');
-    expect(() => transfer('restore', 'cache', id)).toThrow();
+    assert.throws(() => transfer('restore', 'cache', id));
     fs.appendFileSync('content/Downloads.md', '[extra](../exports/b.pdf)');
-    expect(outputs).toThrow();
+    assert.throws(outputs);
   } finally {
     process.chdir(root);
     fs.rmSync(dir, { recursive: true, force: true });

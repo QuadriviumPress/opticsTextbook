@@ -2,7 +2,7 @@
 /**
  * Style Guide Validator
  *
- * Enforces the Optics Textbook style guide conventions documented in doc/STYLE_GUIDE.md.
+ * Enforces the chapter style guide conventions documented in doc/STYLE_GUIDE.md.
  *
  * Status: ACTIVE - Style guide enforcement
  *    Used in validation workflow to ensure consistent formatting.

@@ -3,7 +3,7 @@
  * CLI entry point for finding unreferenced images.
  *
  * Status: UTILITY - Maintenance script
- *     Run via: npm run images:find-unreferenced / npm run images:find-unreferenced:dry
+ *     Run via: npm run images:find-unreferenced / npm run images:find-unreferenced -- --dry-run
  *
  * The implementation lives in ../validation/validate-images.js.
  */

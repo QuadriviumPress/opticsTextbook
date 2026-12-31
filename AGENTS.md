@@ -21,16 +21,13 @@ npm run verify
 npm run check
 ```
 
-`npm run check` is the production-equivalent verification and HTML build. `npm run optimize-images` compresses large cached images between local builds.
+`npm run check` runs verification and a strict HTML build with link checks.
 
 ## Intentional differences
 
-- `dependencies` keeps `js-yaml`. `mystmd`, `sharp`, `yaml`, the shared MyST tools, and `@types/node` (`^26.6.12`) are in `devDependencies`. `@types/node` is direct so the lockfile resolves Node 26 types; Jest depends on `@types/node` with `*`.
-- Optional `package.json` keys: `keywords`, `repository`, `bugs`, `homepage`, `overrides` (pins `smol-toml` for `markdownlint-cli2`).
-- `build` copies any existing exports into the site, installs shared keyboard navigation, and installs PWA assets through the shared `myst-tools pwa`. It does not make PDFs: run `pdf` or `build:full` for those. `deploy` always makes or restores them.
+- Bindery manages chapter validation and the download checker. See [the script guide](scripts/README.md) for ownership and commands. Keep the chapter mappings in this repository.
+- The Typst and Word builds use `npm run pdf` and `npm run docx`. The HTML build copies available exports. Deployment prepares both formats.
 - Simulation embeds set `:placeholder:` to a saved screenshot in `images/simulations/`, so exports do not download it. A test checks this. Record new files in `SOURCES.md`.
-- `verify` runs the optics lint, reference, label, image, style, and alt-text checks, then Jest.
-- Extra script groups: `export`, `pdf`, `docx`, `lint:*`, `validate:*`, `fix:*`, `images:*`, `standardize:*`, `test`, `test:watch`, `test:coverage`, `clean`, `serve`, `build:full`.
 - Source lives under `content/ChapNN…/`, not `chapters/ch-NN-slug.md`.
 - Markup: [`doc/STYLE_GUIDE.md`](doc/STYLE_GUIDE.md) and [`doc/MYST_CONVENTIONS.md`](doc/MYST_CONVENTIONS.md). Upkeep: [`doc/MAINTENANCE.md`](doc/MAINTENANCE.md). Script names beyond `start`, `build`, `verify`, and `check` are in `package.json`.
 

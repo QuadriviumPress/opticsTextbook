@@ -1,3 +1,5 @@
+const { describe, test } = require('node:test');
+const assert = require('node:assert/strict');
 /**
  * Tests for shared-utils.js
  *
@@ -18,8 +20,8 @@ describe('shared-utils', () => {
   describe('getChapters', () => {
     test('should return an object with chapter information', () => {
       const chapters = getChapters();
-      expect(chapters).toBeDefined();
-      expect(typeof chapters).toBe('object');
+      assert.notEqual(chapters, undefined);
+      assert.equal(typeof chapters, 'object');
     });
 
     test('each chapter should have dir and file properties', () => {
@@ -28,8 +30,8 @@ describe('shared-utils', () => {
 
       if (chapterKeys.length > 0) {
         const firstChapter = chapters[chapterKeys[0]];
-        expect(firstChapter).toHaveProperty('dir');
-        expect(firstChapter).toHaveProperty('file');
+        assert.ok(Object.hasOwn(firstChapter, 'dir'));
+        assert.ok(Object.hasOwn(firstChapter, 'file'));
       }
     });
   });
@@ -37,8 +39,8 @@ describe('shared-utils', () => {
   describe('getImageExtensions', () => {
     test('should return an array of image extensions', () => {
       const extensions = getImageExtensions();
-      expect(Array.isArray(extensions)).toBe(true);
-      expect(extensions.length).toBeGreaterThan(0);
+      assert.equal(Array.isArray(extensions), true);
+      assert.ok(extensions.length > 0);
     });
 
     test('should include common image formats', () => {
@@ -46,7 +48,7 @@ describe('shared-utils', () => {
       const commonFormats = ['png', 'jpg', 'jpeg', 'gif', 'svg'];
 
       commonFormats.forEach(format => {
-        expect(extensions).toContain(format);
+        assert.ok(extensions.includes(format));
       });
     });
   });
@@ -54,8 +56,8 @@ describe('shared-utils', () => {
   describe('getChapterCodes', () => {
     test('should return an object with chapter code mappings', () => {
       const codes = getChapterCodes();
-      expect(codes).toBeDefined();
-      expect(typeof codes).toBe('object');
+      assert.notEqual(codes, undefined);
+      assert.equal(typeof codes, 'object');
     });
 
     test('should have valid chapter codes', () => {
@@ -63,41 +65,41 @@ describe('shared-utils', () => {
       const codeValues = Object.values(codes);
 
       codeValues.forEach(code => {
-        expect(typeof code).toBe('string');
-        expect(code.length).toBeGreaterThan(0);
+        assert.equal(typeof code, 'string');
+        assert.ok(code.length > 0);
         // Chapter codes should be lowercase
-        expect(code).toMatch(/^[a-z]+$/);
+        assert.match(code, /^[a-z]+$/);
       });
     });
   });
 
   describe('runMystCommand', () => {
     test('should be a function', () => {
-      expect(typeof runMystCommand).toBe('function');
+      assert.equal(typeof runMystCommand, 'function');
     });
 
     test('should return object with stdout, stderr, and returnCode', () => {
       // Test with --version which should always work
       const result = runMystCommand(['npx', 'myst', '--version']);
-      expect(result).toHaveProperty('returnCode');
-      expect(result).toHaveProperty('stdout');
-      expect(result).toHaveProperty('stderr');
-      expect(typeof result.stdout).toBe('string');
-      expect(typeof result.stderr).toBe('string');
-      expect(typeof result.returnCode).toBe('number');
+      assert.ok(Object.hasOwn(result, 'returnCode'));
+      assert.ok(Object.hasOwn(result, 'stdout'));
+      assert.ok(Object.hasOwn(result, 'stderr'));
+      assert.equal(typeof result.stdout, 'string');
+      assert.equal(typeof result.stderr, 'string');
+      assert.equal(typeof result.returnCode, 'number');
     });
   });
 
   describe('getAllMarkdownFiles', () => {
     test('should be a function', () => {
-      expect(typeof getAllMarkdownFiles).toBe('function');
+      assert.equal(typeof getAllMarkdownFiles, 'function');
     });
 
     test('should return an array', () => {
       const contentDir = 'content';
       if (fs.existsSync(contentDir)) {
         const files = getAllMarkdownFiles(contentDir);
-        expect(Array.isArray(files)).toBe(true);
+        assert.equal(Array.isArray(files), true);
       }
     });
 
@@ -106,7 +108,7 @@ describe('shared-utils', () => {
       if (fs.existsSync(contentDir)) {
         const files = getAllMarkdownFiles(contentDir);
         files.forEach(file => {
-          expect(file).toMatch(/\.md$/);
+          assert.match(file, /\.md$/);
         });
       }
     });

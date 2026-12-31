@@ -1,3 +1,5 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -28,11 +30,11 @@ test('check each document even when chapters share identical images', async () =
   const png = await sharp({ create: { width: 8, height: 8, channels: 3, background: 'blue' } }).png().toBuffer();
   const chapter = { ...document, [media]: png };
   const valid = validate(chapter, chapter);
-  expect(valid.status).toBe(0);
-  expect(valid.stdout).toContain('Verified 2 docx files.');
+  assert.equal(valid.status, 0);
+  assert.ok(valid.stdout.includes('Verified 2 docx files.'));
   const missing = validate(chapter, { [media]: png });
-  expect(missing.status).toBe(1);
-  expect(missing.stderr).toContain('Missing document in chapter-1.docx');
+  assert.equal(missing.status, 1);
+  assert.ok(missing.stderr.includes('Missing document in chapter-1.docx'));
 });
 
 test('reject late pixel corruption even when the header and media name look valid', async () => {
@@ -40,8 +42,8 @@ test('reject late pixel corruption even when the header and media name look vali
   for (let i = 0; i < pixels.length; i++) pixels[i] = (i * 31 + (i >>> 7)) & 255;
   const png = await sharp(pixels, { raw: { width: 512, height: 512, channels: 3 } }).png().toBuffer();
   const truncated = png.subarray(0, -100);
-  expect((await sharp(truncated).metadata()).width).toBe(512);
+  assert.equal((await sharp(truncated).metadata()).width, 512);
   const result = validate({ ...document, [media]: png }, { ...document, [media]: truncated });
-  expect(result.status).toBe(1);
-  expect(result.stderr).toContain('Unreadable image in chapter-1.docx at ' + media);
+  assert.equal(result.status, 1);
+  assert.ok(result.stderr.includes('Unreadable image in chapter-1.docx at ' + media));
 });

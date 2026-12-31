@@ -4,7 +4,7 @@
  *
  * Status: ACTIVE - Accessibility validation tool
  *     Ensures all images have meaningful alt text for accessibility.
- *     Run via: npm run validate:alt-text / npm run validate:alt-text:fix
+ *     Run via: npm run validate:alt-text / npm run validate:alt-text -- --fix
  *
  * This script:
  * 1. Scans markdown files for image references

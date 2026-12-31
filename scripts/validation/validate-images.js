@@ -4,8 +4,8 @@
  *
  * Status: UTILITY - Maintenance script
  *     Run periodically to identify unused images for cleanup.
- *     Run via: npm run images:find-unreferenced / npm run images:find-unreferenced:dry
- *              npm run validate:images
+ *     Run via: npm run images:find-unreferenced / npm run images:find-unreferenced -- --dry-run
+ *              npm run images:find-unreferenced
  *
  * This improved script:
  * 1. Leverages MyST's AST parsing for more accurate reference detection
@@ -37,7 +37,7 @@ function getMystBuildReferences(html) {
   console.log('Running MyST build to identify referenced images...');
 
   // HTML-only build: enough to surface image processing output, and avoids
-  // `npm run build`'s image optimization and PWA steps.
+  // `npm run build`'s PWA steps.
   const { stdout, stderr, returnCode } = html ?? runMystCommand(['npx', 'myst', 'build', '--html']);
   if (returnCode) throw new Error(stderr || 'HTML build failed');
   let output = stdout + stderr;

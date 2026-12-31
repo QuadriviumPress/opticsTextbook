@@ -1,3 +1,5 @@
+const { describe, test, before } = require('node:test');
+const assert = require('node:assert/strict');
 /**
  * Content validation tests
  *
@@ -39,24 +41,24 @@ function getMarkdownFiles(dir, files = []) {
 describe('Content Validation', () => {
   let markdownFiles = [];
 
-  beforeAll(() => {
+  before(() => {
     markdownFiles = getMarkdownFiles(CONTENT_DIR);
   });
 
   describe('Content Structure', () => {
     test('should have content directory', () => {
-      expect(fs.existsSync(CONTENT_DIR)).toBe(true);
+      assert.equal(fs.existsSync(CONTENT_DIR), true);
     });
 
     test('should have markdown files', () => {
-      expect(markdownFiles.length).toBeGreaterThan(0);
+      assert.ok(markdownFiles.length > 0);
     });
 
     test('all markdown files should be readable', () => {
       markdownFiles.forEach(file => {
-        expect(() => {
+        assert.doesNotThrow(() => {
           fs.readFileSync(file, 'utf8');
-        }).not.toThrow();
+        });
       });
     });
   });
@@ -141,7 +143,7 @@ describe('Content Validation', () => {
         });
       }
 
-      expect(issues).toHaveLength(0);
+      assert.equal(issues.length, 0);
     });
   });
 
@@ -222,7 +224,7 @@ describe('Content Validation', () => {
         });
       }
 
-      expect(issues).toHaveLength(0);
+      assert.equal(issues.length, 0);
     });
   });
 
@@ -329,7 +331,7 @@ describe('Content Validation', () => {
       }
 
       // FIXME comments should be addressed - fail the test
-      expect(issues).toHaveLength(0);
+      assert.equal(issues.length, 0);
     });
 
     test('should have consistent heading hierarchy', () => {

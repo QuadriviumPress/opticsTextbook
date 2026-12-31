@@ -40,15 +40,15 @@ See [PWA_SETUP.md](doc/PWA_SETUP.md) for details on PWA features and usage.
 Use Node 26 and install the pinned dependencies from the lockfile:
 
 ```bash
-npm install
+npm ci
 npm run start          # live preview
 npm run verify         # content validation and unit tests
 npm run build          # HTML and PWA assets
-npm run build:full     # generate the PDFs, then run the website build
+npm run pdf && npm run build     # generate the PDFs, then run the website build
 npm run check          # verify and link-check the HTML build
 ```
 
-Use `npm ci` when you need an exact reproducible installation.
+Use `npm run docx` to build the Word chapters.
 
 ## For Contributors
 
@@ -62,7 +62,7 @@ git clone https://github.com/QuadriviumPress/opticsTextbook.git
 cd opticsTextbook
 
 # Install dependencies
-npm install
+npm ci
 
 # Launch development server (with live reload)
 npm run start

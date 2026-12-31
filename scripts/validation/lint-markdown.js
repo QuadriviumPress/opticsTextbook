@@ -6,7 +6,7 @@
  *
  * Status: ACTIVE - Core workflow script
  *    Used in pre-commit hooks and CI validation.
- *    Run via: npm run lint / npm run lint:fix
+ *    Run via: npm run lint / npm run lint -- --fix
  *
  * Issues checked:
  * 1. Split equation/reference roles ({eq}, {numref}, {ref}, etc.) across lines
@@ -291,7 +291,8 @@ class MystLinter {
     const validDirectives = [
       'admonition', 'note', 'warning', 'tip', 'caution', 'attention',
       'danger', 'error', 'hint', 'important', 'seealso', 'topic',
-      'proof', 'example', 'exercise', 'definition', 'theorem'
+      'proof', 'example', 'exercise', 'definition', 'theorem',
+      'simulation', 'openlyceum', 'phet', 'phet-legacy', 'list-table', 'code-cell'
     ];
 
     for (let i = 0; i < lines.length; i++) {
@@ -300,7 +301,7 @@ class MystLinter {
       // Check for directives with missing closing backticks
       // But allow valid directive patterns like ```{admonition} Title
       if (line.trim().startsWith('```{')) {
-        const directiveMatch = line.trim().match(/```\{(\w+)\}(.*)$/);
+        const directiveMatch = line.trim().match(/```\{([\w-]+)\}(.*)$/);
         if (directiveMatch) {
           const directiveName = directiveMatch[1];
           const rest = directiveMatch[2].trim();
@@ -860,7 +861,7 @@ function printSummary(allIssues, filesWithIssues, totalFiles, fixMode) {
 /**
  * Save detailed report to file using shared report utilities.
  */
-function saveReport(allIssues, outputFile) {
+function saveReport(allIssues, outputFile, totalFiles) {
   // Extract report name from output_file
   const reportName = path.parse(outputFile).name;
 
@@ -874,12 +875,12 @@ function saveReport(allIssues, outputFile) {
   const totalIssues = Object.values(allIssues).reduce((sum, issues) => sum + issues.length, 0);
   builder.addSection("Summary", 2);
   builder.addList([
-    `Total files checked: ${Object.keys(allIssues).length}`,
+    `Total files checked: ${totalFiles}`,
     `Total issues found: ${totalIssues}`
   ]);
 
   // Add issues by file
-  builder.addSection("Issues by File", 2);
+  if (totalIssues) builder.addSection("Issues by File", 2);
 
   for (const filePath of Object.keys(allIssues).sort()) {
     const issues = allIssues[filePath];
@@ -901,7 +902,7 @@ function saveReport(allIssues, outputFile) {
 
   // Also write JSON report for machine processing
   const jsonData = {
-    totalFiles: Object.keys(allIssues).length,
+    totalFiles,
     totalIssues,
     files: {}
   };
@@ -962,11 +963,9 @@ function main() {
 
   printSummary(allIssues, filesWithIssues, totalFiles, options.fix);
 
-  // Save report
-  if (Object.keys(allIssues).length > 0) {
-    const reportFile = saveReport(allIssues, options.outputFile);
-    console.log(`\n📄 Detailed report saved to: ${reportFile}`);
-  }
+  // Refresh the report even after all issues have been corrected.
+  const reportFile = saveReport(allIssues, options.outputFile, totalFiles);
+  if (!options.quiet) console.log(`\n📄 Detailed report saved to: ${reportFile}`);
 
   // Errors always fail CI; --strict additionally promotes warnings and info.
   const totalIssues = Object.values(allIssues).reduce((sum, issues) => sum + issues.length, 0);

@@ -1,3 +1,5 @@
+const { describe, test, before } = require('node:test');
+const assert = require('node:assert/strict');
 /**
  * Export format tests
  *
@@ -9,7 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const yaml = require('js-yaml');
+const yaml = require('yaml');
 
 const ROOT_DIR = path.join(__dirname, '../..');
 const EXPORTS_DIR = path.join(ROOT_DIR, 'exports');
@@ -25,7 +27,7 @@ function loadMystConfig() {
 
   try {
     const content = fs.readFileSync(MYST_CONFIG_PATH, 'utf8');
-    return yaml.load(content);
+    return yaml.parse(content);
   } catch (error) {
     console.error('Error loading myst.yml:', error.message);
     return null;
@@ -35,43 +37,43 @@ function loadMystConfig() {
 describe('Export Configuration', () => {
   let mystConfig = null;
 
-  beforeAll(() => {
+  before(() => {
     mystConfig = loadMystConfig();
   });
 
   describe('MyST Configuration', () => {
     test('should have myst.yml configuration file', () => {
-      expect(fs.existsSync(MYST_CONFIG_PATH)).toBe(true);
+      assert.equal(fs.existsSync(MYST_CONFIG_PATH), true);
     });
 
     test('should have valid YAML in myst.yml', () => {
-      expect(mystConfig).not.toBeNull();
+      assert.notEqual(mystConfig, null);
     });
 
     test('should have project configuration', () => {
-      expect(mystConfig).toHaveProperty('project');
+      assert.ok(Object.hasOwn(mystConfig, 'project'));
     });
   });
 
   describe('Export Script Configuration', () => {
     test('should have copy-export-files script', () => {
       const scriptPath = path.join(ROOT_DIR, 'scripts', 'build', 'copy-export-files.js');
-      expect(fs.existsSync(scriptPath)).toBe(true);
+      assert.equal(fs.existsSync(scriptPath), true);
     });
 
     test('should have export-related npm scripts', () => {
       const packageJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
 
-      expect(packageJson.scripts).toHaveProperty('pdf');
-      expect(packageJson.scripts).toHaveProperty('docx');
-      expect(packageJson.scripts).toHaveProperty('copy-exports');
+      assert.ok(Object.hasOwn(packageJson.scripts, 'pdf'));
+      assert.ok(Object.hasOwn(packageJson.scripts, 'docx'));
+      assert.ok(Object.hasOwn(packageJson.scripts, 'copy-exports'));
     });
   });
 
   describe('Typst Templates', () => {
     test('should have typst template directory', () => {
       const templatesDir = path.join(ROOT_DIR, '_templates', 'typst');
-      expect(fs.existsSync(templatesDir)).toBe(true);
+      assert.equal(fs.existsSync(templatesDir), true);
     });
 
     test('should have template.yml in typst template', () => {
@@ -91,7 +93,7 @@ describe('Export Configuration', () => {
           }
         });
 
-        expect(hasTemplate).toBe(true);
+        assert.equal(hasTemplate, true);
       }
     });
   });
@@ -104,7 +106,7 @@ describe('Export Directory Structure', () => {
       const exportsExist = fs.existsSync(EXPORTS_DIR);
       const hasExportScript = fs.existsSync(path.join(ROOT_DIR, 'scripts', 'build', 'copy-export-files.js'));
 
-      expect(exportsExist || hasExportScript).toBe(true);
+      assert.equal(exportsExist || hasExportScript, true);
     });
   });
 
@@ -116,7 +118,7 @@ describe('Export Directory Structure', () => {
 
       if (fs.existsSync(pdfPath)) {
         const stats = fs.statSync(pdfPath);
-        expect(stats.size).toBeGreaterThan(0);
+        assert.ok(stats.size > 0);
       }
     });
 
@@ -125,7 +127,7 @@ describe('Export Directory Structure', () => {
 
       if (fs.existsSync(chaptersDir)) {
         const files = fs.readdirSync(chaptersDir);
-        expect(files.length).toBeGreaterThan(0);
+        assert.ok(files.length > 0);
       }
     });
   });
@@ -190,7 +192,7 @@ describe('PDF Export Validation', () => {
         });
       }
 
-      expect(issues).toHaveLength(0);
+      assert.equal(issues.length, 0);
     });
 
     test('PDF files should not be empty', () => {
@@ -229,7 +231,7 @@ describe('PDF Export Validation', () => {
         });
       }
 
-      expect(emptyFiles).toHaveLength(0);
+      assert.equal(emptyFiles.length, 0);
     });
   });
 });
@@ -292,7 +294,7 @@ describe('DOCX Export Validation', () => {
         });
       }
 
-      expect(issues).toHaveLength(0);
+      assert.equal(issues.length, 0);
     });
 
     test('DOCX files should not be empty', () => {
@@ -331,7 +333,7 @@ describe('DOCX Export Validation', () => {
         });
       }
 
-      expect(emptyFiles).toHaveLength(0);
+      assert.equal(emptyFiles.length, 0);
     });
   });
 });

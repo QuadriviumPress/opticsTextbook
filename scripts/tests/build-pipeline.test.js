@@ -1,3 +1,5 @@
+const { describe, test } = require('node:test');
+const assert = require('node:assert/strict');
 /**
  * Integration tests for the build pipeline
  *
@@ -13,49 +15,26 @@ const ROOT_DIR = path.join(__dirname, '../..');
 const SCRIPTS_DIR = path.join(ROOT_DIR, 'scripts', 'build');
 
 describe('Build Pipeline', () => {
-  describe('Build Scripts Existence', () => {
-    const requiredScripts = [
-      'copy-export-files.js',
-      'optimize-images.js'
-    ];
-
-    test.each(requiredScripts)('should have %s script', (scriptName) => {
-      const scriptPath = path.join(SCRIPTS_DIR, scriptName);
-      expect(fs.existsSync(scriptPath)).toBe(true);
-    });
-  });
-
-  describe('Build Script Structure', () => {
-    test('copy-export-files.js should be valid JavaScript', () => {
-      const scriptPath = path.join(SCRIPTS_DIR, 'copy-export-files.js');
-      const content = fs.readFileSync(scriptPath, 'utf8');
-
-      expect(content).toContain("@quadriviumpress/myst-tools/copy-exports");
-      expect(content).toContain("copyExports()");
-    });
-
-  });
-
   describe('Required Configuration Files', () => {
     test('should have myst.yml configuration', () => {
       const mystPath = path.join(ROOT_DIR, 'myst.yml');
-      expect(fs.existsSync(mystPath)).toBe(true);
+      assert.equal(fs.existsSync(mystPath), true);
     });
 
     test('should have package.json with required scripts', () => {
       const packagePath = path.join(ROOT_DIR, 'package.json');
-      expect(fs.existsSync(packagePath)).toBe(true);
+      assert.equal(fs.existsSync(packagePath), true);
 
       const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
-      expect(packageJson.scripts).toBeDefined();
+      assert.notEqual(packageJson.scripts, undefined);
 
       // Required build scripts
-      expect(packageJson.scripts.build).toBeDefined();
-      expect(packageJson.scripts['copy-exports']).toBeDefined();
+      assert.notEqual(packageJson.scripts.build, undefined);
+      assert.notEqual(packageJson.scripts['copy-exports'], undefined);
       for (const key of ['build', 'check']) {
-        expect(packageJson.scripts[key]).toContain('myst-tools site');
+        assert.ok(packageJson.scripts[key].includes('myst-tools site'));
       }
-      expect(packageJson.scripts.build).toContain('--copy-exports');
+      assert.ok(packageJson.scripts.build.includes('--copy-exports'));
     });
   });
 
@@ -69,7 +48,7 @@ describe('Build Pipeline', () => {
       const mystContent = fs.readFileSync(mystPath, 'utf8');
       const hasExportConfig = mystContent.includes('exports:') || mystContent.includes('output:');
 
-      expect(exportsExist || hasExportConfig).toBe(true);
+      assert.equal(exportsExist || hasExportConfig, true);
     });
   });
 
@@ -83,7 +62,7 @@ describe('Build Pipeline', () => {
 
         // All scripts should define ROOT_DIR consistently
         if (content.includes('ROOT_DIR')) {
-          expect(content).toMatch(/ROOT_DIR\s*=\s*path\.join\(__dirname/);
+          assert.match(content, /ROOT_DIR\s*=\s*path\.join\(__dirname/);
         }
       });
     });
@@ -111,7 +90,7 @@ describe('Build Pipeline', () => {
           const baseModule = moduleName.split('/').slice(0, moduleName.startsWith('@') ? 2 : 1).join('/');
 
           if (!isBuiltin(moduleName)) {
-            expect(allDeps).toHaveProperty([baseModule]);
+            assert.ok(Object.hasOwn(allDeps, baseModule));
           }
         });
       });

@@ -1,3 +1,5 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -19,6 +21,6 @@ test('simulations use saved screenshots', () => {
       }
     }
   }
-  expect(count).toBeGreaterThan(0);
-  expect(remote).toEqual([]);
+  assert.ok(count > 0);
+  assert.deepEqual(remote, []);
 });

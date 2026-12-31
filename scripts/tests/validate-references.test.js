@@ -1,3 +1,5 @@
+const { describe, test } = require('node:test');
+const assert = require('node:assert/strict');
 /**
  * Tests for validate-references.js
  *
@@ -16,7 +18,7 @@ const path = require('path');
 describe('validate-references', () => {
   describe('parseMystOutput', () => {
     test('should be a function', () => {
-      expect(typeof parseMystOutput).toBe('function');
+      assert.equal(typeof parseMystOutput, 'function');
     });
 
     test('should parse validation output into categorized issues', () => {
@@ -29,14 +31,14 @@ describe('validate-references', () => {
 
       const issues = parseMystOutput(mockValidationResults);
 
-      expect(issues).toHaveProperty('missingFigures');
-      expect(issues).toHaveProperty('brokenCrossRefs');
-      expect(issues).toHaveProperty('externalLinkErrors');
-      expect(issues).toHaveProperty('equationErrors');
-      expect(issues).toHaveProperty('citationErrors');
-      expect(issues).toHaveProperty('syntaxErrors');
-      expect(issues).toHaveProperty('otherWarnings');
-      expect(issues).toHaveProperty('buildErrors');
+      assert.ok(Object.hasOwn(issues, 'missingFigures'));
+      assert.ok(Object.hasOwn(issues, 'brokenCrossRefs'));
+      assert.ok(Object.hasOwn(issues, 'externalLinkErrors'));
+      assert.ok(Object.hasOwn(issues, 'equationErrors'));
+      assert.ok(Object.hasOwn(issues, 'citationErrors'));
+      assert.ok(Object.hasOwn(issues, 'syntaxErrors'));
+      assert.ok(Object.hasOwn(issues, 'otherWarnings'));
+      assert.ok(Object.hasOwn(issues, 'buildErrors'));
     });
 
     test('should categorize image warnings correctly', () => {
@@ -48,7 +50,7 @@ describe('validate-references', () => {
       };
 
       const issues = parseMystOutput(mockValidationResults);
-      expect(issues.missingFigures.length).toBeGreaterThan(0);
+      assert.ok(issues.missingFigures.length > 0);
     });
 
     test('should categorize syntax errors correctly', () => {
@@ -60,13 +62,13 @@ describe('validate-references', () => {
       };
 
       const issues = parseMystOutput(mockValidationResults);
-      expect(issues.syntaxErrors.length).toBeGreaterThan(0);
+      assert.ok(issues.syntaxErrors.length > 0);
     });
   });
 
   describe('analyzeIssues', () => {
     test('should be a function', () => {
-      expect(typeof analyzeIssues).toBe('function');
+      assert.equal(typeof analyzeIssues, 'function');
     });
 
     test('should generate comprehensive analysis', () => {
@@ -87,13 +89,13 @@ describe('validate-references', () => {
 
       const analysis = analyzeIssues(mockMystIssues, mockManualIssues);
 
-      expect(analysis).toHaveProperty('filesWithIssues');
-      expect(analysis).toHaveProperty('errorDistribution');
-      expect(analysis).toHaveProperty('severitySummary');
-      expect(analysis.severitySummary).toHaveProperty('critical');
-      expect(analysis.severitySummary).toHaveProperty('warnings');
-      expect(analysis.severitySummary).toHaveProperty('total');
-      expect(analysis.severitySummary.total).toBe(3); // 1 missing + 1 syntax + 1 manual
+      assert.ok(Object.hasOwn(analysis, 'filesWithIssues'));
+      assert.ok(Object.hasOwn(analysis, 'errorDistribution'));
+      assert.ok(Object.hasOwn(analysis, 'severitySummary'));
+      assert.ok(Object.hasOwn(analysis.severitySummary, 'critical'));
+      assert.ok(Object.hasOwn(analysis.severitySummary, 'warnings'));
+      assert.ok(Object.hasOwn(analysis.severitySummary, 'total'));
+      assert.equal(analysis.severitySummary.total, 3); // 1 missing + 1 syntax + 1 manual
     });
 
     test('should count critical vs warnings correctly', () => {
@@ -111,15 +113,15 @@ describe('validate-references', () => {
       const analysis = analyzeIssues(mockMystIssues, []);
 
       // syntaxErrors and buildErrors are critical
-      expect(analysis.severitySummary.critical).toBe(2);
+      assert.equal(analysis.severitySummary.critical, 2);
       // missingFigures are warnings
-      expect(analysis.severitySummary.warnings).toBe(1);
+      assert.equal(analysis.severitySummary.warnings, 1);
     });
   });
 
   describe('manualValidation', () => {
     test('should be a function', () => {
-      expect(typeof manualValidation).toBe('function');
+      assert.equal(typeof manualValidation, 'function');
     });
 
     test('should validate image references in content directory', () => {
@@ -127,10 +129,10 @@ describe('validate-references', () => {
 
       if (fs.existsSync(contentDir)) {
         const brokenRefs = manualValidation(contentDir);
-        expect(Array.isArray(brokenRefs)).toBe(true);
+        assert.equal(Array.isArray(brokenRefs), true);
       } else {
         // If content dir doesn't exist, skip test
-        expect(true).toBe(true);
+        assert.equal(true, true);
       }
     });
   });
