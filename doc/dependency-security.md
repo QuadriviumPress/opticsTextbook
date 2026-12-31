@@ -1,24 +1,13 @@
-# Dependency security follow-up
+# Dependency security
 
-The October 2026 dependency review updates `smol-toml` to 1.9.1 and the
-Markdown linter's KaTeX dependency to 0.18.2. The production MyST version
-remains pinned to 1.12.0.
+The December 2026 review resolved two alerts in Jest's dependency tree.
 
-Two underlying advisories remain in development tooling because their
-packages have no published patched version at the time of this review:
+- The old override kept `glob` at 14.0.9. The new override selects 15.0.20
+  with `minimatch` 11.0.31 for the [child matching fix](https://github.com/advisories/GHSA-ph72-6qx5-m2gq).
+- Istanbul's configuration loader uses `js-yaml` 3. The lockfile selects
+  3.15.3 for the [resource consumption fix](https://github.com/advisories/GHSA-2xrw-5p2q-h55j).
+  The book's own scripts use the separate 5.x dependency.
 
-| Package | Dependency path | Advisory | Exposure |
-| --- | --- | --- | --- |
-| `sprintf-js` | Jest → Istanbul → js-yaml 3 → argparse | [Unbounded precision denial of service](https://github.com/advisories/GHSA-hp3w-g68c-fv3c) | Test tooling; do not pass untrusted format strings to this dependency. |
-| `braces` | markdownlint-cli2 → globby → fast-glob → micromatch | [Deeply nested pattern denial of service](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) | Linter file-pattern handling; keep glob patterns under maintainer control. |
-
-These packages belong to the development toolchain. This does not establish
-that every execution path is safe. The advisories remain visible and the
-security audit continues to fail until upstream fixes are available or the
-affected dependency paths can be removed. Do not use `npm audit fix --force`
-to downgrade Jest or markdownlint to obsolete versions merely to clear the
-audit: npm currently proposes those incompatible downgrades.
-
-Recheck with `npm audit` and update the relevant parent tooling when a
-compatible fix becomes available. Multiple npm audit entries can trace back
-to each of these two underlying advisories.
+Run `npm ci`, `npm audit` and `npm run check` after updating the lockfile.
+Use `npm ls glob minimatch js-yaml` to inspect the resolved versions. Revisit
+the overrides when upgrading Jest so they do not block later security fixes.
