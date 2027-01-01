@@ -19,6 +19,12 @@ downloads:
 
 +++
 
+```{admonition} Why place an object just inside the focal length of a magnifying glass?
+:class: dropdown qp-review qp-chapter
+
+The emerging rays diverge as though from an enlarged upright virtual image.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the working principle of a camera.
 - Understand the optics of the eye and its accommodation with the near and far point.

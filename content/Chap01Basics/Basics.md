@@ -29,6 +29,12 @@ downloads:
 
 +++
 
+```{admonition} Does refraction at a stationary interface change the frequency of light?
+:class: dropdown qp-review qp-chapter
+
+No. The oscillations must match across the boundary. Speed and wavelength can both change.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the historical development of our understanding of light, from Newton's corpuscular theory through Huygens' wave theory to Maxwell's electromagnetic theory and quantum mechanics.
 - Explain wave-particle duality and how different experiments reveal different aspects of light's nature.

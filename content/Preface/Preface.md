@@ -19,6 +19,34 @@ Begin with [Nature of Light](#chapter:basics). Work through the photon
 examples, then try the [Chapter 1 problems](../Chap01Basics/Problems/BasicsExercise.md)
 without referring to the worked steps.
 
+## Quick review
+
+Try each question before opening it. Follow the link inside to review the topic.
+
+```{admonition} What happens to photon energy when the vacuum wavelength doubles?
+:class: dropdown qp-review
+
+The frequency halves because the speed of light in vacuum is fixed. Photon energy is proportional to frequency, so it halves too.
+
+[Review nature of light](../Chap01Basics/Basics.md)
+```
+
+```{admonition} Where does a thin converging lens focus rays parallel to its axis?
+:class: dropdown qp-review
+
+In the paraxial approximation the rays meet at the focal point on the far side. Its distance from the lens is the focal length.
+
+[Review geometrical optics](../Chap02GeometricalOptics/GeometricalOptics.md)
+```
+
+```{admonition} How much linearly polarized light passes through an ideal polarizer turned 45 degrees from the polarization direction?
+:class: dropdown qp-review
+
+Half the incident intensity. The transmitted field is the projection onto the polarizer axis, and intensity scales with its square.
+
+[Review polarization](../Chap04Polarization/Polarization.md)
+```
+
 +++
 
 ## Organization and Approach

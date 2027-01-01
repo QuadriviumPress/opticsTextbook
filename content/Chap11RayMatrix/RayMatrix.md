@@ -20,6 +20,12 @@ downloads:
 
 +++
 
+```{admonition} What happens to the slope of a paraxial ray during free propagation in a uniform medium?
+:class: dropdown qp-review qp-chapter
+
+The slope stays constant while the ray height changes linearly with distance.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the concept of ray vectors $(n\alpha, y)^T$ and how they describe rays in paraxial optics.
 - Know the ray matrices for fundamental optical elements: spherical surfaces, spherical mirrors, and propagation through homogeneous media.

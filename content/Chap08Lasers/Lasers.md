@@ -20,6 +20,12 @@ downloads:
 
 +++
 
+```{admonition} What distinguishes stimulated emission from spontaneous emission?
+:class: dropdown qp-review qp-chapter
+
+An incident field induces emission into the same optical mode, allowing coherent amplification.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Know the special properties of laser sources.
 - Understand the optical resonator and why it is needed.

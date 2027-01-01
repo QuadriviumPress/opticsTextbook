@@ -25,6 +25,12 @@ downloads:
 
 +++
 
+```{admonition} What happens to rays from a point at the front focus of an ideal thin converging lens?
+:class: dropdown qp-review qp-chapter
+
+They emerge parallel to the axis for a point on that axis.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Principle of Fermat.
 - Understand the approximation made in Gaussian geometrical optics.

@@ -20,6 +20,12 @@ downloads:
 
 +++
 
+```{admonition} How far does a monochromatic wave travel in one period?
+:class: dropdown qp-review qp-chapter
+
+A point of constant phase advances one wavelength.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Derive and understand the one-dimensional wave equation and verify that functions of the form $f(x \pm vt)$ are solutions.
 - Describe harmonic waves using wavelength $\lambda$, frequency $\nu$, angular frequency $\omega$, wave number $k$, and phase velocity $v$.

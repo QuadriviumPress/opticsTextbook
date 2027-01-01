@@ -31,6 +31,12 @@ downloads:
 
 +++
 
+```{admonition} Why does a larger circular aperture help resolve neighboring point sources?
+:class: dropdown qp-review qp-chapter
+
+At fixed wavelength it reduces the angular width of each diffraction spot.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Be able to derive the angular spectrum decomposition, also known as the plane wave expansion, and understand its physical interpretation.
 - Know the Rayleigh-Sommerfeld formula; in particular be able to write down the integral over spherical waves with amplitudes proportional to the field in the starting plane.

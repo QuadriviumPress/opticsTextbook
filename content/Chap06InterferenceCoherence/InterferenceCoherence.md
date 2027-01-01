@@ -21,6 +21,12 @@ downloads:
 
 +++
 
+```{admonition} Can equal average intensities alone guarantee stable interference fringes?
+:class: dropdown qp-review qp-chapter
+
+No. Random changes in relative phase can wash out the pattern during observation.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand time coherence and spatial coherence.
 - Know how the degree of time coherence can be measured with a Michelson interferometer.

@@ -19,6 +19,12 @@ downloads:
 
 +++
 
+```{admonition} Can unpolarized light pass through a single ideal linear polarizer?
+:class: dropdown qp-review qp-chapter
+
+Yes. Averaging over all incident polarization directions gives half the incident intensity.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand how different states of polarization are related to the ratio of the amplitudes and the difference in phase between two orthogonal components of the electric field.
 - Know that elliptical polarization is the most general state of polarization.

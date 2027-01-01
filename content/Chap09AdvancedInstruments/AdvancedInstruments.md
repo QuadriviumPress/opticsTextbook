@@ -19,6 +19,12 @@ downloads:
 
 +++
 
+```{admonition} Does increasing magnification always reveal more detail?
+:class: dropdown qp-review qp-chapter
+
+No. Magnification can enlarge a blur without restoring spatial information lost at the aperture.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Understand the fundamental resolution limits of optical microscopy and why shorter wavelengths alone cannot always improve resolution.
 - Explain the principle of phase contrast microscopy and how it converts phase information into intensity contrast for imaging transparent objects.

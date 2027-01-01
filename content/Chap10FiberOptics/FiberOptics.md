@@ -20,6 +20,12 @@ downloads:
 
 +++
 
+```{admonition} Which has the higher refractive index in a conventional step-index fiber, core or cladding?
+:class: dropdown qp-review qp-chapter
+
+The core has the higher index, allowing total internal reflection at its boundary.
+```
+
 ```{note} What you should know and be able to do after studying this chapter
 - Have a basic understanding of the principles of fiber optics. You understand how light can be confined by total internal reflection and you know how optical fibers give rise to propagation modes. You can list the various dispersion and loss mechanisms that play a role in light propagation through fibers.
 - Describe optical fibers using typical fiber parameters. You know the most important fiber types and connectors, along with their (dis)advantages.
