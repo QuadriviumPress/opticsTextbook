@@ -42,10 +42,10 @@ Use Node 26 and install the pinned dependencies from the lockfile:
 ```bash
 npm ci
 npm run start          # live preview
-npm run verify         # content validation and unit tests
+npm run verify         # strict HTML build, links, content validation and tests
 npm run build          # HTML and PWA assets
 npm run pdf && npm run build     # generate the PDFs, then run the website build
-npm run check          # verify and link-check the HTML build
+npm run check          # verify, install offline support and check published files
 ```
 
 Use `npm run docx` to build the Word chapters.

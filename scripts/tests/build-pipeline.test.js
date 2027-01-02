@@ -31,9 +31,9 @@ describe('Build Pipeline', () => {
       // Required build scripts
       assert.notEqual(packageJson.scripts.build, undefined);
       assert.notEqual(packageJson.scripts['copy-exports'], undefined);
-      for (const key of ['build', 'check']) {
-        assert.ok(packageJson.scripts[key].includes('myst-tools site'));
-      }
+      assert.ok(packageJson.scripts.build.includes('myst-tools site'));
+      assert.match(packageJson.scripts.verify, /node scripts\/validation\/validate-content\.js/);
+      assert.equal(packageJson.scripts.check, 'npm run verify && myst-tools pwa && myst-tools check-site');
       assert.ok(packageJson.scripts.build.includes('--copy-exports'));
     });
   });

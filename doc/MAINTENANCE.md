@@ -1,8 +1,8 @@
 # Maintaining the Optics edition
 
 Run `npm ci` at the repository root. Use `npm run start` for editing,
-`npm run verify` for content validation and Node tests, and `npm run check`
-for the strict web build. See the [shared baseline](https://github.com/QuadriviumPress/bindery/blob/main/doc/myst-baseline.md)
+`npm run verify` for a strict HTML build, link checks, content validation and Node tests,
+and `npm run check` to finish that same build with offline support and publication checks. See the [shared baseline](https://github.com/QuadriviumPress/bindery/blob/main/doc/myst-baseline.md)
 for tool versions and the [script guide](../scripts/README.md) for individual utilities.
 
 ## Chapters and artwork

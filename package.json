@@ -14,7 +14,7 @@
     "build": "myst-tools site --copy-exports",
     "verify": "myst-tools verify && myst-tools structure && npm run lint -- --quiet && node scripts/validation/validate-content.js --quiet && npm run standardize:labels -- --check --quiet && npm run validate:style -- --quiet && npm run validate:alt-text -- --strict && npm test",
     "deploy": "npm run verify && bash scripts/deploy-site.sh && npx myst-tools check-site",
-    "check": "npm run verify && myst-tools site --strict --check-links",
+    "check": "npm run verify && myst-tools pwa && myst-tools check-site",
     "test": "node --test scripts/tests/*.test.js",
     "copy-exports": "node scripts/build/copy-export-files.js",
     "docx": "node --require ./scripts/build/docx-buffers.cjs node_modules/mystmd/dist/myst.cjs build --docx && node scripts/build/check-exports.js docx",
