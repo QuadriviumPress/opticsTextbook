@@ -12,5 +12,5 @@ scoped worker registration under `_build/html`. Serve that directory using
 HTTPS or localhost. Check a visited chapter offline and then try an unvisited
 chapter to see the fallback page. Remote resources may require a connection.
 
-Run `npm test -- --runInBand pwa` for isolated installation checks.
+Run `node --test scripts/tests/pwa.test.js` for isolated installation checks.
 Maintain shared changes in [Bindery](https://github.com/QuadriviumPress/bindery/blob/main/doc/myst-drift.md).

@@ -12,8 +12,7 @@ test('capture successful diagnostics and subprocess failures', () => {
   assert.equal(result.stderr.trim(), 'diagnostic');
   assert.equal(result.returnCode, 0);
   assert.equal(runMystCommand([process.execPath, '-e', 'process.exit(3)']).returnCode, 3);
-  const issues = parseMystOutput({ buildOutput: '', buildErrors: 'WARNING missing image',
-    checkOutput: '', checkErrors: 'WARNING link not found' });
+  const issues = parseMystOutput({ buildOutput: '', buildErrors: 'WARNING missing image\nWARNING link not found' });
   assert.equal(issues.missingFigures.length, 1);
   assert.equal(issues.externalLinkErrors.length, 1);
 });
