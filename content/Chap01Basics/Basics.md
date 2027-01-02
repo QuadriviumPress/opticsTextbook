@@ -25,7 +25,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Photon Properties](#quick-review-1) · [The Electromagnetic Spectrum Regions](#topic-01-9) · [The Ray Model of Light](#topic-01-14) · [Problems](Problems/BasicsExercise.md) · [Before you move on](#check-01)
+[Photon Properties](#quick-review-1) · [The Electromagnetic Spectrum Regions](#topic-01-9) · [The Ray Model of Light](#topic-01-14) · [Problems](Problems/BasicsExercise.md) · [Crossing a glass surface](#worked-01) · [Before you move on](#check-01)
 
 +++
 
@@ -535,6 +535,27 @@ These laws, combined with the ray model, provide powerful tools for analyzing op
 - The ray model applies when light interacts with objects much larger than its wavelength
 - Geometric optics uses straight-line ray propagation and geometric principles to analyze optical systems
 ```
+
+(worked-01)=
+## Crossing a glass surface
+
+**Quick reference** — At a stationary interface frequency stays fixed. In a medium of refractive index $n$, $\lambda=\lambda_0/n$.
+
+```{admonition} Worked example
+**Problem** — A wave with vacuum wavelength 600 nm enters glass of index 1.50. What is its wavelength inside?
+
+**Strategy** — Scale the wavelength by the same factor as the phase speed.
+
+**Solution** — The wavelength is $600/1.50=400$ nm.
+
+**Check** — The product of frequency and wavelength drops to $c/1.50$, the expected phase speed.
+```
+
+```{warning} Common mistake
+Using the wavelength inside glass in the vacuum formula $hc/\lambda$ would give the wrong photon energy.
+```
+
+**Explore further** — See [light spectra and photon energies](https://quadriviumpress.com/atomicPhysicsForEveryone/ch-02-natural-light/) in *Atomic Physics for Everyone*.
 
 (check-01)=
 ## Before you move on

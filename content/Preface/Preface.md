@@ -23,6 +23,8 @@ Begin with [Nature of Light](#chapter:basics). Work through the photon
 examples, then try the [Chapter 1 problems](../Chap01Basics/Problems/BasicsExercise.md)
 without referring to the worked steps.
 
+**Worked examples** · [Crossing a glass surface](../Chap01Basics/Basics.md#worked-01) · [Rotating a polarizer](../Chap04Polarization/Polarization.md#worked-04) · [Checking lens power](../Chap11RayMatrix/RayMatrix.md#worked-11)
+
 ## Quick review
 
 Try each question before opening it. Follow the link inside to review the topic.

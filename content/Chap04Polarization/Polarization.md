@@ -15,7 +15,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-04-summary) · [Problems](Problems/PolarizationExercise.md) · [Before you move on](#check-04)
+[Chapter summary](#review-04-summary) · [Problems](Problems/PolarizationExercise.md) · [Rotating a polarizer](#worked-04) · [Before you move on](#check-04)
 
 +++
 
@@ -696,6 +696,27 @@ To see what happens to an arbitrary elliptical polarization state in a circular 
 ## References
 
 <!-- Bibliography is rendered from references.bib in HTML output -->
+
+(worked-04)=
+## Rotating a polarizer
+
+**Quick reference** — For linearly polarized input and an ideal analyzer, $I=I_0\cos^2\theta$ with $\theta$ measured from the input polarization.
+
+```{admonition} Worked example
+**Problem** — What fraction passes at 60°?
+
+**Strategy** — Project the electric field onto the transmission axis, then square the amplitude ratio.
+
+**Solution** — The field ratio is $1/2$, so the transmitted intensity is $1/4$ of the input.
+
+**Check** — At zero angle the same rule gives full transmission and at 90° it gives zero.
+```
+
+```{warning} Common mistake
+The factor of one half for unpolarized input applies to a different initial state.
+```
+
+**Explore further** — See [polarization components](https://quadriviumpress.com/physicsOfWaves/ch-12-polarization/) in *The Physics of Waves*.
 
 (check-04)=
 ## Before you move on

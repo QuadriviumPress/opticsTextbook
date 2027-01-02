@@ -16,7 +16,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-11-summary) · [Problems](Problems/RayMatrixExercise.md) · [Before you move on](#check-11)
+[Chapter summary](#review-11-summary) · [Problems](Problems/RayMatrixExercise.md) · [Checking lens power](#worked-11) · [Before you move on](#check-11)
 
 +++
 
@@ -884,6 +884,27 @@ Thick-lens ray construction through the principal planes $H_1$ and $H_2$. When t
 - **Magnification**: $M=D$ when $C=0$; for equal external indices, **Newton's equation** is $x_ox_i=f_of_i=-f_i^2$.
 - **Two-lens systems**: In air, the effective power is $\mathcal{P}_{\rm eff}=\mathcal{P}_1+\mathcal{P}_2-d\mathcal{P}_1\mathcal{P}_2$; focal coordinates measured from the first and last lenses also depend on $d$.
 - **Principal planes** for thick lenses: The ray matrix between principal planes equals that of a thin lens.
+
+(worked-11)=
+## Checking lens power
+
+**Quick reference** — For a thin lens in air, optical power in diopters is the reciprocal of the signed focal length in meters.
+
+```{admonition} Worked example
+**Problem** — What power corresponds to a diverging lens of focal length −25 cm?
+
+**Strategy** — Convert the focal length to meters while retaining its sign.
+
+**Solution** — The power is $1/(-0.25)=-4$ diopters.
+
+**Check** — Taking the reciprocal returns −0.25 m.
+```
+
+```{warning} Common mistake
+A focal length in centimeters gives an inverse-centimeter result. Convert before assigning diopters.
+```
+
+**Explore further** — See [dimensions and unit conversions](https://quadriviumpress.com/principlesOfMechanics/ch-01-units-and-vectors/) in *Principles of Mechanics*.
 
 (check-11)=
 ## Before you move on
