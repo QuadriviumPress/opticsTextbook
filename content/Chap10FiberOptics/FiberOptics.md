@@ -16,7 +16,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-10-summary) · [Problems](Problems/FiberOpticsExercise.md)
+[Chapter summary](#review-10-summary) · [Problems](Problems/FiberOpticsExercise.md) · [Before you move on](#check-10)
 
 +++
 
@@ -623,3 +623,10 @@ Optical fibers in practice:
 [^1]: The dB, or decibel, is a unit to quantify loss and gain. The gain in dB is calculated as $G_{\text{dB}}=10\log_{10}(P_{\text{out}}/P_{\text{in}})$, where $P_{\text{in(out)}}$ is the (optical) power entering (leaving) a component or device. Loss in dB equals $-G_{\text{dB}}$. The advantage of using the unit dB is that the total gain or loss of a system can be calculated using addition and subtraction instead of multiplication and division. This is due to its definition using the logarithm.
 
 [^2]: Due to the continuity condition, the field parallel to the interface of the mirror is $0$. Showing the correctness of this phase factor is left as an exercise to the reader.
+
+(check-10)=
+## Before you move on
+
+Sketch a ray that remains confined to the fiber core.
+
+Next · [Ray Vectors and Ray Matrices](../Chap11RayMatrix/RayMatrix.md)

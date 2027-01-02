@@ -15,7 +15,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-03-summary) · [Problems](Problems/OpticalInstrumentsExercise.md)
+[Chapter summary](#review-03-summary) · [Problems](Problems/OpticalInstrumentsExercise.md) · [Before you move on](#check-03)
 
 +++
 
@@ -396,3 +396,10 @@ Ray angles for a telescope.
 - **Numerical aperture** (NA $= n \sin\theta_{max}$) determines light-gathering ability and resolution of microscopes.
 - **The telescope** magnifies distant objects; angular magnification is $\text{MP} = -f_{obj}/f_e$ for objects at infinity.
 - Both microscopes and telescopes achieve magnification through the combined action of objective and eyepiece lenses.
+
+(check-03)=
+## Before you move on
+
+Which part of an optical instrument controls the light it admits?
+
+Next · [Polarization](../Chap04Polarization/Polarization.md)

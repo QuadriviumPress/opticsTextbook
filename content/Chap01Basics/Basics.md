@@ -25,7 +25,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Problems](Problems/BasicsExercise.md)
+[Photon Properties](#quick-review-1) · [The Electromagnetic Spectrum Regions](#topic-01-9) · [The Ray Model of Light](#topic-01-14) · [Problems](Problems/BasicsExercise.md) · [Before you move on](#check-01)
 
 +++
 
@@ -142,6 +142,7 @@ v = \frac{pc^2}{E} = c\sqrt{1 - \frac{m^2c^4}{E^2}}
 
 These equations apply universally to both massive particles and massless photons, though they simplify considerably for the photon case.
 
+(quick-review-1)=
 ## Photon Properties
 
 For photons, which have zero rest mass ($m = 0$), the fundamental equations reduce to elegant, simpler forms. Setting $m = 0$ in the relativistic energy-momentum relation yields:
@@ -236,6 +237,7 @@ region boundaries and atmospheric-transmission strip are schematic,
 not sharp limits.
 ```
 
+(topic-01-9)=
 ## The Electromagnetic Spectrum Regions
 
 The electromagnetic spectrum is traditionally divided into regions based on wavelength, frequency, and the physical mechanisms that produce and detect the radiation. Figure 1-1 illustrates these regions and their characteristic properties.
@@ -491,6 +493,7 @@ From [](#table:basics:refractiveIndices), ethanol and fresh water have indices o
 Refractive index as a function of wavelength for several types of glasses.
 ```
 
+(topic-01-14)=
 ## The Ray Model of Light
 
 Light can travel from a source to an observer through three primary pathways:
@@ -532,3 +535,10 @@ These laws, combined with the ray model, provide powerful tools for analyzing op
 - The ray model applies when light interacts with objects much larger than its wavelength
 - Geometric optics uses straight-line ray propagation and geometric principles to analyze optical systems
 ```
+
+(check-01)=
+## Before you move on
+
+Compare two photons whose vacuum wavelengths differ by a factor of two.
+
+Next · [Geometrical Optics](../Chap02GeometricalOptics/GeometricalOptics.md)

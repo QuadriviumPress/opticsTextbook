@@ -27,7 +27,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-07-summary) · [Problems](Problems/DiffractionExercise.md)
+[Chapter summary](#review-07-summary) · [Problems](Problems/DiffractionExercise.md) · [Before you move on](#check-07)
 
 +++
 
@@ -1243,3 +1243,10 @@ Spot used for excitation (top left) and for depletion (top middle). Fluorescence
 [^9]: See {cite}`PRL_2008`
 
 [^10]: {cite}`Pendry_PRL_2000`
+
+(check-07)=
+## Before you move on
+
+How does a smaller aperture affect the diffraction pattern?
+
+Next · [Lasers](../Chap08Lasers/Lasers.md)

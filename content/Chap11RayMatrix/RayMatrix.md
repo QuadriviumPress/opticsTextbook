@@ -16,7 +16,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-11-summary) · [Problems](Problems/RayMatrixExercise.md)
+[Chapter summary](#review-11-summary) · [Problems](Problems/RayMatrixExercise.md) · [Before you move on](#check-11)
 
 +++
 
@@ -884,3 +884,8 @@ Thick-lens ray construction through the principal planes $H_1$ and $H_2$. When t
 - **Magnification**: $M=D$ when $C=0$; for equal external indices, **Newton's equation** is $x_ox_i=f_of_i=-f_i^2$.
 - **Two-lens systems**: In air, the effective power is $\mathcal{P}_{\rm eff}=\mathcal{P}_1+\mathcal{P}_2-d\mathcal{P}_1\mathcal{P}_2$; focal coordinates measured from the first and last lenses also depend on $d$.
 - **Principal planes** for thick lenses: The ray matrix between principal planes equals that of a thin lens.
+
+(check-11)=
+## Before you move on
+
+In which order would you multiply the matrices for a lens followed by free propagation?

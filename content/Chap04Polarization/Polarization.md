@@ -15,7 +15,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-04-summary) · [Problems](Problems/PolarizationExercise.md)
+[Chapter summary](#review-04-summary) · [Problems](Problems/PolarizationExercise.md) · [Before you move on](#check-04)
 
 +++
 
@@ -431,6 +431,7 @@ If the wave plate is rotated, the fast and slow axes no longer correspond to $x$
 ```
 
 
+(quick-review-3)=
 ### Linear polarizers
 
 A polarizer that only transmits horizontally polarized light is described by the Jones matrix:
@@ -695,3 +696,10 @@ To see what happens to an arbitrary elliptical polarization state in a circular 
 ## References
 
 <!-- Bibliography is rendered from references.bib in HTML output -->
+
+(check-04)=
+## Before you move on
+
+Predict the transmitted intensity when you rotate a linear polarizer through a right angle.
+
+Next · [Wave Equations](../Chap05Wave/Wave.md)

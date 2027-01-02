@@ -16,7 +16,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-08-summary) · [Problems](Problems/LasersExercise.md)
+[Chapter summary](#review-08-summary) · [Problems](Problems/LasersExercise.md) · [Before you move on](#check-08)
 
 +++
 
@@ -643,3 +643,10 @@ In the surface-emitting semiconductor laser shown in {numref}`fig:laser:vcsel`, 
 - **Transverse modes** (TEM$_{mn}$): Higher-order modes have more complex spatial profiles; often suppressed for beam quality.
 - **Pumping mechanisms**: Optical (flashlamp, diode laser), electrical (gas discharge, current injection), or chemical.
 - **Laser types**: Solid-state (Nd:YAG, Ruby), gas (He-Ne, CO$_2$), semiconductor (diode lasers), and dye lasers.
+
+(check-08)=
+## Before you move on
+
+Why does a laser need a mechanism to maintain population inversion?
+
+Next · [Advanced Optical Microscopes](../Chap09AdvancedInstruments/AdvancedInstruments.md)

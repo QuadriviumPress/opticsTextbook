@@ -21,7 +21,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-02-summary) · [Problems](Problems/GeometricalOpticsExercise.md)
+[Chapter summary](#review-02-summary) · [Problems](Problems/GeometricalOpticsExercise.md) · [Before you move on](#check-02)
 
 +++
 
@@ -731,3 +731,10 @@ diffraction in {ref}`chapter:diff`.
 - Geometrical optics breaks down when feature sizes approach the wavelength, leading to **diffraction** effects described by the Airy pattern.
 
 [^3]: For more details on conic sections and their properties in optics, see Jenkins and White, *Fundamentals of Optics*, Chapter 4.
+
+(check-02)=
+## Before you move on
+
+Sketch the path of a ray crossing from glass into air below the critical angle.
+
+Next · [Optical Instruments](../Chap03OpticalInstruments/OpticalInstruments.md)

@@ -15,7 +15,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-09-summary) · [Problems](Problems/AdvancedInstrumentsExercise.md)
+[Chapter summary](#review-09-summary) · [Problems](Problems/AdvancedInstrumentsExercise.md) · [Before you move on](#check-09)
 
 +++
 
@@ -125,3 +125,10 @@ Atomic-force-microscopy topography of a patterned photonic structure, with a 2.4
 [^1]: J. B. Pendry, [“Negative Refraction Makes a Perfect Lens,” *Physical Review Letters* **85**, 3966–3969 (2000)](https://doi.org/10.1103/PhysRevLett.85.3966).
 
 [^2]: See also Hecht, *Optics*, §13.2.4, “Phase Contrast.”
+
+(check-09)=
+## Before you move on
+
+Choose one imaging technique and explain how it improves contrast or resolution.
+
+Next · [Fiber Optics](../Chap10FiberOptics/FiberOptics.md)

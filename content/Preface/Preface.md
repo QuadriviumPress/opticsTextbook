@@ -13,6 +13,10 @@ This textbook is designed for undergraduate students encountering optics for the
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
+## Who this book is for
+
+Students who have studied waves and electromagnetism can use this book to follow light through lenses, interfaces, and optical instruments. Calculus, vectors, and complex numbers will be useful for the wave models.
+
 ## Start reading
 
 Begin with [Nature of Light](#chapter:basics). Work through the photon
@@ -28,7 +32,7 @@ Try each question before opening it. Follow the link inside to review the topic.
 
 The frequency halves because the speed of light in vacuum is fixed. Photon energy is proportional to frequency, so it halves too.
 
-[Review nature of light](../Chap01Basics/Basics.md)
+[Review photon energy and wavelength](../Chap01Basics/Basics.md#quick-review-1)
 ```
 
 ```{admonition} Where does a thin converging lens focus rays parallel to its axis?
@@ -36,7 +40,7 @@ The frequency halves because the speed of light in vacuum is fixed. Photon energ
 
 In the paraxial approximation the rays meet at the focal point on the far side. Its distance from the lens is the focal length.
 
-[Review geometrical optics](../Chap02GeometricalOptics/GeometricalOptics.md)
+[Review focusing with a thin lens](../Chap11RayMatrix/RayMatrix.md#sec:ray:focthin)
 ```
 
 ```{admonition} How much linearly polarized light passes through an ideal polarizer turned 45 degrees from the polarization direction?
@@ -44,7 +48,7 @@ In the paraxial approximation the rays meet at the focal point on the far side. 
 
 Half the incident intensity. The transmitted field is the projection onto the polarizer axis, and intensity scales with its square.
 
-[Review polarization](../Chap04Polarization/Polarization.md)
+[Review linear polarizers](../Chap04Polarization/Polarization.md#quick-review-3)
 ```
 
 +++

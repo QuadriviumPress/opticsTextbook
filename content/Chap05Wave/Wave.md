@@ -16,7 +16,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-05-summary) · [Problems](Problems/WaveExercise.md)
+[Chapter summary](#review-05-summary) · [Problems](Problems/WaveExercise.md) · [Before you move on](#check-05)
 
 +++
 
@@ -801,3 +801,10 @@ The Doppler effect thus provides a powerful tool for measuring velocities across
 - **Intensity** is proportional to the time-averaged Poynting vector: $I = \frac{1}{2}\epsilon_0 c |E_0|^2$.
 - **Group velocity** $v_g = d\omega/dk$ describes the motion of a narrowband wave-packet envelope in a dispersive medium.
 - **The Doppler effect** shifts observed frequency when source and observer have relative motion: redshift for recession, blueshift for approach.
+
+(check-05)=
+## Before you move on
+
+How are wavefronts oriented relative to propagation in a plane wave?
+
+Next · [Interference and Coherence](../Chap06InterferenceCoherence/InterferenceCoherence.md)

@@ -17,7 +17,7 @@ downloads:
 
 +++ { "tags": ["no-pdf", "no-docx"] }
 
-[Chapter summary](#review-06-summary) · [Problems](Problems/InterferenceCoherenceExercise.md)
+[Chapter summary](#review-06-summary) · [Problems](Problems/InterferenceCoherenceExercise.md) · [Before you move on](#check-06)
 
 +++
 
@@ -1236,3 +1236,10 @@ These principles explain why a shared polarization was useful in the scalar calc
 ## References
 
 <!-- Bibliography is rendered from references.bib in HTML output -->
+
+(check-06)=
+## Before you move on
+
+What would happen to fringe visibility if the path difference exceeded the coherence length?
+
+Next · [Scalar Diffraction Optics](../Chap07Diffraction/Diffraction.md)
