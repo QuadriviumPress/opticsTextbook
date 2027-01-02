@@ -6,6 +6,6 @@ for chapters, figures and problems.
 
 - [Utility scripts](../scripts/README.md)
 - [Offline reading](PWA_SETUP.md)
-- [Dependency security](dependency-security.md)
+- [Dependency checks](MAINTENANCE.md#dependency-checks)
 - [MyST syntax](https://mystmd.org/guide)
 - [Shared publishing conventions](https://github.com/QuadriviumPress/bindery/blob/main/doc/myst-baseline.md)

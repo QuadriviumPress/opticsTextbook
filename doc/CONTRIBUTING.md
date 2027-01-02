@@ -48,25 +48,10 @@ If you’re unsure where to start, look for issues labeled **good first issue**,
 
 ## Prerequisites and Environment Setup
 
-| Requirement | Recommended Version | Notes |
-| ----------- | ------------------- | ----- |
-| Node.js | 26 | Needed for MyST tooling, linting, build, and PWA scripts |
-| npm | 11 | Installed with Node |
-| Git | Latest stable | Standard distributed workflow |
-| Typst | See the shared build workflow | Required for PDF generation (`npm run pdf`) |
-
-### Initial Setup
-
-```bash
-# Clone your fork
-git clone https://github.com/<your-username>/opticsTextbook.git
-cd opticsTextbook
-
-# Install Node dependencies
-npm ci
-```
-
-See the [script guide](../scripts/README.md) for preview, validation and export commands.
+Clone your fork and run `npm ci` from the repository root. Check
+[package.json](../package.json) for Node and npm versions. PDF generation
+also requires Typst. See [Maintenance](MAINTENANCE.md) for preview, validation,
+dependency checks and publishing.
 
 ## Development Workflow
 
@@ -89,7 +74,7 @@ See the [script guide](../scripts/README.md) for preview, validation and export 
 
 - **File locations:** Each chapter lives in `content/ChapXX.../`. Exercises go under `content/ChapXX.../Problems/`.
 - **MyST syntax:** Use backtick fences for directives and follow the exact patterns documented in `doc/MYST_CONVENTIONS.md`. Never use `:::` fences.
-- **Sections & references:** Add section labels using `(label-name)=` syntax. Keep cross-references on a single line, e.g., `See {ref}`section:lasers``.
+- **Sections & references:** Add section labels using `(label-name)=` syntax. Keep cross-references on a single line, e.g., `` See {ref}`section:lasers` ``.
 - **Figures:** Every figure needs `:name:`, `:width:`, `:alt:` (for accessibility), and a descriptive caption (>20 characters). Use `{numref}` for cross-references.
 - **Accessibility:** Write meaningful alt text describing image content. Run `npm run validate:alt-text` to check. Captions should explain what a figure shows and why it matters.
 - **Equations:** Label equations that are referenced later with `{eq}` labels.
@@ -105,15 +90,16 @@ Before submitting, run `npm run verify` to catch missing labels, malformed direc
 - **Preferred formats:** PNG or JPG for photos; SVG or PNG for diagrams. Avoid WebP (breaks PDF export).
 - **Naming convention:** `ChapterNumber_FigureNumber_description.ext` (e.g., `05_03_lens_diagram.png`).
 - **Insertion:** Follow this format when adding figures.
-  ```markdown
+  ````markdown
   ```{figure} Images/05_03_lens_diagram.png
   :name: fig:lens_diagram
   :width: 80%
+  :alt: Parallel rays converge at the focal point of a convex lens.
   :align: center
 
   Ray diagram showing how a converging lens focuses parallel rays into the focal plane.
   ```
-  ```
+  ````
 - **Optimization:** Use `npx myst-tools photos images/photo.jpg` for reviewed photographs and retain the original. Do not commit generated `_build/` assets.
 - **Unreferenced images:** Run `npm run images:find-unreferenced -- --dry-run` to ensure every image used has a reference.
 
@@ -121,12 +107,7 @@ Before submitting, run `npm run verify` to catch missing labels, malformed direc
 
 ## Tooling & Code Changes
 
-- **Scripts directory:** All utility scripts are written in Node.js and organized by function in subdirectories:
-  - `scripts/build/` - Print exports and download checks
-  - `scripts/images/` - Image management utilities
-  - `scripts/transform/` - Content transformation scripts
-  - `scripts/validation/` - Validation and linting
-  - Update `scripts/README.md` when adding or changing behavior.
+- Follow the [script guide](../scripts/README.md) and update it when behavior changes.
 - **Configuration:** Some scripts rely on `scripts/config.json` (chapter mappings) and `myst.yml` (TOC, exports). Update both when adding chapters or exports.
 - **Testing:** Add or update Node tests in `scripts/tests/` when you change scripts. Run `npm test` to verify.
 - **Service worker & PWA:** Maintain the shared worker and installer in Bindery. See [PWA setup](PWA_SETUP.md).

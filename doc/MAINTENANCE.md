@@ -14,6 +14,13 @@ in [references.bib](references.bib). Store simulation previews under
 `images/simulations/`, set the directive’s `:placeholder:` and record attribution
 in [SOURCES.md](../SOURCES.md). Check print output as well as interactive embeds.
 
+## Dependency checks
+
+Run `npm ci`, `npm audit` and `npm run check` after changing the lockfile.
+Keep the shared tools and MyST versions aligned with Bindery. The only
+local override pins KaTeX for `micromark-extension-math`. Check the resolved
+version with `npm ls katex` before revising it.
+
 ## Publishing
 
 Use `npm run pdf` for Typst exports and `npm run docx` for Word chapters.
